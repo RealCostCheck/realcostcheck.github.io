@@ -575,8 +575,11 @@ const closeMenus=()=>{const b=document.querySelector("[data-dd]");if(b)b.setAttr
 function go(key){closeMenus();const [g,sb]=key.split("-");
  if(key==="home")st.tab="home";else if(GROUPS[g]){st.tab=g;if(sb)st.sub[g]=sb}else st.tab=key;
  save();setURL(true);show();scrollTo({top:0,behavior:"auto"})}
-document.addEventListener("click",e=>{const dd=e.target.closest("[data-dd]");
- if(dd){const open=dd.getAttribute("aria-expanded")==="true";closeMenus();if(!open){dd.setAttribute("aria-expanded","true");$("dd-mega").hidden=false}return}
+document.addEventListener("click",e=>{
+ const gl=e.target.closest("[data-go]");if(gl){const ctx=gl.closest(".hero")?"home-hero":gl.closest(".ledger")?"home-stat":gl.closest(".split")?"home-panel":gl.closest(".index")?"home-list":gl.closest("#dd-mega")?"menu":gl.closest("#mpanel")?"mobile-menu":gl.closest(".crosslink")?"crosslink":gl.closest("footer")?"footer":gl.closest("#menus")?"nav":"";if(ctx)ev("click/"+ctx+"/"+gl.dataset.go)}
+ const out=e.target.closest('a[href^="http"]');if(out){try{ev("outbound/"+new URL(out.href).hostname)}catch(_){}}
+ const dd=e.target.closest("[data-dd]");
+ if(dd){const open=dd.getAttribute("aria-expanded")==="true";closeMenus();if(!open){dd.setAttribute("aria-expanded","true");$("dd-mega").hidden=false;ev("open/calculators-menu")}return}
  if(e.target.closest("#mbtn")){const opening=$("mpanel").hidden;closeMenus();if(opening){$("mpanel").hidden=false;$("mbtn").setAttribute("aria-expanded","true");$("mbtn").textContent="Close";document.body.classList.add("lock")}return}
  const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
  if(!e.target.closest(".mega,.mpanel"))closeMenus()});
@@ -621,7 +624,7 @@ function homeHTML(){const r=rcpt(72);
  <ul class="rows two">${TOOLS.filter(t=>!t.group).map(t=>`<li style="--dc:var(--${SC[t.id]})"><button data-go="${t.id}"><span class="mn">${t.tab}</span><span class="mq">${LOOK[t.id][1]}</span><span class="arr" aria-hidden="true">→</span></button></li>`).join("")}<li style="--dc:var(--plum)"><button data-go="glossary"><span class="mn">Glossary</span><span class="mq">${LOOK.glossary[1]}</span><span class="arr" aria-hidden="true">→</span></button></li></ul>
 </section>
 <section class="why grid12"><p class="label">Why this exists</p><blockquote>Most money advice tells you what to do. This site shows you the math, so you can decide for yourself.</blockquote><p class="body-muted">No sign-up, no ads, no selling your information. Every default number is an example you can change, and every statistic links to its source.</p></section>`}
-function wireHome(){const s=$("r-slider");if(!s)return;s.addEventListener("input",()=>{const n=+s.value,r=rcpt(n);$("r-n").textContent=n;$("r-int").textContent=money(r.int);$("r-real").textContent=money(r.real);$("r-pay").textContent=money(r.p,2);s.style.setProperty("--p",(n-36)/48*100+"%")})}
+function wireHome(){const s=$("r-slider");if(!s)return;let once=false;s.addEventListener("input",()=>{if(!once){once=true;ev("use/home-receipt")}const n=+s.value,r=rcpt(n);$("r-n").textContent=n;$("r-int").textContent=money(r.int);$("r-real").textContent=money(r.real);$("r-pay").textContent=money(r.p,2);s.style.setProperty("--p",(n-36)/48*100+"%")})}
 const TERMS=[["simple interest","simple interest","Simple interest"],["compound interest","compound interest","Compound interest"],["compounding","compound interest","Compound interest"],
 ["private mortgage insurance","pmi","PMI"],["mortgage insurance","pmi","PMI"],["PMI","pmi","PMI"],["PITI","piti",null],["property tax(?:es)?","proptax","Property tax"],["escrow(?: account)?","escrow","Escrow"],["conventional loan","conv",null],["closing costs","closing",null],["prepayment penalty","prepay",null],
 ["APR","apr","APR"],["APY","apy","APY"],["Rule of 72","r72","Rule of 72"],["principal","principal","Principal"],["total interest","totint",null],["monthly interest","moint",null],
@@ -653,7 +656,7 @@ function show(){
 }
 
 $("main").addEventListener("click",e=>{const b=e.target.closest("[data-sub]");if(!b)return;st.sub[st.tab]=b.dataset.sub;save();setURL(true);show();document.querySelector(".subintro")?.scrollIntoView({block:"nearest"})});
-$("main").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const t=cur();let val=e.target.value;
+$("main").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const t=cur();if(!usedTool){usedTool=true;ev("use/"+t.id)}let val=e.target.value;
  if(e.target.type==="number"||e.target.type==="range"){const c=t.ctl.find(c=>c[0]===k);val=+val;if(e.target.type==="number"&&(val<c[2]||val>c[3]||e.target.value===""))return;}
  st.v[t.id][k]=val;
  e.target.closest(".ctl").querySelectorAll("input").forEach(i=>{if(i!==e.target)i.value=val;if(i.type==="range")i.style.setProperty("--p",(val-i.min)/(i.max-i.min)*100+"%")});
@@ -662,7 +665,9 @@ $("main").addEventListener("change",e=>{if(e.target.type!=="number")return;const
 addEventListener(IS_GH?"popstate":"hashchange",()=>{const t=parseLoc();st.tab=t;show()});
 const GC="realcostcheck";
 let gcReady=false;
-function track(){if(!gcReady||!window.goatcounter?.count)return;const path=st.tab==="glossary"?"glossary":st.tab+(GROUPS[st.tab]?"/"+cur().id:"");try{window.goatcounter.count({path:"/"+path,title:path})}catch(e){}}
+function ev(name){if(!gcReady||!window.goatcounter?.count)return;try{window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
+let usedTool=false;
+function track(){usedTool=false;if(!gcReady||!window.goatcounter?.count)return;const path=st.tab==="glossary"?"glossary":st.tab+(GROUPS[st.tab]?"/"+cur().id:"");try{window.goatcounter.count({path:"/"+path,title:path})}catch(e){}}
 if(GC&&/(^|\.)realcostcheck\.github\.io$/.test(location.hostname)){const s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.dataset.goatcounter="https://"+GC+".goatcounter.com/count";s.dataset.goatcounterSettings='{"no_onload":true}';s.onload=()=>{gcReady=true;track()};document.head.appendChild(s)}
 const start=d=>{if(d&&d.v)st={...st,...d};st.tab=parseLoc();show()};
 window.claude?.hot?.snapshot?.(()=>st);
