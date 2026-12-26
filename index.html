@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money, Explained</title>
+<meta name="claude:search" content="A bright, playful plain-English money guide with interactive sliders: compound interest, car and personal loans, mortgages, credit card payoff, insurance deductibles, savings goals and inflation, plus a glossary of money terms. Each tool shows results, a chart and a one-line explanation. Works like a set of personal finance calculators.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFF6E5,#141210);--ink:light-dark(#141210,#FFF6E5);--muted:light-dark(#5b5248,#c9c0b3);--panel:light-dark(#ffffff,#201c19);--soft:light-dark(#FFEDCC,#2b2521);--tc:#C4F042;--dark:#141210}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.02;margin:0;font-weight:800;letter-spacing:-.01em}
+.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.box{background:var(--panel);border:2.5px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{padding-bottom:10px}
+.hello{display:inline-block;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;padding:6px 12px;border-radius:99px}
+#top h1{font-size:clamp(44px,8.5vw,92px);margin-top:14px;max-width:12ch}
+#top .sub{font-size:clamp(18px,2.2vw,21px);max-width:52ch;margin:14px 0 0;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:28px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--c);color:var(--dark);border:2.5px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:16px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:transform .12s,box-shadow .12s}
+.tile b{font:800 21px/1.05 "Bricolage Grotesque",sans-serif}
+.tile span{font-size:15px;font-weight:600;line-height:1.3}
+.tile:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.tile:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#navbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2.5px solid var(--ink)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;min-height:44px;padding:8px 16px;border:2.5px solid var(--ink);border-radius:99px;background:var(--panel);font-weight:800;cursor:pointer}
+nav button[aria-selected=true]{background:var(--c);color:var(--dark);box-shadow:3px 3px 0 var(--ink)}
+</style>
+<header id="top" class="band">
+ <div class="wrap">
+  <span class="hello">Free. No sign-up. No jargon.</span>
+  <h1>Money stuff, finally makes sense.</h1>
+  <p class="sub">Interest, loans, mortgages, credit cards and insurance. Drag the sliders and watch the real numbers change.</p>
+  <div class="tiles" id="tiles"></div>
+ </div>
+</header>
+<div id="navbar"><div class="wrap band" style="padding-block:0"><nav id="tabs" role="tablist" aria-label="Topics"></nav></div></div>
+
+<style>
+.tag{display:inline-block;background:var(--tc);color:var(--dark);border:2.5px solid var(--ink);border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px;margin-bottom:12px}
+.intro h2{font-size:clamp(32px,5vw,52px);max-width:20ch}
+.intro p{color:var(--muted);max-width:66ch;margin:12px 0 0;font-size:18px}
+.tool{display:grid;gap:22px;margin-top:24px}
+@media(min-width:880px){.tool{grid-template-columns:minmax(300px,390px) 1fr;align-items:start}.ctls{position:sticky;top:84px}}
+.ctls{overflow:hidden}
+.ctls .head{background:var(--tc);color:var(--dark);border-bottom:2.5px solid var(--ink);padding:12px 18px;font:800 18px "Bricolage Grotesque",sans-serif}
+.ctls .body{padding:6px 18px 14px}
+.hint{margin:10px 0 2px;font-size:14px;color:var(--muted)}
+.ctl{padding:14px 0;border-top:2px dashed var(--soft)}
+.ctl:first-of-type{border-top:0}
+.ctl .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ctl label{font-weight:700}
+.num{display:flex;align-items:center;gap:4px;border:2.5px solid var(--ink);border-radius:10px;padding:0 10px;background:var(--bg);min-height:44px}
+.num input{width:86px;border:0;background:transparent;text-align:right;font-weight:800;font-size:17px;padding:8px 0}
+.num span{color:var(--muted);font-weight:700;font-size:14px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:16px;margin:12px 0 4px;border:2.5px solid var(--ink);border-radius:99px;background:linear-gradient(var(--tc),var(--tc)) 0/var(--p,50%) 100% no-repeat,var(--bg);cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--dark);box-shadow:2px 2px 0 var(--dark)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--dark);box-shadow:2px 2px 0 var(--dark)}
+input[type=range]::-moz-range-track{background:transparent}
+select{min-height:44px;border:2.5px solid var(--ink);border-radius:10px;background:var(--bg);padding:0 10px;font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.card{padding:14px 16px}
+.card small{display:block;color:var(--muted);font-size:14px;font-weight:700}
+.card b{display:block;font:800 clamp(26px,3.2vw,34px)/1.1 "Bricolage Grotesque",sans-serif;margin-top:6px;overflow-wrap:anywhere}
+.card em{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:4px}
+.card.hi{background:var(--tc);color:var(--dark)}
+.card.hi small,.card.hi em{color:var(--dark);opacity:.75}
+.plain{margin:18px 0 0;padding:16px 18px;font-size:18px;line-height:1.6}
+.plain strong{background:var(--tc);color:var(--dark);padding:1px 6px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.panel{margin-top:18px;padding:16px 18px}
+.panel h3{font-size:20px;margin-bottom:12px}
+.bar{display:flex;height:34px;border:2.5px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--bg)}
+.bar i{display:block;height:100%;border-right:2.5px solid var(--ink)}
+.bar i:last-child{border-right:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:15px}
+.legend span::before{content:"";display:inline-block;width:13px;height:13px;border-radius:4px;border:2px solid var(--ink);margin-right:7px;vertical-align:-2px;background:var(--c)}
+svg.chart{width:100%;height:auto;display:block}
+svg.chart text{fill:var(--muted);font:600 12px Figtree,sans-serif}
+svg.chart .grid{stroke:var(--soft);stroke-width:2}
+svg.chart .axis{stroke:var(--ink);stroke-width:2.5}
+.cmp{margin:14px 0 0;font-size:17px}
+.cmp b{background:var(--tc);color:var(--dark);padding:0 5px;border-radius:5px}
+details.learn{margin-top:24px;padding:4px 20px}
+details.learn summary{min-height:52px;display:flex;align-items:center;font:800 21px "Bricolage Grotesque",sans-serif;cursor:pointer}
+details.learn ul{margin:0 0 16px;padding-left:22px}
+details.learn li{margin:9px 0}
+details.learn li::marker{color:var(--ink)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+.gloss div{padding:0;overflow:hidden}
+.gloss dt{font:800 20px "Bricolage Grotesque",sans-serif;background:var(--c);color:var(--dark);padding:10px 16px;border-bottom:2.5px solid var(--ink)}
+.gloss dd{margin:0;padding:12px 16px}
+.search{margin-top:18px;width:100%;max-width:440px;min-height:50px;border:2.5px solid var(--ink);border-radius:12px;padding:0 16px;background:var(--panel);font-size:17px;box-shadow:4px 4px 0 var(--ink)}
+</style>
+<main class="band" id="mainband"><div class="wrap" id="main"><p>Loading…</p></div></main>
+
+<style>
+footer{background:var(--ink);color:var(--bg);font-size:15px;margin-top:20px}
+footer p{max-width:72ch;margin:0 0 8px}
+footer b{font:800 22px "Bricolage Grotesque",sans-serif;display:block;margin-bottom:8px}
+</style>
+<footer class="band"><div class="wrap"><b>Money, Explained</b>
+ <p>These tools give estimates for learning. Real loans, policies and accounts have their own fees, rules and rounding, so your actual numbers will differ.</p>
+ <p>Default numbers are examples, not current market rates. This site is education, not financial, insurance, tax or legal advice.</p>
+</div></footer>
+
+<script>
+{
+const money=(n,c)=>{if(!isFinite(n))return"—";const d=c??(Math.abs(n)<1000&&Math.abs(n-Math.round(n))>0.004?2:0);return n.toLocaleString("en-US",{style:"currency",currency:"USD",minimumFractionDigits:d,maximumFractionDigits:d})};
+const short=n=>n>=1e6?"$"+(n/1e6).toFixed(n>=1e7?0:1)+"M":n>=1e3?"$"+Math.round(n/1e3)+"k":"$"+Math.round(n);
+const pct=n=>(+n).toFixed(n%1?2:0).replace(/\.?0+$/,"")+"%";
+const pmt=(P,r,n)=>{const i=r/1200;return n<=0?0:i===0?P/n:P*i/(1-Math.pow(1+i,-n))};
+const balAfter=(P,r,M,k)=>{const i=r/1200;return i===0?Math.max(0,P-M*k):Math.max(0,P*Math.pow(1+i,k)-M*(Math.pow(1+i,k)-1)/i)};
+const C={acc:"var(--tc)",blue:"var(--ink)",gray:"#A78BFA",good:"#FF7EC8"};
+
+function chart(series,xs,label){
+ const W=640,H=240,pl=52,pr=14,pt=14,pb=30,n=series[0].pts.length;
+ const max=Math.max(1,...series.flatMap(s=>s.pts));
+ const x=i=>pl+(n<=1?0:i*(W-pl-pr)/(n-1)),y=v=>pt+(H-pt-pb)*(1-v/max);
+ let g="";
+ for(const f of [0,.5,1]){const yy=y(max*f);g+=`<line class="grid" x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}"/><text x="${pl-6}" y="${yy+4}" text-anchor="end">${short(max*f)}</text>`}
+ const ix=[0,Math.floor((n-1)/2),n-1];
+ for(const i of [...new Set(ix)])g+=`<text x="${x(i)}" y="${H-8}" text-anchor="${i===0?"start":i===n-1?"end":"middle"}">${xs[i]}</text>`;
+ const paths=series.map(s=>{const d=s.pts.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join("");
+  return (s.fill?`<path d="${d}L${x(n-1).toFixed(1)} ${y(0)}L${x(0)} ${y(0)}Z" fill="${s.c}" opacity=".4"/>`:"")+`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"${s.dash?' stroke-dasharray="6 6"':""}/>`}).join("");
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${g}${paths}<line class="axis" x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}"/></svg><div class="legend">${series.map(s=>`<span style="--c:${s.c}">${s.name}</span>`).join("")}</div>`;
+}
+const bar=parts=>{const t=parts.reduce((s,p)=>s+Math.max(0,p[1]),0)||1;return `<div class="bar" role="img" aria-label="${parts.map(p=>p[0]+" "+money(p[1])).join(", ")}">${parts.map(p=>`<i style="width:${Math.max(0,p[1])/t*100}%;background:${p[2]}"></i>`).join("")}</div><div class="legend">${parts.map(p=>`<span style="--c:${p[2]}">${p[0]}: <b>${money(p[1])}</b></span>`).join("")}</div>`};
+const yrs=n=>n===1?"1 year":(+n.toFixed(1))+" years";
+const mos=m=>{const y=Math.floor(m/12),r=m%12;return (y?y+(y===1?" year":" years"):"")+(y&&r?", ":"")+(r?r+(r===1?" month":" months"):"")||"0 months"};
+
+const TOOLS=[
+{id:"interest",tab:"Interest",title:"How interest grows",
+intro:"Interest is what money earns (or costs) over time. With compound interest, you earn interest on your interest too, so time does most of the work.",
+ctl:[["p","Starting amount",0,100000,100,5000,"$"],["m","Added each month",0,5000,25,200,"$"],["r","Interest rate per year",0,15,0.1,5,"%"],["y","Years",1,50,1,20,"yr"],["c","Compounding",[["12","Monthly"],["365","Daily"],["1","Yearly"]],"12"]],
+calc(v){const r=v.r/100,n=+v.c,rm=Math.pow(1+r/n,n/12)-1,M=v.y*12;let b=v.p,ct=v.p;const P=[b],Q=[ct],X=["Now"];
+ for(let m=1;m<=M;m++){b=b*(1+rm)+v.m;ct+=v.m;if(m%12===0){P.push(b);Q.push(ct);X.push("Year "+m/12)}}
+ const simple=v.p*(1+r*v.y)+v.m*M+v.m*r*(M*(M-1)/2)/12;
+ return{cards:[["Ending balance",money(b),"",1],["You put in",money(ct)],["Interest earned",money(b-ct),"money your money made"],["Doubles about every",v.r>0?yrs(72/v.r):"never","using the Rule of 72"]],
+ plain:`Start with <strong>${money(v.p)}</strong>, add <strong>${money(v.m)}</strong> a month at <strong>${pct(v.r)}</strong>, and in ${yrs(v.y)} you'd have about <strong>${money(b)}</strong>. ${money(b-ct)} of that is interest you never had to earn yourself.`,
+ bar:[["You put in",ct,C.blue],["Interest earned",Math.max(0,b-ct),C.acc]],
+ chart:[[{name:"Balance",pts:P,c:C.acc,fill:1},{name:"What you put in",pts:Q,c:C.blue,dash:1}],X,"Balance over time"],
+ cmp:`With simple interest (interest only on the money you put in, never on past interest), you'd end with about ${money(simple)}. Compounding adds <b>${money(b-simple)}</b>.`}},
+learn:["Interest is the price of using money. When you save, the bank pays you. When you borrow, you pay the lender.","Compound interest means interest earns interest. That's why starting early matters more than starting big.","APY includes compounding; APR usually doesn't. Compare APY for savings and APR for loans.","Rule of 72: divide 72 by the interest rate to estimate how many years it takes money to double."]},
+
+{id:"loan",tab:"Car & personal loans",title:"What a loan really costs",
+intro:"A loan's monthly payment is only half the story. The total interest is what borrowing actually costs you, and the loan's length changes it a lot.",
+ctl:[["a","Amount borrowed",1000,100000,500,30000,"$"],["r","APR",0,30,0.1,7,"%"],["t","Loan length",12,96,12,60,"mo"],["c","Compare with",12,96,12,84,"mo"]],
+calc(v){const a=pmt(v.a,v.r,v.t),b=pmt(v.a,v.r,v.c),ia=a*v.t-v.a,ib=b*v.c-v.a,L=Math.max(v.t,v.c),A=[],B=[],X=[];
+ for(let k=0;k<=L;k+=3){A.push(k<=v.t?balAfter(v.a,v.r,a,k):0);B.push(k<=v.c?balAfter(v.a,v.r,b,k):0);X.push(k?"Month "+k:"Start")}
+ const diff=ib-ia;
+ return{cards:[["Monthly payment",money(a,2),"",1],["Total interest",money(ia)],["Total you'll pay",money(a*v.t)]],
+ plain:`Borrow <strong>${money(v.a)}</strong> at <strong>${pct(v.r)}</strong> for ${v.t} months and you'll pay about <strong>${money(a,2)}</strong> a month. Over the whole loan, <strong>${money(ia)}</strong> goes to interest. That's the price of borrowing.`,
+ bar:[["Amount borrowed",v.a,C.blue],["Interest",ia,C.acc]],
+ chart:[[{name:`${v.t}-month loan balance`,pts:A,c:C.acc,fill:1},{name:`${v.c}-month loan balance`,pts:B,c:C.blue,dash:1}],X,"Loan balance over time"],
+ cmp:v.c===v.t?"Pick a different length in “Compare with” to see the trade-off.":`At <b>${v.c} months</b> instead: ${money(b,2)} a month (${money(Math.abs(a-b),2)} ${b<a?"less":"more"}) and ${money(ib)} in interest, which is <b>${money(Math.abs(diff))} ${diff>0?"more":"less"}</b> in total.`}},
+learn:["Each payment covers that month's interest first, then pays down the balance (the principal). Early payments are mostly interest.","A longer loan lowers the payment but usually raises the total interest.","APR includes the interest rate plus certain fees, so it's the better number for comparing loans.","Paying extra toward principal shortens the loan and cuts interest. Check that your loan has no prepayment penalty.","On a long car loan you can owe more than the car is worth for years. That's called negative equity."]},
+
+{id:"mortgage",tab:"Mortgages",title:"What a home really costs each month",
+intro:"A mortgage payment usually bundles four things: principal, interest, property taxes and insurance (PITI). Put down less than 20% on a conventional loan and you'll usually pay mortgage insurance too.",
+ctl:[["h","Home price",50000,1500000,5000,350000,"$"],["d","Down payment",0,50,1,10,"%"],["r","Interest rate",0,12,0.05,6.5,"%"],["t","Loan length",[["30","30 years"],["15","15 years"]],"30"],["x","Property tax per year",0,4,0.05,1,"%"],["i","Home insurance per year",0,8000,50,1800,"$"],["m","Mortgage insurance (PMI) per year",0,2,0.05,0.5,"%"],["o","HOA dues per month",0,1500,10,0,"$"]],
+calc(v){const loan=v.h*(1-v.d/100),N=+v.t*12,pi=pmt(loan,v.r,N),tax=v.h*v.x/100/12,ins=v.i/12,pmiOn=v.d<20,pmi=pmiOn?loan*v.m/100/12:0,tot=pi+tax+ins+pmi+v.o,int=pi*N-loan,P=[],X=[];
+ for(let y=0;y<=+v.t;y++){P.push(balAfter(loan,v.r,pi,y*12));X.push(y?"Year "+y:"Start")}
+ return{cards:[["Monthly payment",money(tot,0),"everything included",1],["Principal + interest",money(pi,0)],["Interest over the loan",money(int)],["Down payment",money(v.h-loan)]],
+ plain:`On a <strong>${money(v.h)}</strong> home with <strong>${v.d}% down</strong>, you'd borrow ${money(loan)} and pay about <strong>${money(tot,0)} a month</strong> all in. Over ${v.t} years you'd pay <strong>${money(int)}</strong> in interest${pmiOn?`, and about ${money(pmi,0)} a month goes to mortgage insurance until you reach enough equity`:""}.`,
+ bar:[["Principal + interest",pi,C.blue],["Property tax",tax,C.acc],["Home insurance",ins,"#6C8CFF"],["Mortgage insurance",pmi,C.gray],["HOA",v.o,"#FFD43B"]].filter(p=>p[1]>0),
+ chart:[[{name:"Loan balance",pts:P,c:C.acc,fill:1}],X,"Mortgage balance by year"],
+ cmp:`This doesn't include closing costs, repairs, utilities or maintenance. ${v.t==="30"?"Switch to 15 years to see how much interest a shorter loan saves.":"Switch to 30 years to see how the payment drops and the interest climbs."}`}},
+learn:["PITI: principal, interest, taxes, insurance. Taxes and insurance are often paid through an escrow account built into your monthly payment.","Private mortgage insurance (PMI) is usually required on a conventional loan with less than 20% down. It protects the lender, not you, and can usually be removed once you have enough equity.","A 15-year loan has a higher payment but much less total interest than a 30-year loan.","Property tax rates and insurance costs vary a lot by location. Use your county's rate and a real insurance quote.","Budget separately for closing costs, moving, repairs and maintenance."]},
+
+{id:"card",tab:"Credit cards",title:"How long a credit card balance takes to pay off",
+intro:"Credit cards charge high interest on balances you carry from month to month. A small payment can keep you in debt for years. A little extra changes everything.",
+ctl:[["b","Card balance",100,30000,100,5000,"$"],["r","APR",0,36,0.25,22,"%"],["p","Monthly payment",10,2000,5,150,"$"],["e","Extra to compare",0,500,5,50,"$"]],
+calc(v){const run=pay=>{let b=v.b,int=0,m=0;const i=v.r/1200,pts=[b];if(pay<=b*i)return{never:1,pts:[b]};while(b>0.005&&m<600){const x=b*i;int+=x;b=b+x-pay;m++;if(b<0)b=0;pts.push(b)}return{m,int,pts}};
+ const A=run(v.p),B=run(v.p+v.e),mi=v.b*v.r/1200;
+ if(A.never)return{cards:[["Paid off in","Never","",1],["Interest this month",money(mi,2)],["Payment needed to make progress","over "+money(mi,2)]],
+  plain:`At <strong>${pct(v.r)}</strong>, a ${money(v.b)} balance builds about <strong>${money(mi,2)}</strong> of interest a month. A ${money(v.p)} payment doesn't cover that, so <strong>the balance never goes down</strong>.`,bar:[["Interest each month",mi,C.acc],["Your payment",v.p,C.blue]]};
+ const L=Math.max(A.pts.length,B.never?0:B.pts.length),step=Math.max(1,Math.ceil(L/60)),pa=[],pb=[],X=[];
+ for(let k=0;k<L;k+=step){pa.push(A.pts[k]??0);pb.push(B.never?NaN:(B.pts[k]??0));X.push(k?"Month "+k:"Now")}
+ const ser=[{name:`Paying ${money(v.p,0)}/month`,pts:pa,c:C.acc,fill:1}];if(v.e>0&&!B.never)ser.push({name:`Paying ${money(v.p+v.e,0)}/month`,pts:pb,c:C.blue,dash:1});
+ return{cards:[["Paid off in",mos(A.m),"",1],["Total interest",money(A.int)],["Total you'll pay",money(v.b+A.int)]],
+ plain:`Paying <strong>${money(v.p)}</strong> a month on a <strong>${money(v.b)}</strong> balance at ${pct(v.r)} takes <strong>${mos(A.m)}</strong> and costs <strong>${money(A.int)}</strong> in interest, assuming you stop adding new charges.`,
+ bar:[["Balance",v.b,C.blue],["Interest",A.int,C.acc]],
+ chart:[ser,X,"Card balance over time"],
+ cmp:v.e>0&&!B.never?`Add just <b>${money(v.e,0)} a month</b> and you'd be done in ${mos(B.m)}, saving <b>${money(A.int-B.int)}</b> in interest and ${mos(A.m-B.m)}.`:""}},
+learn:["If you pay your full statement balance by the due date, you usually pay no interest on purchases.","Interest is charged on the balance you carry, every month, so carrying a balance gets expensive fast.","If your payment is smaller than the monthly interest, the balance grows even though you're paying.","Minimum payments are designed to be small, which is exactly why they keep people in debt for years.","This tool assumes no new charges and a steady APR; real cards may change rates and charge fees."]},
+
+{id:"insurance",tab:"Insurance",title:"Low deductible or high deductible?",
+intro:"A premium is what you pay for coverage. A deductible is what you pay out of pocket when you file a claim. Raise the deductible and the premium usually drops. Here's how to tell if that trade is worth it.",
+ctl:[["a","Plan A deductible",0,5000,50,500,"$"],["pa","Plan A premium per year",0,6000,25,1500,"$"],["b","Plan B deductible",0,10000,50,1000,"$"],["pb","Plan B premium per year",0,6000,25,1350,"$"],["c","Chance you file a claim in a year",0,100,1,10,"%"]],
+calc(v){const save=v.pa-v.pb,extra=v.b-v.a,p=v.c/100,ea=v.pa+p*v.a,eb=v.pb+p*v.b,be=save>0&&extra>0?extra/save:null,better=eb<ea?"B":"A";
+ return{cards:[["Plan B saves per year",money(save),"in premium"],["Extra risk with Plan B",money(extra),"if you file a claim"],["Break-even",be?yrs(be):"—","claim-free years for B to pay off",1],["Expected cost per year","A "+money(ea,0)+" · B "+money(eb,0),"premium + chance of a claim × deductible"]],
+ plain:be?`Plan B saves you <strong>${money(save)}</strong> a year but costs <strong>${money(extra)}</strong> more if you file a claim. It pays for itself after about <strong>${yrs(be)}</strong> without a claim. At a ${v.c}% yearly chance of a claim, <strong>Plan ${better}</strong> costs less on average. Either way, only pick a deductible you could pay tomorrow.`:`Set Plan B to a higher deductible and a lower premium than Plan A to see the trade-off.`,
+ bar:[["Plan A expected cost per year",ea,C.blue],["Plan B expected cost per year",eb,C.acc]]}},
+learn:["Premium: what you pay to have coverage. Deductible: what you pay on a claim before insurance pays the rest.","A higher deductible usually means a lower premium. Only choose one you could cover from savings.","Liability coverage pays for damage you cause others. Your limits (like 50/100/50) are the most it will pay; anything above can come back to you.","Replacement cost pays to replace items with new ones. Actual cash value subtracts depreciation, so it pays less.","This tool assumes at most one claim a year, bigger than the deductible. Real prices depend on your quote."]},
+
+{id:"save",tab:"Savings goal",title:"How much to save each month",
+intro:"Pick a goal and a deadline, and see what it takes each month. Interest helps a little on short goals and a lot on long ones.",
+ctl:[["g","Goal",500,200000,500,10000,"$"],["s","Already saved",0,100000,100,1000,"$"],["y","Years to reach it",0.5,30,0.5,3,"yr"],["r","Interest rate (APY)",0,10,0.1,4,"%"]],
+calc(v){const i=Math.pow(1+v.r/100,1/12)-1,N=Math.round(v.y*12),grown=v.s*Math.pow(1+i,N),need=v.g-grown,m=need<=0?0:i===0?need/N:need*i/(Math.pow(1+i,N)-1),P=[],Q=[],X=[];let b=v.s,ct=v.s;
+ for(let k=0;k<=N;k++){if(k){b=b*(1+i)+m;ct+=m}if(k%Math.max(1,Math.round(N/36))===0||k===N){P.push(b);Q.push(ct);X.push(k?"Month "+k:"Now")}}
+ return{cards:[["Save each month",money(m,2),"",1],["You'll put in",money(v.s+m*N)],["Interest helps with",money(Math.max(0,v.g-(v.s+m*N)))]],
+ plain:need<=0?`You're already on track: <strong>${money(v.s)}</strong> growing at ${pct(v.r)} reaches <strong>${money(v.g)}</strong> in ${yrs(v.y)} with nothing more added.`:`To reach <strong>${money(v.g)}</strong> in ${yrs(v.y)}, save about <strong>${money(m,2)} a month</strong>. That's roughly ${money(m*12/52,2)} a week.`,
+ bar:[["You put in",v.s+m*N,C.blue],["Interest",Math.max(0,v.g-(v.s+m*N)),C.acc]],
+ chart:[[{name:"Savings balance",pts:P,c:C.acc,fill:1},{name:"What you put in",pts:Q,c:C.blue,dash:1}],X,"Savings over time"]}},
+learn:["Pay yourself first: set up an automatic transfer on payday so saving happens before spending.","For short-term goals, keep money somewhere safe and easy to reach, like a savings account.","APY shows what you actually earn in a year with compounding. Rates change, so check your bank's current rate.","Breaking a big goal into a weekly number makes it feel doable."]},
+
+{id:"inflation",tab:"Inflation",title:"What inflation does to your money",
+intro:"Inflation means prices rise over time, so the same dollar buys less. Here's what today's prices and today's dollars look like years from now.",
+ctl:[["a","Amount today",10,100000,10,1000,"$"],["r","Inflation per year",0,10,0.1,3,"%"],["y","Years",1,50,1,10,"yr"]],
+calc(v){const f=Math.pow(1+v.r/100,v.y),P=[],Q=[],X=[];for(let k=0;k<=v.y;k++){P.push(v.a*Math.pow(1+v.r/100,k));Q.push(v.a/Math.pow(1+v.r/100,k));X.push(k?"Year "+k:"Now")}
+ return{cards:[["Same stuff will cost",money(v.a*f),"in "+yrs(v.y),1],[`${money(v.a,0)} will buy what`,money(v.a/f),"costs today"],["Buying power lost",pct(+((1-1/f)*100).toFixed(1))]],
+ plain:`At <strong>${pct(v.r)}</strong> inflation, something that costs <strong>${money(v.a)}</strong> today would cost about <strong>${money(v.a*f)}</strong> in ${yrs(v.y)}. Cash sitting still loses buying power, which is why savings that earn interest matter.`,
+ chart:[[{name:"Price of the same stuff",pts:P,c:C.acc,fill:1},{name:"What today's dollars buy",pts:Q,c:C.blue,dash:1}],X,"Inflation over time"]}},
+learn:["Inflation is measured as the average change in prices; your own costs may rise faster or slower.","If your savings earn less than inflation, your money loses buying power even as the balance grows.","This uses one steady rate. Real inflation changes from year to year."]}
+];
+
+const LOOK={interest:["#C4F042","How fast does money grow?"],loan:["#6C8CFF","What does a car loan really cost?"],mortgage:["#FF7A59","What will a house cost a month?"],card:["#FF7EC8","How long to pay off a card?"],insurance:["#FFD43B","Low or high deductible?"],save:["#4FE3A2","How much should I save?"],inflation:["#A78BFA","Why do prices keep rising?"],glossary:["#FFB13D","What does that word mean?"]};
+const PAL=Object.values(LOOK).map(x=>x[0]);
+const GLOSS=[["APR","Annual percentage rate: the yearly cost of a loan, including the interest rate and certain fees. Use it to compare loans."],["APY","Annual percentage yield: what savings actually earn in a year, including compounding. Use it to compare savings accounts."],["Principal","The amount you borrowed or saved, not counting interest."],["Interest","The price of using money: paid to you when you save, paid by you when you borrow."],["Compound interest","Interest that's added to your balance and then earns interest itself."],["Amortization","Paying off a loan with regular payments that cover interest first and principal second."],["Loan term","How long you have to pay a loan back, like 60 months or 30 years."],["Down payment","The cash you pay up front when you buy a car or home; the rest is borrowed."],["Negative equity","Owing more on something, usually a car, than it's worth."],["Out-the-door price","The full price of a car including fees, taxes, registration and add-ons."],["PMI","Private mortgage insurance: usually required with less than 20% down on a conventional home loan. Protects the lender."],["Escrow","An account your lender uses to pay your property taxes and home insurance from your monthly payment."],["Property tax","A yearly tax on real estate set by your local government."],["Premium","What you pay to keep an insurance policy, monthly or yearly."],["Deductible","What you pay out of pocket on a claim before insurance pays the rest."],["Liability coverage","Insurance that pays for injuries or damage you cause to others, up to your limits."],["Replacement cost","Insurance that pays to replace a damaged item with a new one."],["Actual cash value","Insurance that pays what an item was worth after depreciation, which is usually less than replacement cost."],["Minimum payment","The smallest amount a credit card lets you pay without a late fee. Paying only this keeps most of your money going to interest."],["Statement balance","What you owed when your credit card bill was made. Paying it in full by the due date usually avoids interest on purchases."],["Inflation","The general rise in prices over time, which lowers what a dollar can buy."],["Rule of 72","A shortcut: 72 divided by an interest rate is about how many years money takes to double."]];
+
+const K="moneyexplained1";
+let st={tab:"interest",v:{}};
+try{const s=JSON.parse(localStorage.getItem(K)||"null");if(s)st={...st,...s}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const $=i=>document.getElementById(i);
+TOOLS.forEach(t=>{st.v[t.id]={...Object.fromEntries(t.ctl.map(c=>[c[0],Array.isArray(c[2])?c[3]:c[5]])),...(st.v[t.id]||{})}});
+const unit={"$":["$",""],"%":["","%"],"yr":["","yrs"],"mo":["","mo"]};
+
+const ALL=()=>[...TOOLS.map(t=>[t.id,t.tab]),["glossary","Glossary"]];
+function tabs(){$("tabs").innerHTML=ALL().map(([id,n])=>`<button role="tab" data-tab="${id}" aria-selected="${st.tab===id}" style="--c:${LOOK[id][0]}">${n}</button>`).join("");
+ $("tiles").innerHTML=ALL().map(([id,n])=>`<button class="tile" data-tab="${id}" style="--c:${LOOK[id][0]}"><b>${n}</b><span>${LOOK[id][1]}</span></button>`).join("")}
+function ctlHTML(t,c){const [k,l]=c,val=st.v[t.id][k],id=t.id+"-"+k;
+ if(Array.isArray(c[2]))return `<div class="ctl"><div class="row"><label for="${id}">${l}</label><select id="${id}" data-k="${k}">${c[2].map(o=>`<option value="${o[0]}"${o[0]==val?" selected":""}>${o[1]}</option>`).join("")}</select></div></div>`;
+ const [,,mn,mx,sp,,u]=c,[pre,suf]=unit[u];
+ return `<div class="ctl"><div class="row"><label for="${id}">${l}</label><span class="num">${pre?`<span>${pre}</span>`:""}<input id="${id}" type="number" inputmode="decimal" min="${mn}" max="${mx}" step="${sp}" value="${val}" data-k="${k}">${suf?`<span>${suf}</span>`:""}</span></div><input type="range" min="${mn}" max="${mx}" step="${sp}" value="${val}" data-k="${k}" aria-label="${l}" style="--p:${(val-mn)/(mx-mn)*100}%"></div>`}
+function show(){
+ tabs();
+ $("mainband").style.setProperty("--tc",LOOK[st.tab][0]);
+ if(st.tab==="glossary"){
+  $("main").innerHTML=`<div class="intro"><span class="tag">Glossary</span><h2>Money words, in plain English</h2><p>Every term these tools use, explained in a sentence or two.</p></div><input class="search" id="q" type="search" placeholder="Search terms" aria-label="Search terms"><dl class="gloss" id="gl"></dl>`;
+  const draw=q=>{$("gl").innerHTML=GLOSS.filter(g=>(g[0]+" "+g[1]).toLowerCase().includes(q)).map((g,i)=>`<div class="box" style="--c:${PAL[i%PAL.length]}"><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join("")||"<p>No matching terms.</p>"};
+  draw("");$("q").addEventListener("input",e=>draw(e.target.value.toLowerCase().trim()));return}
+ const t=TOOLS.find(x=>x.id===st.tab)||TOOLS[0];
+ $("main").innerHTML=`<div class="intro"><span class="tag">${t.tab}</span><h2>${t.title}</h2><p>${t.intro}</p></div><div class="tool"><div class="ctls box"><div class="head">Your numbers</div><div class="body"><p class="hint">These are examples. Change them to match yours.</p>${t.ctl.map(c=>ctlHTML(t,c)).join("")}</div></div><div id="out"></div></div><details class="learn box"><summary>Learn the basics</summary><ul>${t.learn.map(l=>`<li>${l}</li>`).join("")}</ul></details>`;
+ out();
+}
+function out(){
+ const t=TOOLS.find(x=>x.id===st.tab);if(!t)return;
+ const v=Object.fromEntries(Object.entries(st.v[t.id]).map(([k,x])=>[k,typeof x==="string"&&isNaN(+x)?x:(t.ctl.find(c=>c[0]===k&&Array.isArray(c[2]))?String(x):+x)]));
+ const r=t.calc(v);
+ $("out").innerHTML=`<div class="cards">${r.cards.map(c=>`<div class="card box${c[3]?" hi":""}"><small>${c[0]}</small><b>${c[1]}</b>${c[2]?`<em>${c[2]}</em>`:""}</div>`).join("")}</div>
+ <p class="plain box" aria-live="polite">${r.plain}</p>
+ ${r.bar?`<section class="panel box"><h3>Where the money goes</h3>${bar(r.bar)}</section>`:""}
+ ${r.chart?`<section class="panel box"><h3>Over time</h3>${chart(...r.chart)}${r.cmp?`<p class="cmp">${r.cmp}</p>`:""}</section>`:r.cmp?`<p class="cmp">${r.cmp}</p>`:""}`;
+}
+const pick=(e,jump)=>{const b=e.target.closest("[data-tab]");if(!b)return;st.tab=b.dataset.tab;save();history.replaceState(null,"","#"+st.tab);show();if(jump)$("navbar").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});else document.querySelector(`#tabs [data-tab="${st.tab}"]`)?.scrollIntoView?.({inline:"nearest",block:"nearest"})};
+$("tabs").addEventListener("click",e=>pick(e,0));
+$("tiles").addEventListener("click",e=>pick(e,1));
+$("main").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const t=TOOLS.find(x=>x.id===st.tab);let val=e.target.value;
+ if(e.target.type==="number"||e.target.type==="range"){const c=t.ctl.find(c=>c[0]===k);val=+val;if(e.target.type==="number"&&(val<c[2]||val>c[3]||e.target.value===""))return;}
+ st.v[t.id][k]=val;
+ e.target.closest(".ctl").querySelectorAll("input").forEach(i=>{if(i!==e.target)i.value=val;if(i.type==="range")i.style.setProperty("--p",(val-i.min)/(i.max-i.min)*100+"%")});
+ save();out()});
+$("main").addEventListener("change",e=>{if(e.target.type!=="number")return;const t=TOOLS.find(x=>x.id===st.tab),c=t.ctl.find(c=>c[0]===e.target.dataset.k);let val=Math.min(c[3],Math.max(c[2],+e.target.value||c[2]));st.v[t.id][c[0]]=val;e.target.closest(".ctl").querySelectorAll("input").forEach(i=>{i.value=val;if(i.type==="range")i.style.setProperty("--p",(val-i.min)/(i.max-i.min)*100+"%")});save();out()});
+const fromHash=()=>{const h=location.hash.slice(1);return h==="glossary"||TOOLS.some(t=>t.id===h)?h:""};
+addEventListener("hashchange",()=>{const h=fromHash();if(h&&h!==st.tab){st.tab=h;show()}});
+const start=d=>{if(d&&d.v)st={...st,...d};st.tab=fromHash()||st.tab;show()};
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
