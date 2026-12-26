@@ -44,22 +44,44 @@ button,input,select{font:inherit;color:inherit}
 .tile.big b{font-size:clamp(22px,2.4vw,30px)}
 .tile.big span{font-size:15px}
 .bigtiles+.tiles{margin-top:14px}
-#navbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2.5px solid var(--ink)}
-nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav button{flex:none;min-height:44px;padding:8px 16px;border:2.5px solid var(--ink);border-radius:99px;background:var(--panel);font-weight:800;cursor:pointer}
-nav button[aria-selected=true]{background:var(--c);color:var(--dark);box-shadow:3px 3px 0 var(--ink)}
+#bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2.5px solid var(--ink)}
+.barin{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px)}
+@media(min-width:1260px){.barin{padding-inline:0}}
+.brand{all:unset;cursor:pointer;font:800 clamp(19px,2vw,23px) "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.brand:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+#menus{display:flex;gap:8px;align-items:center}
+.pill{min-height:44px;padding:8px 14px;border:2.5px solid var(--ink);border-radius:99px;background:var(--panel);font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pill[aria-expanded=true],.pill.on{background:var(--c,var(--tc));color:var(--dark);box-shadow:3px 3px 0 var(--ink)}
+.dd{position:relative}
+.ddm{position:absolute;right:0;top:calc(100% + 10px);min-width:240px;background:var(--panel);border:2.5px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:8px;display:grid;gap:2px;z-index:30}
+.ddm[hidden]{display:none}
+.ddm button,.mpanel button{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 12px;border-radius:10px;font-weight:700;min-height:44px;display:flex;align-items:center}
+.ddm button:hover,.ddm button:focus-visible,.mpanel button:hover,.mpanel button:focus-visible{background:var(--c);color:var(--dark)}
+.ddm button[aria-current=page],.mpanel button[aria-current=page]{background:var(--c);color:var(--dark)}
+.mbtn{display:none}
+@media(max-width:860px){#menus{display:none}.mbtn{display:inline-flex}}
+.mpanel{border-top:2.5px solid var(--ink);padding:6px max(5vw,16px) 18px;max-height:calc(100vh - 70px);overflow:auto}
+.mpanel[hidden]{display:none}
+.mpanel h4{font:800 14px Figtree,sans-serif;color:var(--muted);margin:14px 0 4px}
+.mpanel .grp{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+@media(min-width:861px){.mpanel{display:none!important}}
 </style>
-<header id="top" class="band">
+<header id="bar">
+ <div class="barin">
+  <button class="brand" data-go="home">Money, Explained</button>
+  <nav id="menus" aria-label="Main menu"></nav>
+  <button id="mbtn" class="pill mbtn" aria-expanded="false" aria-controls="mpanel">Menu<svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+ </div>
+ <div id="mpanel" class="mpanel" hidden></div>
+</header>
+<section id="top" class="band">
  <div class="wrap">
   <span class="hello">Free. No sign-up. No jargon.</span>
   <h1>Money stuff, finally makes sense.</h1>
   <p class="sub">Your first car, your first apartment, and the money stuff in between. Drag the sliders and watch the real numbers change.</p>
   <div class="bigtiles" id="bigtiles"></div>
-  <div class="tiles" id="tiles"></div>
  </div>
-</header>
-<div id="navbar"><div class="wrap band" style="padding-block:0"><nav id="tabs" role="tablist" aria-label="Topics"></nav></div></div>
+</section>
 
 <style>
 .tag{display:inline-block;background:var(--tc);color:var(--dark);border:2.5px solid var(--ink);border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px;margin-bottom:12px}
@@ -72,7 +94,7 @@ nav button[aria-selected=true]{background:var(--c);color:var(--dark);box-shadow:
 .intro h2{font-size:clamp(32px,5vw,52px);max-width:20ch}
 .intro p{color:var(--muted);max-width:66ch;margin:12px 0 0;font-size:18px}
 .tool{display:grid;gap:22px;margin-top:24px}
-@media(min-width:880px){.tool{grid-template-columns:minmax(300px,390px) 1fr;align-items:start}.ctls{position:sticky;top:84px}}
+@media(min-width:880px){.tool{grid-template-columns:minmax(300px,390px) 1fr;align-items:start}.ctls{position:sticky;top:90px}}
 .ctls{overflow:hidden}
 .ctls .head{background:var(--tc);color:var(--dark);border-bottom:2.5px solid var(--ink);padding:12px 18px;font:800 18px "Bricolage Grotesque",sans-serif}
 .ctls .body{padding:6px 18px 14px}
@@ -122,7 +144,7 @@ details.learn li::marker{color:var(--ink)}
 .gloss dd{margin:0;padding:12px 16px}
 .search{margin-top:18px;width:100%;max-width:440px;min-height:50px;border:2.5px solid var(--ink);border-radius:12px;padding:0 16px;background:var(--panel);font-size:17px;box-shadow:4px 4px 0 var(--ink)}
 </style>
-<main class="band" id="mainband"><div class="wrap" id="main"><p>Loading…</p></div></main>
+<main class="band" id="mainband" style="scroll-margin-top:70px"><div class="wrap" id="main"><p>Loading…</p></div></main>
 
 <style>
 footer{background:var(--ink);color:var(--bg);font-size:15px;margin-top:20px}
@@ -343,9 +365,14 @@ const unit={"$":["$",""],"%":["","%"],"yr":["","yrs"],"mo":["","mo"],"mi":["","m
 
 const ALL=()=>[["car","First car"],["apt","First apartment"],...TOOLS.filter(t=>!t.group).map(t=>[t.id,t.tab]),["glossary","Glossary"]];
 const cur=()=>GROUPS[st.tab]?TOOLS.find(t=>t.id===(st.sub[st.tab]||GROUPS[st.tab].tools[0])):TOOLS.find(t=>t.id===st.tab);
-function tabs(){$("tabs").innerHTML=ALL().map(([id,n])=>`<button role="tab" data-tab="${id}" aria-selected="${st.tab===id}" style="--c:${LOOK[id][0]}">${n}</button>`).join("");
- $("bigtiles").innerHTML=Object.entries(GROUPS).map(([id,g])=>`<button class="tile big" data-tab="${id}" style="--c:${LOOK[id][0]}"><em>Start here</em><b>${LOOK[id][1]}</b><span>${g.list}</span></button>`).join("");
- $("tiles").innerHTML=ALL().filter(([id])=>!GROUPS[id]).map(([id,n])=>`<button class="tile" data-tab="${id}" style="--c:${LOOK[id][0]}"><b>${LOOK[id][2]||n}</b><span>${LOOK[id][1]}</span></button>`).join("")}
+const CHEV='<svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
+const MENU=()=>[{id:"car",name:"First car",c:LOOK.car[0],items:GROUPS.car.tools.map(id=>["car-"+id,TOOLS.find(t=>t.id===id).tab])},{id:"apt",name:"First apartment",c:LOOK.apt[0],items:GROUPS.apt.tools.map(id=>["apt-"+id,TOOLS.find(t=>t.id===id).tab])},{id:"tools",name:"Money tools",c:LOOK.interest[0],items:TOOLS.filter(t=>!t.group).map(t=>[t.id,t.tab])}];
+const curKey=()=>st.tab+(GROUPS[st.tab]?"-"+cur().id:"");
+const inMenu=m=>m.items.some(([k])=>k===curKey());
+function tabs(){const k=curKey(),M=MENU();
+ $("menus").innerHTML=M.map(m=>`<div class="dd" style="--c:${m.c}"><button class="pill${inMenu(m)?" on":""}" aria-expanded="false" aria-controls="dd-${m.id}" data-dd="${m.id}">${m.name}${CHEV}</button><div class="ddm" id="dd-${m.id}" hidden>${m.items.map(([key,n])=>`<button data-go="${key}"${key===k?' aria-current="page"':""}>${n}</button>`).join("")}</div></div>`).join("")+`<button class="pill${k==="glossary"?" on":""}" style="--c:${LOOK.glossary[0]}" data-go="glossary">Glossary</button>`;
+ $("mpanel").innerHTML=M.map(m=>`<h4>${m.name}</h4><div class="grp" style="--c:${m.c}">${m.items.map(([key,n])=>`<button data-go="${key}"${key===k?' aria-current="page"':""}>${n}</button>`).join("")}</div>`).join("")+`<h4>More</h4><div class="grp" style="--c:${LOOK.glossary[0]}"><button data-go="glossary"${k==="glossary"?' aria-current="page"':""}>Glossary</button></div>`;
+ $("bigtiles").innerHTML=Object.entries(GROUPS).map(([id,g])=>`<button class="tile big" data-go="${id}" style="--c:${LOOK[id][0]}"><em>Start here</em><b>${LOOK[id][1]}</b><span>${g.list}</span></button>`).join("")}
 function ctlHTML(t,c){const [k,l]=c,val=st.v[t.id][k],id=t.id+"-"+k;
  if(Array.isArray(c[2]))return `<div class="ctl"><div class="row"><label for="${id}">${l}</label><select id="${id}" data-k="${k}">${c[2].map(o=>`<option value="${o[0]}"${o[0]==val?" selected":""}>${o[1]}</option>`).join("")}</select></div></div>`;
  const [,,mn,mx,sp,,u]=c,[pre,suf]=unit[u];
@@ -373,10 +400,16 @@ function out(){
  ${r.chart?`<section class="panel box"><h3>Over time</h3>${chart(...r.chart)}${r.cmp?`<p class="cmp">${r.cmp}</p>`:""}</section>`:r.cmp?`<p class="cmp">${r.cmp}</p>`:""}`;
 }
 const hashOf=()=>"#"+st.tab+(GROUPS[st.tab]?"-"+cur().id:"");
-const pick=(e,jump)=>{const b=e.target.closest("[data-tab]");if(!b)return;st.tab=b.dataset.tab;save();history.replaceState(null,"",hashOf());show();if(jump)$("navbar").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});else document.querySelector(`#tabs [data-tab="${st.tab}"]`)?.scrollIntoView?.({inline:"nearest",block:"nearest"})};
-$("tabs").addEventListener("click",e=>pick(e,0));
-$("tiles").addEventListener("click",e=>pick(e,1));
-$("bigtiles").addEventListener("click",e=>pick(e,1));
+const closeMenus=()=>{document.querySelectorAll("[data-dd]").forEach(b=>{b.setAttribute("aria-expanded","false");$("dd-"+b.dataset.dd).hidden=true});$("mpanel").hidden=true;$("mbtn").setAttribute("aria-expanded","false")};
+function go(key){closeMenus();if(key==="home"){scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return}
+ const [g,s]=key.split("-");if(GROUPS[g]){st.tab=g;if(s)st.sub[g]=s}else st.tab=key;save();history.replaceState(null,"",hashOf());show();
+ $("mainband").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+document.addEventListener("click",e=>{const dd=e.target.closest("[data-dd]");
+ if(dd){const open=dd.getAttribute("aria-expanded")==="true";closeMenus();if(!open){dd.setAttribute("aria-expanded","true");const m=$("dd-"+dd.dataset.dd);m.hidden=false;m.querySelector("button")?.focus()}return}
+ if(e.target.closest("#mbtn")){const open=$("mpanel").hidden;closeMenus();$("mpanel").hidden=!open;$("mbtn").setAttribute("aria-expanded",String(open));return}
+ const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
+ if(!e.target.closest(".ddm,.mpanel"))closeMenus()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const was=document.querySelector('[data-dd][aria-expanded="true"]');closeMenus();was?.focus()}});
 $("main").addEventListener("click",e=>{const b=e.target.closest("[data-sub]");if(!b)return;st.sub[st.tab]=b.dataset.sub;save();history.replaceState(null,"",hashOf());show()});
 $("main").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const t=cur();let val=e.target.value;
  if(e.target.type==="number"||e.target.type==="range"){const c=t.ctl.find(c=>c[0]===k);val=+val;if(e.target.type==="number"&&(val<c[2]||val>c[3]||e.target.value===""))return;}
