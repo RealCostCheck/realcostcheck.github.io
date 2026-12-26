@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Money, Explained</title>
-<meta name="claude:search" content="A bright, playful plain-English money guide with interactive sliders: compound interest, car and personal loans, mortgages, credit card payoff, insurance deductibles, savings goals and inflation, plus a glossary of money terms. Each tool shows results, a chart and a one-line explanation. Works like a set of personal finance calculators.">
+<meta name="claude:search" content="A bright, playful plain-English money guide with interactive sliders: first-car calculators (out-the-door price, 0% vs cash back, real monthly cost, trade-in), first-apartment calculators (real rent, move-in cash, affordable rent, roommate split), compound interest, car and personal loans, mortgages, credit card payoff, insurance deductibles, savings goals and inflation, plus a glossary of money terms. Each tool shows results, a chart and a one-line explanation. Works like a set of personal finance calculators.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -37,6 +37,13 @@ button,input,select{font:inherit;color:inherit}
 .tile:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
 .tile:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 .tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.bigtiles{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px}
+@media(min-width:640px){.bigtiles{grid-template-columns:1fr 1fr}}
+.tile.big{min-height:0;padding:18px 20px;gap:6px}
+.tile.big em{font-style:normal;font-weight:800;font-size:13px;background:var(--dark);color:#fff;align-self:flex-start;padding:3px 10px;border-radius:99px}
+.tile.big b{font-size:clamp(22px,2.4vw,30px)}
+.tile.big span{font-size:15px}
+.bigtiles+.tiles{margin-top:14px}
 #navbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2.5px solid var(--ink)}
 nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
@@ -47,7 +54,8 @@ nav button[aria-selected=true]{background:var(--c);color:var(--dark);box-shadow:
  <div class="wrap">
   <span class="hello">Free. No sign-up. No jargon.</span>
   <h1>Money stuff, finally makes sense.</h1>
-  <p class="sub">Interest, loans, mortgages, credit cards and insurance. Drag the sliders and watch the real numbers change.</p>
+  <p class="sub">Your first car, your first apartment, and the money stuff in between. Drag the sliders and watch the real numbers change.</p>
+  <div class="bigtiles" id="bigtiles"></div>
   <div class="tiles" id="tiles"></div>
  </div>
 </header>
@@ -55,6 +63,12 @@ nav button[aria-selected=true]{background:var(--c);color:var(--dark);box-shadow:
 
 <style>
 .tag{display:inline-block;background:var(--tc);color:var(--dark);border:2.5px solid var(--ink);border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px;margin-bottom:12px}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.subnav button{min-height:44px;padding:8px 16px;border:2.5px solid var(--ink);border-radius:12px;background:var(--panel);font-weight:800;cursor:pointer}
+.subnav button[aria-selected=true]{background:var(--tc);color:var(--dark);box-shadow:3px 3px 0 var(--ink)}
+.subintro{margin-top:22px}
+.subintro h3{font-size:clamp(24px,3.2vw,32px)}
+.subintro p{color:var(--muted);max-width:66ch;margin:8px 0 0}
 .intro h2{font-size:clamp(32px,5vw,52px);max-width:20ch}
 .intro p{color:var(--muted);max-width:66ch;margin:12px 0 0;font-size:18px}
 .tool{display:grid;gap:22px;margin-top:24px}
@@ -117,6 +131,7 @@ footer b{font:800 22px "Bricolage Grotesque",sans-serif;display:block;margin-bot
 </style>
 <footer class="band"><div class="wrap"><b>Money, Explained</b>
  <p>These tools give estimates for learning. Real loans, policies and accounts have their own fees, rules and rounding, so your actual numbers will differ.</p>
+ <p>On realcostcheck.github.io, visits are counted anonymously with GoatCounter, which uses no cookies and collects no personal data.</p>
  <p>Default numbers are examples, not current market rates. This site is education, not financial, insurance, tax or legal advice.</p>
 </div></footer>
 
@@ -228,24 +243,109 @@ calc(v){const f=Math.pow(1+v.r/100,v.y),P=[],Q=[],X=[];for(let k=0;k<=v.y;k++){P
  return{cards:[["Same stuff will cost",money(v.a*f),"in "+yrs(v.y),1],[`${money(v.a,0)} will buy what`,money(v.a/f),"costs today"],["Buying power lost",pct(+((1-1/f)*100).toFixed(1))]],
  plain:`At <strong>${pct(v.r)}</strong> inflation, something that costs <strong>${money(v.a)}</strong> today would cost about <strong>${money(v.a*f)}</strong> in ${yrs(v.y)}. Cash sitting still loses buying power, which is why savings that earn interest matter.`,
  chart:[[{name:"Price of the same stuff",pts:P,c:C.acc,fill:1},{name:"What today's dollars buy",pts:Q,c:C.blue,dash:1}],X,"Inflation over time"]}},
-learn:["Inflation is measured as the average change in prices; your own costs may rise faster or slower.","If your savings earn less than inflation, your money loses buying power even as the balance grows.","This uses one steady rate. Real inflation changes from year to year."]}
+learn:["Inflation is measured as the average change in prices; your own costs may rise faster or slower.","If your savings earn less than inflation, your money loses buying power even as the balance grows.","This uses one steady rate. Real inflation changes from year to year."]},
+{id:"otd",group:"car",tab:"Out-the-door price",title:"What the car really costs out the door",
+intro:"The sticker price isn't what you pay. Add the dealer's doc fee, add-ons, sales tax and registration, take off rebates and your trade-in, and you have the real number to negotiate.",
+ctl:[["p","Car price",1000,100000,250,28000,"$"],["a","Add-ons (warranty, coatings, etc.)",0,10000,50,1200,"$"],["d","Dealer doc fee",0,1500,10,500,"$"],["t","Sales tax rate",0,12,0.05,6,"%"],["r","Title & registration",0,2000,10,350,"$"],["b","Rebates",0,10000,100,0,"$"],["i","Trade-in value",0,60000,250,0,"$"],["x","Trade-in lowers the taxed amount?",[["1","Yes"],["0","No"]],"1"],["w","Cash down payment",0,50000,250,3000,"$"]],
+calc(v){const taxable=Math.max(0,v.p+v.a+v.d-(v.x==="1"?v.i:0)),tax=taxable*v.t/100,otd=v.p+v.a+v.d+tax+v.r-v.b,fin=Math.max(0,otd-v.i-v.w);
+ return{cards:[["Out-the-door price",money(otd),"",1],["Sales tax",money(tax)],["Over the sticker price",money(otd-v.p)],["Amount to finance",money(fin),"after trade-in and down payment"]],
+ plain:`A <strong>${money(v.p)}</strong> car comes to <strong>${money(otd)}</strong> out the door, ${money(Math.abs(otd-v.p))} ${otd>=v.p?"more":"less"} than the sticker. After your trade-in and down payment, you'd finance about <strong>${money(fin)}</strong>.`,
+ bar:[["Car price",v.p,C.blue],["Add-ons",v.a,C.good],["Doc fee",v.d,C.gray],["Sales tax",tax,C.acc],["Title & registration",v.r,"#FFD43B"]].filter(p=>p[1]>0),
+ cmp:v.b>0?`Your rebate takes <b>${money(v.b)}</b> off the total.`:"Ask each dealer for this number in writing, itemized, before you visit."}},
+learn:["Ask several dealers for an itemized out-the-door price in writing, on the same car.","Doc fees, and whether they're capped, depend on your state.","Add-ons like paint protection, window etching or extended warranties are usually negotiable. Ask for the price without each one.","Many states tax only the price minus your trade-in, but not all. Check your state's rule.","Negotiate the total, not the monthly payment. A longer loan can hide a higher price."]},
+
+{id:"zero",group:"car",tab:"0% vs cash back",title:"0% financing or cash back?",
+intro:"Dealers often make you pick one: 0% financing or a cash rebate. The right choice depends on the rate you could get somewhere else.",
+ctl:[["p","Car price",5000,100000,500,35000,"$"],["b","Cash-back rebate",0,10000,250,3000,"$"],["r","Your loan rate elsewhere",0,20,0.1,6,"%"],["n","Loan length",24,84,12,60,"mo"]],
+calc(v){const A=pmt(v.p,0,v.n),B=pmt(v.p-v.b,v.r,v.n),tB=B*v.n,d=tB-v.p,win=d>0?"0% APR":"Cash back";
+ let lo=0,hi=40;for(let k=0;k<50;k++){const m=(lo+hi)/2;pmt(v.p-v.b,m,v.n)*v.n<v.p?lo=m:hi=m}const be=v.b>0?lo:0;
+ return{cards:[["0% APR",money(A,2)+"/mo","total "+money(v.p)],["Cash back + your loan",money(B,2)+"/mo","total "+money(tB)],["Winner",win,"saves "+money(Math.abs(d)),1]],
+ plain:`Taking 0% means paying the full <strong>${money(v.p)}</strong>. Taking ${money(v.b)} off and borrowing at ${pct(v.r)} costs about ${money(tB)} in total. <strong>${win} wins by ${money(Math.abs(d))}</strong>.`,
+ bar:[["0% APR total",v.p,C.blue],["Cash back total",tB,C.acc]],
+ cmp:v.b>0?`Cash back wins whenever your loan rate is below about <b>${be.toFixed(1)}%</b>. Above that, take the 0%.`:"Add a rebate amount to compare."}},
+learn:["Automakers often make you choose special financing or a cash rebate, not both.","0% deals usually need excellent credit. Get pre-approved first so you know your real rate.","Paying cash? Take the rebate. 0% financing saves you nothing if you don't borrow.","Compare the total cost, not the monthly payment."]},
+
+{id:"cost",group:"car",tab:"Real monthly cost",title:"What your car really costs each month",
+intro:"Your payment is only part of it. Insurance, gas, upkeep, fees and the value your car loses every year all count.",
+ctl:[["p","Car payment",0,2000,10,450,"$"],["i","Insurance per month",0,800,5,160,"$"],["m","Miles driven per month",0,4000,50,1000,"mi"],["g","Gas mileage",5,80,1,28,"mpg"],["f","Gas price per gallon",1,10,0.05,3.5,"$"],["s","Maintenance & repairs per month",0,500,5,80,"$"],["o","Registration & parking per month",0,600,5,30,"$"],["v","Car's current value",0,100000,500,22000,"$"],["d","Value lost per year",0,40,1,15,"%"]],
+calc(v){const gas=v.g>0?v.m/v.g*v.f:0,dep=v.v*v.d/100/12,tot=v.p+v.i+gas+v.s+v.o+dep;
+ return{cards:[["Real monthly cost",money(tot,0),"",1],["Per year",money(tot*12)],["Per mile",v.m>0?money(tot/v.m,2):"—"],["Payment's share",tot>0?Math.round(v.p/tot*100)+"%":"—","of the real cost"]],
+ plain:`Your payment is ${money(v.p)}, but the car really costs about <strong>${money(tot,0)} a month</strong>, or ${money(tot*12)} a year. That's <strong>${v.m>0?money(tot/v.m,2):"—"}</strong> for every mile you drive.`,
+ bar:[["Payment",v.p,C.blue],["Insurance",v.i,C.acc],["Gas",gas,"#FFD43B"],["Maintenance",v.s,C.good],["Registration & parking",v.o,C.gray],["Value lost",dep,"#FF7A59"]].filter(p=>p[1]>0)}},
+learn:["Depreciation is the value your car loses each year. You don't pay it monthly, but you lose it when you sell or trade in.","New cars usually lose value fastest in their first few years. Older cars lose less but may need more repairs.","Use your real insurance bill and last year's repair costs for the most honest number.","Cost per mile is a handy way to compare two cars, or a long commute against a closer job."]},
+
+{id:"trade",group:"car",tab:"Trade-in check",title:"Do you owe more than your car is worth?",
+intro:"If your loan is bigger than your car's value, that gap (negative equity) usually gets added to your next loan. Here's what that really costs.",
+ctl:[["o","What you still owe",0,80000,250,20000,"$"],["v","Trade-in offer",0,80000,250,14000,"$"],["n","Next car's out-the-door price",5000,120000,500,32000,"$"],["r","Loan rate",0,20,0.1,7,"%"],["t","Loan length",24,96,12,72,"mo"]],
+calc(v){const eq=v.v-v.o,neg=Math.max(0,-eq);
+ if(eq>=0){const L=Math.max(0,v.n-eq),P=pmt(L,v.r,v.t);return{cards:[["Your equity",money(eq),"put it toward the next car",1],["New loan",money(L)],["Monthly payment",money(P,2)]],
+  plain:`Good news: your car is worth <strong>${money(eq)}</strong> more than you owe. Put that toward the next car and you'd borrow ${money(L)}, about <strong>${money(P,2)} a month</strong>.`,
+  bar:[["Next car",v.n,C.blue],["Your equity",eq,C.good]]}}
+ const pc=pmt(v.n,v.r,v.t),pw=pmt(v.n+neg,v.r,v.t),xi=(pw*v.t-(v.n+neg))-(pc*v.t-v.n);
+ return{cards:[["Underwater by",money(neg),"you owe more than it's worth",1],["Payment if rolled in",money(pw,2),"vs "+money(pc,2)+" without"],["Extra interest",money(xi),"from rolling it in"],["Total extra cost",money(neg+xi)]],
+ plain:`You owe ${money(v.o)} but the car's worth ${money(v.v)}, so you're <strong>${money(neg)} underwater</strong>. Roll that into a ${v.t}-month loan at ${pct(v.r)} and you'd pay about <strong>${money(pw,2)} a month</strong> instead of ${money(pc,2)}, plus ${money(xi)} more in interest on top of the ${money(neg)}.`,
+ bar:[["Next car",v.n,C.blue],["Old loan rolled in",neg,C.acc],["Extra interest",xi,C.gray]]}},
+learn:["Ask your lender for a payoff quote. It's usually a bit different from your statement balance because it includes interest to a set date.","A written offer from a dealer or online buyer is a real number. Pricing sites give estimates.","If you're underwater, options include keeping the car longer, paying the difference in cash, or selling it yourself.","\"We'll pay off your trade no matter what\" usually means the difference goes into your new loan."]},
+
+{id:"rent",group:"apt",tab:"Real monthly rent",title:"What the apartment really costs each month",
+intro:"The listed rent is where it starts. Required fees, utilities and renters insurance are part of what you'll actually pay.",
+ctl:[["r","Listed rent",300,6000,25,1400,"$"],["a","Amenity fee",0,300,5,35,"$"],["s","Trash, pest & other required services",0,200,5,30,"$"],["t","Tech or package fee",0,100,5,15,"$"],["k","Parking",0,400,5,0,"$"],["p","Pet rent",0,200,5,0,"$"],["c","Rent payment fee",0,100,1,0,"$"],["u","Utilities (power, water, internet)",0,600,5,150,"$"],["i","Renters insurance",0,60,1,14,"$"]],
+calc(v){const fees=v.a+v.s+v.t+v.k+v.p+v.c,tot=v.r+fees+v.u+v.i,over=tot-v.r;
+ return{cards:[["Real monthly cost",money(tot,0),"",1],["Fees on top of rent",money(fees)],["Per year",money(tot*12)],["More than listed",v.r>0?Math.round(over/v.r*100)+"%":"—"]],
+ plain:`The listing says ${money(v.r)}, but with fees, utilities and insurance you'd really pay about <strong>${money(tot,0)} a month</strong>. That's <strong>${money(over)}</strong> more than the listed rent.`,
+ bar:[["Rent",v.r,C.blue],["Required fees",fees,C.acc],["Utilities",v.u,"#FFD43B"],["Renters insurance",v.i,C.good]].filter(p=>p[1]>0)}},
+learn:["Ask for the total monthly cost with every required fee, in writing, before you apply.","Some fees are optional (parking, pets) and some are required (amenity, trash). Ask which is which.","Paying rent by card or online can carry a fee. Ask whether there's a free way to pay.","Utilities vary by season and building. Ask the landlord or a current tenant what they usually run."]},
+
+{id:"movein",group:"apt",tab:"Move-in cash",title:"How much cash you need to move in",
+intro:"Before you get the keys, you'll usually pay first month's rent, a deposit and a few fees, plus the cost of actually moving.",
+ctl:[["r","Monthly rent",300,6000,25,1400,"$"],["l","Last month's rent up front?",[["0","No"],["1","Yes"]],"0"],["d","Security deposit",0,10000,50,1400,"$"],["a","Application fee (per person)",0,200,5,50,"$"],["n","Number of applicants",1,6,1,1,"n"],["m","Admin or move-in fee",0,1000,25,250,"$"],["p","Pet deposit or fee",0,1500,25,0,"$"],["v","Moving costs (truck, movers)",0,5000,50,300,"$"],["f","Basics to buy (bed, kitchen)",0,10000,50,500,"$"]],
+calc(v){const last=v.l==="1"?v.r:0,tot=v.r+last+v.d+v.a*v.n+v.m+v.p+v.v+v.f,gone=tot-v.r-last-v.d;
+ return{cards:[["Cash to move in",money(tot),"",1],["Usually refundable",money(v.d),"the security deposit, if no damage"],["Rent paid up front",money(v.r+last)],["Gone for good",money(gone),"fees, moving and setup"]],
+ plain:`To get the keys you'd need about <strong>${money(tot)}</strong> in hand. The ${money(v.d)} deposit usually comes back when you move out if there's no damage; <strong>${money(gone)}</strong> of it won't come back.`,
+ bar:[["Rent up front",v.r+last,C.blue],["Deposit",v.d,C.good],["Fees",v.a*v.n+v.m+v.p,C.acc],["Moving & setup",v.v+v.f,"#FFD43B"]].filter(p=>p[1]>0)}},
+learn:["Security deposit rules, like limits and how fast it must be returned, are set by your state and sometimes your city.","Application fees usually aren't refundable. Ask about requirements before applying to lots of places.","Take dated photos and video of the apartment on move-in day to protect your deposit.","Keep a cushion for surprises like utility deposits or setup fees."]},
+
+{id:"afford",group:"apt",tab:"Rent you can afford",title:"How much rent fits your income",
+intro:"A common rule of thumb is to keep housing around 30% of your income before taxes. Here's what that looks like for you.",
+ctl:[["y","Income per year (before taxes)",0,250000,1000,45000,"$"],["g","Share of income for housing",10,50,1,30,"%"],["f","Expected fees + utilities per month",0,800,10,200,"$"]],
+calc(v){const mo=v.y/12,h=mo*v.g/100,mr=Math.max(0,h-v.f),l3=mo/3;
+ return{cards:[["Target rent",money(mr,0),"after fees and utilities",1],["Total housing budget",money(h,0),"rent + fees + utilities"],["3× income check",money(l3,0),"max rent many landlords allow"],["Monthly income",money(mo,0),"before taxes"]],
+ plain:`On ${money(v.y)} a year (about ${money(mo,0)} a month before taxes), keeping housing at ${v.g}% gives you about <strong>${money(h,0)}</strong> a month for rent, fees and utilities together. Look for listed rent around <strong>${money(mr,0)}</strong>.`,
+ bar:[["Housing",h,C.acc],["Everything else",Math.max(0,mo-h),C.blue]]}},
+learn:["The 30% guideline is a rule of thumb. HUD considers households that spend more than 30% of income on housing to be cost-burdened.","Many landlords ask that your income be about 3 times the monthly rent.","The guideline uses income before taxes. If money is tight, try it with your take-home pay instead.","Count fees and utilities as housing, not just the listed rent."]},
+
+{id:"split",group:"apt",tab:"Roommate splitter",title:"Split rent fairly with roommates",
+intro:"An even split isn't always fair when rooms are different sizes. This splits the shared space evenly and the bedrooms by size.",
+ctl:[["r","Total monthly rent",500,10000,25,2400,"$"],["c","Share of rent for shared space",0,80,5,40,"%"],["a","Room 1 size",0,600,5,150,"sqft"],["b","Room 2 size",0,600,5,120,"sqft"],["e","Room 3 size (0 = none)",0,600,5,0,"sqft"],["f","Room 4 size (0 = none)",0,600,5,0,"sqft"]],
+calc(v){const rooms=[v.a,v.b,v.e,v.f].map((s,i)=>[i+1,s]).filter(x=>x[1]>0),k=rooms.length;
+ if(!k)return{cards:[["Rooms","0","add a room size"]],plain:"Enter at least one room size to split the rent."};
+ const sum=rooms.reduce((s,x)=>s+x[1],0),common=v.r*v.c/100/k,priv=v.r*(1-v.c/100),sh=rooms.map(([n,s])=>[n,s,common+priv*s/sum]),mx=Math.max(...sh.map(x=>x[2])),mn=Math.min(...sh.map(x=>x[2])),cols=[C.acc,C.blue,"#FFD43B",C.good];
+ return{cards:[...sh.map(([n,s,x],i)=>["Room "+n,money(x,0),s+" sq ft",i===0]),["Even split",money(v.r/k,0),"for comparison"]],
+ plain:k>1?`Splitting by room size, the biggest room pays <strong>${money(mx,0)}</strong> and the smallest <strong>${money(mn,0)}</strong>. An even split would be ${money(v.r/k,0)} each.`:`With one room, you pay the full ${money(v.r)}.`,
+ bar:sh.map(([n,,x],i)=>["Room "+n,x,cols[i]])}},
+learn:["Agree on the split before you sign, and write it down.","Other fair adjustments: a private bathroom, a parking spot, or who uses the shared space most.","Utilities are usually split evenly. Decide whose name each account is in.","On many leases, every roommate can be responsible for the full rent if someone leaves. Read yours."]}
+
 ];
 
-const LOOK={interest:["#C4F042","How fast does money grow?"],loan:["#6C8CFF","What does a car loan really cost?","Loans"],mortgage:["#FF7A59","What will a house cost a month?"],card:["#FF7EC8","How long to pay off a card?"],insurance:["#FFD43B","Low or high deductible?"],save:["#4FE3A2","How much should I save?"],inflation:["#A78BFA","Why do prices keep rising?"],glossary:["#FFB13D","What does that word mean?"]};
+const GROUPS={car:{name:"First car",title:"Buying your first car",intro:"Four calculators for one of the biggest money decisions you'll make early on: the real price, the financing, the monthly cost and your trade-in.",tools:["otd","zero","cost","trade"],list:"Out-the-door price · 0% vs cash back · Real monthly cost · Trade-in check"},apt:{name:"First apartment",title:"Renting your first place",intro:"What renting really costs: the true monthly number, the cash to move in, how much rent fits your income, and a fair way to split it.",tools:["rent","movein","afford","split"],list:"Real monthly rent · Move-in cash · Rent you can afford · Roommate splitter"}};
+const LOOK={car:["#38D6F5","Buying your first car?"],apt:["#FFB4A2","Renting your first place?"],interest:["#C4F042","How fast does money grow?"],loan:["#6C8CFF","What does a car loan really cost?","Loans"],mortgage:["#FF7A59","What will a house cost a month?"],card:["#FF7EC8","How long to pay off a card?"],insurance:["#FFD43B","Low or high deductible?"],save:["#4FE3A2","How much should I save?"],inflation:["#A78BFA","Why do prices keep rising?"],glossary:["#FFB13D","What does that word mean?"]};
 const PAL=Object.values(LOOK).map(x=>x[0]);
-const GLOSS=[["APR","Annual percentage rate: the yearly cost of a loan, including the interest rate and certain fees. Use it to compare loans."],["APY","Annual percentage yield: what savings actually earn in a year, including compounding. Use it to compare savings accounts."],["Principal","The amount you borrowed or saved, not counting interest."],["Interest","The price of using money: paid to you when you save, paid by you when you borrow."],["Compound interest","Interest that's added to your balance and then earns interest itself."],["Amortization","Paying off a loan with regular payments that cover interest first and principal second."],["Loan term","How long you have to pay a loan back, like 60 months or 30 years."],["Down payment","The cash you pay up front when you buy a car or home; the rest is borrowed."],["Negative equity","Owing more on something, usually a car, than it's worth."],["Out-the-door price","The full price of a car including fees, taxes, registration and add-ons."],["PMI","Private mortgage insurance: usually required with less than 20% down on a conventional home loan. Protects the lender."],["Escrow","An account your lender uses to pay your property taxes and home insurance from your monthly payment."],["Property tax","A yearly tax on real estate set by your local government."],["Premium","What you pay to keep an insurance policy, monthly or yearly."],["Deductible","What you pay out of pocket on a claim before insurance pays the rest."],["Liability coverage","Insurance that pays for injuries or damage you cause to others, up to your limits."],["Replacement cost","Insurance that pays to replace a damaged item with a new one."],["Actual cash value","Insurance that pays what an item was worth after depreciation, which is usually less than replacement cost."],["Minimum payment","The smallest amount a credit card lets you pay without a late fee. Paying only this keeps most of your money going to interest."],["Statement balance","What you owed when your credit card bill was made. Paying it in full by the due date usually avoids interest on purchases."],["Inflation","The general rise in prices over time, which lowers what a dollar can buy."],["Rule of 72","A shortcut: 72 divided by an interest rate is about how many years money takes to double."]];
+const GLOSS=[["APR","Annual percentage rate: the yearly cost of a loan, including the interest rate and certain fees. Use it to compare loans."],["APY","Annual percentage yield: what savings actually earn in a year, including compounding. Use it to compare savings accounts."],["Principal","The amount you borrowed or saved, not counting interest."],["Interest","The price of using money: paid to you when you save, paid by you when you borrow."],["Compound interest","Interest that's added to your balance and then earns interest itself."],["Amortization","Paying off a loan with regular payments that cover interest first and principal second."],["Loan term","How long you have to pay a loan back, like 60 months or 30 years."],["Down payment","The cash you pay up front when you buy a car or home; the rest is borrowed."],["Negative equity","Owing more on something, usually a car, than it's worth."],["Out-the-door price","The full price of a car including fees, taxes, registration and add-ons."],["PMI","Private mortgage insurance: usually required with less than 20% down on a conventional home loan. Protects the lender."],["Escrow","An account your lender uses to pay your property taxes and home insurance from your monthly payment."],["Property tax","A yearly tax on real estate set by your local government."],["Premium","What you pay to keep an insurance policy, monthly or yearly."],["Deductible","What you pay out of pocket on a claim before insurance pays the rest."],["Liability coverage","Insurance that pays for injuries or damage you cause to others, up to your limits."],["Replacement cost","Insurance that pays to replace a damaged item with a new one."],["Actual cash value","Insurance that pays what an item was worth after depreciation, which is usually less than replacement cost."],["Minimum payment","The smallest amount a credit card lets you pay without a late fee. Paying only this keeps most of your money going to interest."],["Statement balance","What you owed when your credit card bill was made. Paying it in full by the due date usually avoids interest on purchases."],["Doc fee","A dealer's charge for handling a car sale's paperwork. Some states cap it; many don't."],["Depreciation","The value something, like a car, loses over time."],["Equity","What something is worth minus what you still owe on it."],["Security deposit","Money a landlord holds while you rent, usually returned when you move out if there's no damage beyond normal wear."],["Inflation","The general rise in prices over time, which lowers what a dollar can buy."],["Rule of 72","A shortcut: 72 divided by an interest rate is about how many years money takes to double."]];
 
 const K="moneyexplained1";
-let st={tab:"interest",v:{}};
+let st={tab:"car",v:{},sub:{}};
 try{const s=JSON.parse(localStorage.getItem(K)||"null");if(s)st={...st,...s}}catch(e){}
+st.sub=st.sub||{};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 const $=i=>document.getElementById(i);
 TOOLS.forEach(t=>{st.v[t.id]={...Object.fromEntries(t.ctl.map(c=>[c[0],Array.isArray(c[2])?c[3]:c[5]])),...(st.v[t.id]||{})}});
-const unit={"$":["$",""],"%":["","%"],"yr":["","yrs"],"mo":["","mo"]};
+const unit={"$":["$",""],"%":["","%"],"yr":["","yrs"],"mo":["","mo"],"mi":["","mi"],"mpg":["","mpg"],"n":["",""],"sqft":["","sq ft"]};
 
-const ALL=()=>[...TOOLS.map(t=>[t.id,t.tab]),["glossary","Glossary"]];
+const ALL=()=>[["car","First car"],["apt","First apartment"],...TOOLS.filter(t=>!t.group).map(t=>[t.id,t.tab]),["glossary","Glossary"]];
+const cur=()=>GROUPS[st.tab]?TOOLS.find(t=>t.id===(st.sub[st.tab]||GROUPS[st.tab].tools[0])):TOOLS.find(t=>t.id===st.tab);
 function tabs(){$("tabs").innerHTML=ALL().map(([id,n])=>`<button role="tab" data-tab="${id}" aria-selected="${st.tab===id}" style="--c:${LOOK[id][0]}">${n}</button>`).join("");
- $("tiles").innerHTML=ALL().map(([id,n])=>`<button class="tile" data-tab="${id}" style="--c:${LOOK[id][0]}"><b>${LOOK[id][2]||n}</b><span>${LOOK[id][1]}</span></button>`).join("")}
+ $("bigtiles").innerHTML=Object.entries(GROUPS).map(([id,g])=>`<button class="tile big" data-tab="${id}" style="--c:${LOOK[id][0]}"><em>Start here</em><b>${LOOK[id][1]}</b><span>${g.list}</span></button>`).join("");
+ $("tiles").innerHTML=ALL().filter(([id])=>!GROUPS[id]).map(([id,n])=>`<button class="tile" data-tab="${id}" style="--c:${LOOK[id][0]}"><b>${LOOK[id][2]||n}</b><span>${LOOK[id][1]}</span></button>`).join("")}
 function ctlHTML(t,c){const [k,l]=c,val=st.v[t.id][k],id=t.id+"-"+k;
  if(Array.isArray(c[2]))return `<div class="ctl"><div class="row"><label for="${id}">${l}</label><select id="${id}" data-k="${k}">${c[2].map(o=>`<option value="${o[0]}"${o[0]==val?" selected":""}>${o[1]}</option>`).join("")}</select></div></div>`;
  const [,,mn,mx,sp,,u]=c,[pre,suf]=unit[u];
@@ -257,12 +357,14 @@ function show(){
   $("main").innerHTML=`<div class="intro"><span class="tag">Glossary</span><h2>Money words, in plain English</h2><p>Every term these tools use, explained in a sentence or two.</p></div><input class="search" id="q" type="search" placeholder="Search terms" aria-label="Search terms"><dl class="gloss" id="gl"></dl>`;
   const draw=q=>{$("gl").innerHTML=GLOSS.filter(g=>(g[0]+" "+g[1]).toLowerCase().includes(q)).map((g,i)=>`<div class="box" style="--c:${PAL[i%PAL.length]}"><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join("")||"<p>No matching terms.</p>"};
   draw("");$("q").addEventListener("input",e=>draw(e.target.value.toLowerCase().trim()));return}
- const t=TOOLS.find(x=>x.id===st.tab)||TOOLS[0];
- $("main").innerHTML=`<div class="intro"><span class="tag">${t.tab}</span><h2>${t.title}</h2><p>${t.intro}</p></div><div class="tool"><div class="ctls box"><div class="head">Your numbers</div><div class="body"><p class="hint">These are examples. Change them to match yours.</p>${t.ctl.map(c=>ctlHTML(t,c)).join("")}</div></div><div id="out"></div></div><details class="learn box"><summary>Learn the basics</summary><ul>${t.learn.map(l=>`<li>${l}</li>`).join("")}</ul></details>`;
+ const t=cur()||TOOLS[0],G=GROUPS[st.tab];
+ const head=G?`<div class="intro"><span class="tag">${G.name}</span><h2>${G.title}</h2><p>${G.intro}</p></div><div class="subnav" role="tablist" aria-label="${G.name} calculators">${G.tools.map(id=>`<button role="tab" data-sub="${id}" aria-selected="${id===t.id}">${TOOLS.find(x=>x.id===id).tab}</button>`).join("")}</div><div class="subintro"><h3>${t.title}</h3><p>${t.intro}</p></div>`:`<div class="intro"><span class="tag">${t.tab}</span><h2>${t.title}</h2><p>${t.intro}</p></div>`;
+ $("main").innerHTML=head+`<div class="tool"><div class="ctls box"><div class="head">Your numbers</div><div class="body"><p class="hint">These are examples. Change them to match yours.</p>${t.ctl.map(c=>ctlHTML(t,c)).join("")}</div></div><div id="out"></div></div><details class="learn box"><summary>Learn the basics</summary><ul>${t.learn.map(l=>`<li>${l}</li>`).join("")}</ul></details>`;
  out();
+ track();
 }
 function out(){
- const t=TOOLS.find(x=>x.id===st.tab);if(!t)return;
+ const t=cur();if(!t)return;
  const v=Object.fromEntries(Object.entries(st.v[t.id]).map(([k,x])=>[k,typeof x==="string"&&isNaN(+x)?x:(t.ctl.find(c=>c[0]===k&&Array.isArray(c[2]))?String(x):+x)]));
  const r=t.calc(v);
  $("out").innerHTML=`<div class="cards">${r.cards.map(c=>`<div class="card box${c[3]?" hi":""}"><small>${c[0]}</small><b>${c[1]}</b>${c[2]?`<em>${c[2]}</em>`:""}</div>`).join("")}</div>
@@ -270,17 +372,24 @@ function out(){
  ${r.bar?`<section class="panel box"><h3>Where the money goes</h3>${bar(r.bar)}</section>`:""}
  ${r.chart?`<section class="panel box"><h3>Over time</h3>${chart(...r.chart)}${r.cmp?`<p class="cmp">${r.cmp}</p>`:""}</section>`:r.cmp?`<p class="cmp">${r.cmp}</p>`:""}`;
 }
-const pick=(e,jump)=>{const b=e.target.closest("[data-tab]");if(!b)return;st.tab=b.dataset.tab;save();history.replaceState(null,"","#"+st.tab);show();if(jump)$("navbar").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});else document.querySelector(`#tabs [data-tab="${st.tab}"]`)?.scrollIntoView?.({inline:"nearest",block:"nearest"})};
+const hashOf=()=>"#"+st.tab+(GROUPS[st.tab]?"-"+cur().id:"");
+const pick=(e,jump)=>{const b=e.target.closest("[data-tab]");if(!b)return;st.tab=b.dataset.tab;save();history.replaceState(null,"",hashOf());show();if(jump)$("navbar").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});else document.querySelector(`#tabs [data-tab="${st.tab}"]`)?.scrollIntoView?.({inline:"nearest",block:"nearest"})};
 $("tabs").addEventListener("click",e=>pick(e,0));
 $("tiles").addEventListener("click",e=>pick(e,1));
-$("main").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const t=TOOLS.find(x=>x.id===st.tab);let val=e.target.value;
+$("bigtiles").addEventListener("click",e=>pick(e,1));
+$("main").addEventListener("click",e=>{const b=e.target.closest("[data-sub]");if(!b)return;st.sub[st.tab]=b.dataset.sub;save();history.replaceState(null,"",hashOf());show()});
+$("main").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const t=cur();let val=e.target.value;
  if(e.target.type==="number"||e.target.type==="range"){const c=t.ctl.find(c=>c[0]===k);val=+val;if(e.target.type==="number"&&(val<c[2]||val>c[3]||e.target.value===""))return;}
  st.v[t.id][k]=val;
  e.target.closest(".ctl").querySelectorAll("input").forEach(i=>{if(i!==e.target)i.value=val;if(i.type==="range")i.style.setProperty("--p",(val-i.min)/(i.max-i.min)*100+"%")});
  save();out()});
-$("main").addEventListener("change",e=>{if(e.target.type!=="number")return;const t=TOOLS.find(x=>x.id===st.tab),c=t.ctl.find(c=>c[0]===e.target.dataset.k);let val=Math.min(c[3],Math.max(c[2],+e.target.value||c[2]));st.v[t.id][c[0]]=val;e.target.closest(".ctl").querySelectorAll("input").forEach(i=>{i.value=val;if(i.type==="range")i.style.setProperty("--p",(val-i.min)/(i.max-i.min)*100+"%")});save();out()});
-const fromHash=()=>{const h=location.hash.slice(1);return h==="glossary"||TOOLS.some(t=>t.id===h)?h:""};
+$("main").addEventListener("change",e=>{if(e.target.type!=="number")return;const t=cur(),c=t.ctl.find(c=>c[0]===e.target.dataset.k);let val=Math.min(c[3],Math.max(c[2],+e.target.value||c[2]));st.v[t.id][c[0]]=val;e.target.closest(".ctl").querySelectorAll("input").forEach(i=>{i.value=val;if(i.type==="range")i.style.setProperty("--p",(val-i.min)/(i.max-i.min)*100+"%")});save();out()});
+const fromHash=()=>{const h=location.hash.slice(1),[g,s]=h.split("-");if(GROUPS[g]){if(GROUPS[g].tools.includes(s))st.sub[g]=s;return g}return h==="glossary"||TOOLS.some(t=>t.id===h&&!t.group)?h:""};
 addEventListener("hashchange",()=>{const h=fromHash();if(h&&h!==st.tab){st.tab=h;show()}});
+const GC="realcostcheck";
+let gcReady=false;
+function track(){if(!gcReady||!window.goatcounter?.count)return;const path=st.tab==="glossary"?"glossary":st.tab+(GROUPS[st.tab]?"/"+cur().id:"");try{window.goatcounter.count({path:"/"+path,title:path})}catch(e){}}
+if(GC&&/(^|\.)realcostcheck\.github\.io$/.test(location.hostname)){const s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.dataset.goatcounter="https://"+GC+".goatcounter.com/count";s.dataset.goatcounterSettings='{"no_onload":true}';s.onload=()=>{gcReady=true;track()};document.head.appendChild(s)}
 const start=d=>{if(d&&d.v)st={...st,...d};st.tab=fromHash()||st.tab;show()};
 window.claude?.hot?.snapshot?.(()=>st);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
