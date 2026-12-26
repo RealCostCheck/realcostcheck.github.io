@@ -28,10 +28,12 @@ button,input,select{font:inherit;color:inherit}
 .hello{display:inline-block;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;padding:6px 12px;border-radius:99px}
 #top h1{font-size:clamp(44px,8.5vw,92px);margin-top:14px;max-width:12ch}
 #top .sub{font-size:clamp(18px,2.2vw,21px);max-width:52ch;margin:14px 0 0;color:var(--muted)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:28px}
-.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--c);color:var(--dark);border:2.5px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:16px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:transform .12s,box-shadow .12s}
-.tile b{font:800 21px/1.05 "Bricolage Grotesque",sans-serif}
-.tile span{font-size:15px;font-weight:600;line-height:1.3}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,14px);margin-top:28px}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1060px){.tiles{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--c);color:var(--dark);border:2.5px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:clamp(10px,1.1vw,14px);min-height:clamp(96px,8.5vw,112px);display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:transform .12s,box-shadow .12s}
+.tile b{font:800 clamp(17px,1.45vw,20px)/1.05 "Bricolage Grotesque",sans-serif}
+.tile span{font-size:clamp(13px,1vw,14px);font-weight:600;line-height:1.25}
 .tile:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
 .tile:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 .tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -229,7 +231,7 @@ calc(v){const f=Math.pow(1+v.r/100,v.y),P=[],Q=[],X=[];for(let k=0;k<=v.y;k++){P
 learn:["Inflation is measured as the average change in prices; your own costs may rise faster or slower.","If your savings earn less than inflation, your money loses buying power even as the balance grows.","This uses one steady rate. Real inflation changes from year to year."]}
 ];
 
-const LOOK={interest:["#C4F042","How fast does money grow?"],loan:["#6C8CFF","What does a car loan really cost?"],mortgage:["#FF7A59","What will a house cost a month?"],card:["#FF7EC8","How long to pay off a card?"],insurance:["#FFD43B","Low or high deductible?"],save:["#4FE3A2","How much should I save?"],inflation:["#A78BFA","Why do prices keep rising?"],glossary:["#FFB13D","What does that word mean?"]};
+const LOOK={interest:["#C4F042","How fast does money grow?"],loan:["#6C8CFF","What does a car loan really cost?","Loans"],mortgage:["#FF7A59","What will a house cost a month?"],card:["#FF7EC8","How long to pay off a card?"],insurance:["#FFD43B","Low or high deductible?"],save:["#4FE3A2","How much should I save?"],inflation:["#A78BFA","Why do prices keep rising?"],glossary:["#FFB13D","What does that word mean?"]};
 const PAL=Object.values(LOOK).map(x=>x[0]);
 const GLOSS=[["APR","Annual percentage rate: the yearly cost of a loan, including the interest rate and certain fees. Use it to compare loans."],["APY","Annual percentage yield: what savings actually earn in a year, including compounding. Use it to compare savings accounts."],["Principal","The amount you borrowed or saved, not counting interest."],["Interest","The price of using money: paid to you when you save, paid by you when you borrow."],["Compound interest","Interest that's added to your balance and then earns interest itself."],["Amortization","Paying off a loan with regular payments that cover interest first and principal second."],["Loan term","How long you have to pay a loan back, like 60 months or 30 years."],["Down payment","The cash you pay up front when you buy a car or home; the rest is borrowed."],["Negative equity","Owing more on something, usually a car, than it's worth."],["Out-the-door price","The full price of a car including fees, taxes, registration and add-ons."],["PMI","Private mortgage insurance: usually required with less than 20% down on a conventional home loan. Protects the lender."],["Escrow","An account your lender uses to pay your property taxes and home insurance from your monthly payment."],["Property tax","A yearly tax on real estate set by your local government."],["Premium","What you pay to keep an insurance policy, monthly or yearly."],["Deductible","What you pay out of pocket on a claim before insurance pays the rest."],["Liability coverage","Insurance that pays for injuries or damage you cause to others, up to your limits."],["Replacement cost","Insurance that pays to replace a damaged item with a new one."],["Actual cash value","Insurance that pays what an item was worth after depreciation, which is usually less than replacement cost."],["Minimum payment","The smallest amount a credit card lets you pay without a late fee. Paying only this keeps most of your money going to interest."],["Statement balance","What you owed when your credit card bill was made. Paying it in full by the due date usually avoids interest on purchases."],["Inflation","The general rise in prices over time, which lowers what a dollar can buy."],["Rule of 72","A shortcut: 72 divided by an interest rate is about how many years money takes to double."]];
 
@@ -243,7 +245,7 @@ const unit={"$":["$",""],"%":["","%"],"yr":["","yrs"],"mo":["","mo"]};
 
 const ALL=()=>[...TOOLS.map(t=>[t.id,t.tab]),["glossary","Glossary"]];
 function tabs(){$("tabs").innerHTML=ALL().map(([id,n])=>`<button role="tab" data-tab="${id}" aria-selected="${st.tab===id}" style="--c:${LOOK[id][0]}">${n}</button>`).join("");
- $("tiles").innerHTML=ALL().map(([id,n])=>`<button class="tile" data-tab="${id}" style="--c:${LOOK[id][0]}"><b>${n}</b><span>${LOOK[id][1]}</span></button>`).join("")}
+ $("tiles").innerHTML=ALL().map(([id,n])=>`<button class="tile" data-tab="${id}" style="--c:${LOOK[id][0]}"><b>${LOOK[id][2]||n}</b><span>${LOOK[id][1]}</span></button>`).join("")}
 function ctlHTML(t,c){const [k,l]=c,val=st.v[t.id][k],id=t.id+"-"+k;
  if(Array.isArray(c[2]))return `<div class="ctl"><div class="row"><label for="${id}">${l}</label><select id="${id}" data-k="${k}">${c[2].map(o=>`<option value="${o[0]}"${o[0]==val?" selected":""}>${o[1]}</option>`).join("")}</select></div></div>`;
  const [,,mn,mx,sp,,u]=c,[pre,suf]=unit[u];
