@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Money, Explained</title>
+<title>RealCostCheck: money, explained</title>
 <meta name="claude:search" content="A bright, playful plain-English money guide with interactive sliders: first-car calculators (out-the-door price, 0% vs cash back, real monthly cost, trade-in), first-apartment calculators (real rent, move-in cash, affordable rent, roommate split), compound interest, car and personal loans, mortgages, credit card payoff, insurance deductibles, savings goals and inflation, plus a glossary of money terms. Each tool shows results, a chart and a one-line explanation. Works like a set of personal finance calculators.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;800&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#FFF6E5,#141210);--ink:light-dark(#141210,#FFF6E5);--muted:light-dark(#5b5248,#c9c0b3);--panel:light-dark(#ffffff,#201c19);--soft:light-dark(#FFEDCC,#2b2521);--tc:#C4F042;--dark:#141210}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -68,22 +68,93 @@ button,input,select{font:inherit;color:inherit}
 </style>
 <header id="bar">
  <div class="barin">
-  <button class="brand" data-go="home">Money, Explained</button>
+  <button class="brand" data-go="home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1.5" y="1.5" width="23" height="23" rx="6" fill="#C4F042" stroke="currentColor" stroke-width="2.5"/><path d="M7 13.5l4 4 8-9" fill="none" stroke="#141210" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>RealCostCheck</button>
   <nav id="menus" aria-label="Main menu"></nav>
   <button id="mbtn" class="pill mbtn" aria-expanded="false" aria-controls="mpanel">Menu<svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
  </div>
  <div id="mpanel" class="mpanel" hidden></div>
 </header>
-<section id="top" class="band">
- <div class="wrap">
-  <span class="hello">Free. No sign-up. No jargon.</span>
-  <h1>Money stuff, finally makes sense.</h1>
-  <p class="sub">Your first car, your first apartment, and the money stuff in between. Drag the sliders and watch the real numbers change.</p>
-  <div class="bigtiles" id="bigtiles"></div>
- </div>
-</section>
+
 
 <style>
+.brand{display:inline-flex!important;align-items:center;gap:10px}
+.hero{display:grid;gap:36px;align-items:center;padding-top:4px}
+@media(min-width:920px){.hero{grid-template-columns:1.2fr .8fr}}
+.kicker{font:700 clamp(24px,2.6vw,30px) Caveat,cursive;transform:rotate(-2deg);transform-origin:left;margin:0 0 6px;display:inline-block}
+.hero h1{font-size:clamp(44px,6.8vw,84px);max-width:13ch}
+.mark{position:relative;white-space:nowrap;display:inline-block}
+.mark svg{position:absolute;left:-2%;bottom:-.14em;width:104%;height:.3em;z-index:-1}
+.hero h1{position:relative;z-index:0}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:44ch;margin:20px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.pill.big{min-height:56px;padding:12px 24px;font-size:18px;background:var(--c);color:var(--dark);box-shadow:4px 4px 0 var(--ink)}
+.pill.big:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.hero-r{position:relative;display:flex;justify-content:flex-end;padding:10px 0 20px}
+.receipt{width:min(100%,370px);background:#fffdf7;color:#141210;font:500 15px/1.55 "IBM Plex Mono",ui-monospace,monospace;padding:22px 22px 18px;transform:rotate(1.6deg);border:2.5px solid #141210;border-bottom-style:dashed;box-shadow:7px 9px 0 var(--ink)}
+.rh{text-align:center;font-weight:700;font-size:17px;letter-spacing:.06em;padding-bottom:12px;margin-bottom:12px;border-bottom:2px dashed #141210}
+.rh small{display:block;font-weight:500;font-size:13px;letter-spacing:0;color:#5b5248}
+.rl{display:flex;justify-content:space-between;gap:12px}
+.rl b{font-weight:700}
+.sep{border-top:2px dashed #141210;margin:10px 0}
+.rt{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:21px}
+.rt span:last-child{background:#C4F042;padding:0 6px;border-radius:4px}
+.rp{margin-top:6px;color:#5b5248}
+.rs{display:block;margin-top:16px;font-weight:700}
+.rs input[type=range]{--tc:#38D6F5;border-color:#141210;background:linear-gradient(#38D6F5,#38D6F5) 0/var(--p,50%) 100% no-repeat,#f3eee4}
+.rmin{font-size:12px;color:#5b5248;margin-top:-2px}
+.rnote{font-size:12px;color:#5b5248;margin:10px 0 0}
+.drag{position:absolute;left:-72px;bottom:100px;font:700 26px Caveat,cursive;transform:rotate(-8deg);display:flex;flex-direction:column;align-items:flex-start;margin:0;color:var(--ink)}
+@media(max-width:919px){.drag{display:none}}
+.sec{font-size:clamp(28px,4vw,42px)}
+.secsub{color:var(--muted);margin:8px 0 0;font-size:18px}
+.facts,.sits,.more,.why{margin-top:clamp(48px,7vw,80px)}
+.factgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
+.fact{padding:18px;display:flex;flex-direction:column;gap:8px}
+.fact b{font:800 clamp(34px,4vw,46px)/1.05 "Bricolage Grotesque",sans-serif;background:var(--c);color:var(--dark);align-self:flex-start;padding:2px 10px;border-radius:10px;border:2.5px solid var(--ink)}
+.fact p{margin:4px 0 0;font-weight:600}
+.fact a{font-size:14px;color:var(--muted)}
+.fact .pill{margin-top:auto;align-self:flex-start;min-height:40px;padding:6px 14px;font-size:15px}
+.asof{font-size:14px;color:var(--muted);margin:14px 0 0}
+.sits{display:grid;gap:20px}
+@media(min-width:820px){.sits{grid-template-columns:1fr 1fr}}
+.sit{overflow:hidden}
+.sith{background:var(--c);color:var(--dark);padding:18px 20px;border-bottom:2.5px solid var(--ink)}
+.sith h3{font-size:clamp(24px,2.6vw,30px)}
+.sith p{margin:6px 0 0;font-weight:700}
+.sit ul{list-style:none;margin:0;padding:8px}
+.sit li button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;cursor:pointer;min-height:48px}
+.sit li button:hover,.sit li button:focus-visible{background:var(--soft)}
+.sit li b{display:block;font-size:17px}
+.sit li small{display:block;color:var(--muted);font-size:15px}
+.arrow{font-weight:800;font-size:20px}
+.toollist{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:20px}
+.trow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px 16px;border:2.5px solid var(--ink);border-radius:14px;background:var(--panel);min-height:60px;transition:box-shadow .12s,transform .12s}
+.trow i{width:24px;height:24px;border-radius:7px;border:2.5px solid var(--ink);background:var(--c);flex:none}
+.trow b{display:block}
+.trow small{display:block;color:var(--muted);font-size:14px}
+.trow:hover,.trow:focus-visible{box-shadow:4px 4px 0 var(--ink);transform:translate(-2px,-2px)}
+.why{max-width:720px}
+.why p{font-size:19px;margin:12px 0 0}
+.sig{font:700 34px Caveat,cursive!important;transform:rotate(-3deg);display:inline-block}
+.ghero{background:var(--c);color:var(--dark);padding:clamp(22px,3.5vw,36px)}
+.ghero h2{font-size:clamp(36px,5.5vw,60px);margin-top:10px}
+.ghero p{max-width:62ch;margin:12px 0 0;font-size:18px}
+.tag.dark{background:var(--dark);color:#fff;border-color:var(--dark)}
+.picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+@media(min-width:860px){.picker{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pick{all:unset;box-sizing:border-box;cursor:pointer;padding:14px 16px;display:flex;flex-direction:column;gap:4px;border:2.5px solid var(--ink);border-radius:16px;background:var(--panel);box-shadow:4px 4px 0 var(--ink)}
+.pick b{font:800 18px/1.15 "Bricolage Grotesque",sans-serif}
+.pick span{font-size:14px;color:var(--muted)}
+.pick.on{background:var(--tc);color:var(--dark)}
+.pick.on span{color:var(--dark)}
+.pick:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.check{margin-top:24px;padding:20px 24px}
+.check h3{font-size:24px}
+.check ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.check li{display:flex;gap:12px;font-size:17px}
+.check li::before{content:"";flex:none;width:20px;height:20px;border:2.5px solid var(--ink);border-radius:5px;margin-top:2px;background:var(--bg)}
+.other{margin-top:26px;font-size:18px;font-weight:700;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.other .pill{background:var(--c);color:var(--dark)}
 .tag{display:inline-block;background:var(--tc);color:var(--dark);border:2.5px solid var(--ink);border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px;margin-bottom:12px}
 .subnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .subnav button{min-height:44px;padding:8px 16px;border:2.5px solid var(--ink);border-radius:12px;background:var(--panel);font-weight:800;cursor:pointer}
@@ -151,7 +222,7 @@ footer{background:var(--ink);color:var(--bg);font-size:15px;margin-top:20px}
 footer p{max-width:72ch;margin:0 0 8px}
 footer b{font:800 22px "Bricolage Grotesque",sans-serif;display:block;margin-bottom:8px}
 </style>
-<footer class="band"><div class="wrap"><b>Money, Explained</b>
+<footer class="band"><div class="wrap"><b>RealCostCheck</b>
  <p>These tools give estimates for learning. Real loans, policies and accounts have their own fees, rules and rounding, so your actual numbers will differ.</p>
  <p>On realcostcheck.github.io, visits are counted anonymously with GoatCounter, which uses no cookies and collects no personal data.</p>
  <p>Default numbers are examples, not current market rates. This site is education, not financial, insurance, tax or legal advice.</p>
@@ -350,12 +421,12 @@ learn:["Agree on the split before you sign, and write it down.","Other fair adju
 ];
 
 const GROUPS={car:{name:"First car",title:"Buying your first car",intro:"Four calculators for one of the biggest money decisions you'll make early on: the real price, the financing, the monthly cost and your trade-in.",tools:["otd","zero","cost","trade"],list:"Out-the-door price · 0% vs cash back · Real monthly cost · Trade-in check"},apt:{name:"First apartment",title:"Renting your first place",intro:"What renting really costs: the true monthly number, the cash to move in, how much rent fits your income, and a fair way to split it.",tools:["rent","movein","afford","split"],list:"Real monthly rent · Move-in cash · Rent you can afford · Roommate splitter"}};
-const LOOK={car:["#38D6F5","Buying your first car?"],apt:["#FFB4A2","Renting your first place?"],interest:["#C4F042","How fast does money grow?"],loan:["#6C8CFF","What does a car loan really cost?","Loans"],mortgage:["#FF7A59","What will a house cost a month?"],card:["#FF7EC8","How long to pay off a card?"],insurance:["#FFD43B","Low or high deductible?"],save:["#4FE3A2","How much should I save?"],inflation:["#A78BFA","Why do prices keep rising?"],glossary:["#FFB13D","What does that word mean?"]};
+const LOOK={home:["#C4F042",""],car:["#38D6F5","Buying your first car?"],apt:["#FFB4A2","Renting your first place?"],interest:["#C4F042","How fast does money grow?"],loan:["#6C8CFF","What does a car loan really cost?","Loans"],mortgage:["#FF7A59","What will a house cost a month?"],card:["#FF7EC8","How long to pay off a card?"],insurance:["#FFD43B","Low or high deductible?"],save:["#4FE3A2","How much should I save?"],inflation:["#A78BFA","Why do prices keep rising?"],glossary:["#FFB13D","What does that word mean?"]};
 const PAL=Object.values(LOOK).map(x=>x[0]);
 const GLOSS=[["APR","Annual percentage rate: the yearly cost of a loan, including the interest rate and certain fees. Use it to compare loans."],["APY","Annual percentage yield: what savings actually earn in a year, including compounding. Use it to compare savings accounts."],["Principal","The amount you borrowed or saved, not counting interest."],["Interest","The price of using money: paid to you when you save, paid by you when you borrow."],["Compound interest","Interest that's added to your balance and then earns interest itself."],["Amortization","Paying off a loan with regular payments that cover interest first and principal second."],["Loan term","How long you have to pay a loan back, like 60 months or 30 years."],["Down payment","The cash you pay up front when you buy a car or home; the rest is borrowed."],["Negative equity","Owing more on something, usually a car, than it's worth."],["Out-the-door price","The full price of a car including fees, taxes, registration and add-ons."],["PMI","Private mortgage insurance: usually required with less than 20% down on a conventional home loan. Protects the lender."],["Escrow","An account your lender uses to pay your property taxes and home insurance from your monthly payment."],["Property tax","A yearly tax on real estate set by your local government."],["Premium","What you pay to keep an insurance policy, monthly or yearly."],["Deductible","What you pay out of pocket on a claim before insurance pays the rest."],["Liability coverage","Insurance that pays for injuries or damage you cause to others, up to your limits."],["Replacement cost","Insurance that pays to replace a damaged item with a new one."],["Actual cash value","Insurance that pays what an item was worth after depreciation, which is usually less than replacement cost."],["Minimum payment","The smallest amount a credit card lets you pay without a late fee. Paying only this keeps most of your money going to interest."],["Statement balance","What you owed when your credit card bill was made. Paying it in full by the due date usually avoids interest on purchases."],["Doc fee","A dealer's charge for handling a car sale's paperwork. Some states cap it; many don't."],["Depreciation","The value something, like a car, loses over time."],["Equity","What something is worth minus what you still owe on it."],["Security deposit","Money a landlord holds while you rent, usually returned when you move out if there's no damage beyond normal wear."],["Inflation","The general rise in prices over time, which lowers what a dollar can buy."],["Rule of 72","A shortcut: 72 divided by an interest rate is about how many years money takes to double."]];
 
 const K="moneyexplained1";
-let st={tab:"car",v:{},sub:{}};
+let st={tab:"home",v:{},sub:{}};
 try{const s=JSON.parse(localStorage.getItem(K)||"null");if(s)st={...st,...s}}catch(e){}
 st.sub=st.sub||{};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
@@ -366,30 +437,87 @@ const unit={"$":["$",""],"%":["","%"],"yr":["","yrs"],"mo":["","mo"],"mi":["","m
 const ALL=()=>[["car","First car"],["apt","First apartment"],...TOOLS.filter(t=>!t.group).map(t=>[t.id,t.tab]),["glossary","Glossary"]];
 const cur=()=>GROUPS[st.tab]?TOOLS.find(t=>t.id===(st.sub[st.tab]||GROUPS[st.tab].tools[0])):TOOLS.find(t=>t.id===st.tab);
 const CHEV='<svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
-const MENU=()=>[{id:"car",name:"First car",c:LOOK.car[0],items:GROUPS.car.tools.map(id=>["car-"+id,TOOLS.find(t=>t.id===id).tab])},{id:"apt",name:"First apartment",c:LOOK.apt[0],items:GROUPS.apt.tools.map(id=>["apt-"+id,TOOLS.find(t=>t.id===id).tab])},{id:"tools",name:"Money tools",c:LOOK.interest[0],items:TOOLS.filter(t=>!t.group).map(t=>[t.id,t.tab])}];
+const MENU=()=>[{id:"tools",name:"Money tools",c:LOOK.interest[0],items:TOOLS.filter(t=>!t.group).map(t=>[t.id,t.tab])},{id:"car",name:"First car",c:LOOK.car[0],items:GROUPS.car.tools.map(id=>["car-"+id,TOOLS.find(t=>t.id===id).tab])},{id:"apt",name:"First apartment",c:LOOK.apt[0],items:GROUPS.apt.tools.map(id=>["apt-"+id,TOOLS.find(t=>t.id===id).tab])}];
 const curKey=()=>st.tab+(GROUPS[st.tab]?"-"+cur().id:"");
 const inMenu=m=>m.items.some(([k])=>k===curKey());
 function tabs(){const k=curKey(),M=MENU();
  $("menus").innerHTML=M.map(m=>`<div class="dd" style="--c:${m.c}"><button class="pill${inMenu(m)?" on":""}" aria-expanded="false" aria-controls="dd-${m.id}" data-dd="${m.id}">${m.name}${CHEV}</button><div class="ddm" id="dd-${m.id}" hidden>${m.items.map(([key,n])=>`<button data-go="${key}"${key===k?' aria-current="page"':""}>${n}</button>`).join("")}</div></div>`).join("")+`<button class="pill${k==="glossary"?" on":""}" style="--c:${LOOK.glossary[0]}" data-go="glossary">Glossary</button>`;
- $("mpanel").innerHTML=M.map(m=>`<h4>${m.name}</h4><div class="grp" style="--c:${m.c}">${m.items.map(([key,n])=>`<button data-go="${key}"${key===k?' aria-current="page"':""}>${n}</button>`).join("")}</div>`).join("")+`<h4>More</h4><div class="grp" style="--c:${LOOK.glossary[0]}"><button data-go="glossary"${k==="glossary"?' aria-current="page"':""}>Glossary</button></div>`;
- $("bigtiles").innerHTML=Object.entries(GROUPS).map(([id,g])=>`<button class="tile big" data-go="${id}" style="--c:${LOOK[id][0]}"><em>Start here</em><b>${LOOK[id][1]}</b><span>${g.list}</span></button>`).join("")}
+ $("mpanel").innerHTML=M.map(m=>`<h4>${m.name}</h4><div class="grp" style="--c:${m.c}">${m.items.map(([key,n])=>`<button data-go="${key}"${key===k?' aria-current="page"':""}>${n}</button>`).join("")}</div>`).join("")+`<h4>More</h4><div class="grp" style="--c:${LOOK.glossary[0]}"><button data-go="glossary"${k==="glossary"?' aria-current="page"':""}>Glossary</button></div>`;}
 function ctlHTML(t,c){const [k,l]=c,val=st.v[t.id][k],id=t.id+"-"+k;
  if(Array.isArray(c[2]))return `<div class="ctl"><div class="row"><label for="${id}">${l}</label><select id="${id}" data-k="${k}">${c[2].map(o=>`<option value="${o[0]}"${o[0]==val?" selected":""}>${o[1]}</option>`).join("")}</select></div></div>`;
  const [,,mn,mx,sp,,u]=c,[pre,suf]=unit[u];
  return `<div class="ctl"><div class="row"><label for="${id}">${l}</label><span class="num">${pre?`<span>${pre}</span>`:""}<input id="${id}" type="number" inputmode="decimal" min="${mn}" max="${mx}" step="${sp}" value="${val}" data-k="${k}">${suf?`<span>${suf}</span>`:""}</span></div><input type="range" min="${mn}" max="${mx}" step="${sp}" value="${val}" data-k="${k}" aria-label="${l}" style="--p:${(val-mn)/(mx-mn)*100}%"></div>`}
+const Q={otd:"What will I actually pay?",zero:"Which deal is cheaper?",cost:"What does it cost a month, all in?",trade:"Am I underwater?",rent:"What will I really pay each month?",movein:"How much cash do I need?",afford:"How much rent can I afford?",split:"What's a fair split?"};
+const EXTRA={car:{check:"Before you sign at the dealer",items:["Get pre-approved for a loan so you know your real rate before the dealer offers one.","Ask at least three dealers for an itemized out-the-door price, in writing, on the same car.","Compare the total cost, not the monthly payment.","Ask for the price without each add-on. Many are optional.","Know your trade-in's payoff amount and get a written offer for it.","Read every line of the buyer's order. Nothing should be on it that you didn't agree to."],other:"apt",otherText:"Renting too?"},
+apt:{check:"Before you sign a lease",items:["Ask for the total monthly cost with every required fee, in writing.","Find out which fees are required and which are optional.","Ask what utilities usually cost in that unit.","Read the lease's rules on deposits, breaking the lease early and roommates.","Get a renters insurance quote. Some leases require it.","Take dated photos and video of everything on move-in day."],other:"car",otherText:"Buying a car too?"}};
+const FACTS=[["$787","Average new-car payment in the third quarter of 2026","Edmunds","https://www.edmunds.com/press/new-car-financing-records-pile-up-in-q3-as-buyers-borrow-more-and-stretch-loans-longer-according-to-edmunds.html","car-otd","car"],
+["1 in 4","New-car loans that now run 7 years or longer","Edmunds","https://www.edmunds.com/press/new-car-financing-records-pile-up-in-q3-as-buyers-borrow-more-and-stretch-loans-longer-according-to-edmunds.html","loan","loan"],
+["35%","Renters charged a fee just for the way they pay rent","NLIHC","https://nlihc.org/resource/nlihc-releases-findings-2025-national-renter-survey","apt-rent","apt"],
+["$12,863","Yearly cost to own and drive a new car, all in","AAA","https://mwg.aaa.com/news/press-release/september-15-2026","car-cost","insurance"]];
+const IS_GH=/(^|\.)realcostcheck\.github\.io$/.test(location.hostname);
+const PATHS={car:"first-car/",apt:"first-apartment/",glossary:"glossary/"};
+function urlFor(){if(IS_GH){const hash=GROUPS[st.tab]?"#"+cur().id:(st.tab==="home"||PATHS[st.tab])?"":"#"+st.tab;return "/"+(PATHS[st.tab]||"")+hash}
+ return st.tab==="home"?location.pathname+location.search:"#"+(GROUPS[st.tab]?st.tab+"-"+cur().id:st.tab)}
+function setURL(push){const u=urlFor();try{IS_GH&&push?history.pushState(null,"",u):history.replaceState(null,"",u)}catch(e){}}
+function parseLoc(){const h=decodeURIComponent(location.hash.slice(1)),[g,s]=h.split("-");
+ if(GROUPS[g]){if(GROUPS[g].tools.includes(s))st.sub[g]=s;return g}
+ if(h==="glossary"||TOOLS.some(t=>t.id===h&&!t.group))return h;
+ if(IS_GH){const seg=(location.pathname.split("/").filter(Boolean)[0]||"")+"/",tab=Object.keys(PATHS).find(k=>PATHS[k]===seg);
+  if(tab){if(GROUPS[tab]&&GROUPS[tab].tools.includes(h))st.sub[tab]=h;return tab}}
+ return "home"}
+const RC={price:28000,doc:500,tax:6,reg:350,down:3000,apr:7};
+function rcpt(n){const tax=(RC.price+RC.doc)*RC.tax/100,otd=RC.price+RC.doc+tax+RC.reg,fin=otd-RC.down,p=pmt(fin,RC.apr,n),int=p*n-fin;return{tax,otd,p,int,real:otd+int}}
+function homeHTML(){const r=rcpt(72),M=GROUPS;
+ return `<section class="hero">
+ <div class="hero-l">
+  <p class="kicker">real math, plain English, totally free</p>
+  <h1>Check the <span class="mark">real cost<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 70 6, 150 22, 296 9" fill="none" stroke="#FF7A59" stroke-width="7" stroke-linecap="round"/></svg></span> before you sign.</h1>
+  <p class="lede">Free calculators for your first car, your first apartment and the money stuff in between. Drag a slider and see what it actually costs.</p>
+  <div class="cta"><button class="pill big" data-go="car" style="--c:${LOOK.car[0]}">I'm buying a car</button><button class="pill big" data-go="apt" style="--c:${LOOK.apt[0]}">I'm renting a place</button></div>
+ </div>
+ <div class="hero-r">
+  <div class="receipt" style="--tc:${LOOK.car[0]}">
+   <div class="rh">REALCOSTCHECK<small>Example: a $28,000 sedan</small></div>
+   <div class="rl"><span>Sticker price</span><span>${money(RC.price)}</span></div>
+   <div class="rl"><span>Dealer doc fee</span><span>${money(RC.doc)}</span></div>
+   <div class="rl"><span>Sales tax (${RC.tax}%)</span><span>${money(r.tax)}</span></div>
+   <div class="rl"><span>Title &amp; registration</span><span>${money(RC.reg)}</span></div>
+   <div class="rl"><span>Interest (<b id="r-n">72</b> mo at ${RC.apr}%)</span><span id="r-int">${money(r.int)}</span></div>
+   <div class="sep"></div>
+   <div class="rt"><span>REAL COST</span><span id="r-real">${money(r.real)}</span></div>
+   <div class="rl rp"><span>Monthly payment</span><span id="r-pay">${money(r.p,2)}</span></div>
+   <label class="rs"><span>Loan length</span><input type="range" id="r-slider" min="36" max="84" step="12" value="72" style="--p:66.7%" aria-label="Loan length in months"></label>
+   <div class="rl rmin"><span>36 mo</span><span>84 mo</span></div>
+   <p class="rnote">Example: $3,000 down, ${RC.apr}% APR.</p>
+  </div>
+  <p class="drag" aria-hidden="true"><svg width="60" height="44" viewBox="0 0 60 44"><path d="M4 6 C 22 4, 40 14, 50 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M40 30 L 51 36 L 54 23" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>drag me</p>
+ </div>
+</section>
+<section class="facts"><h2 class="sec">Real numbers, real sources</h2><p class="secsub">A few figures behind the videos. Tap one to run your own version.</p>
+ <div class="factgrid">${FACTS.map(f=>`<div class="fact box" style="--c:${LOOK[f[5]][0]}"><b>${f[0]}</b><p>${f[1]}</p><a href="${f[3]}" target="_blank" rel="noopener">Source: ${f[2]}</a><button class="pill" data-go="${f[4]}">Run your numbers</button></div>`).join("")}</div>
+ <p class="asof">Figures as of late 2026. They change, so check the source for the latest.</p></section>
+<section class="sits">${Object.entries(M).map(([id,g])=>`<div class="sit box" style="--c:${LOOK[id][0]}"><div class="sith"><h3>${g.title}</h3><p>${LOOK[id][1]}</p></div><ul>${g.tools.map(tid=>`<li><button data-go="${id}-${tid}"><span><b>${TOOLS.find(x=>x.id===tid).tab}</b><small>${Q[tid]}</small></span><span class="arrow" aria-hidden="true">→</span></button></li>`).join("")}</ul></div>`).join("")}</section>
+<section class="more"><h2 class="sec">More money tools</h2><div class="toollist">${TOOLS.filter(t=>!t.group).map(t=>`<button class="trow" data-go="${t.id}" style="--c:${LOOK[t.id][0]}"><i></i><span><b>${t.tab}</b><small>${LOOK[t.id][1]}</small></span></button>`).join("")}<button class="trow" data-go="glossary" style="--c:${LOOK.glossary[0]}"><i></i><span><b>Glossary</b><small>${LOOK.glossary[1]}</small></span></button></div></section>
+<section class="why"><h2 class="sec">Why this exists</h2><p>Most money advice tells you what to do. This site shows you the math, so you can decide for yourself.</p><p>No sign-up, no ads, no selling your info. Every default number is an example you can change, and every statistic links to where it came from.</p><p class="sig">RealCostCheck</p></section>`}
+function wireHome(){const s=$("r-slider");if(!s)return;s.addEventListener("input",()=>{const n=+s.value,r=rcpt(n);$("r-n").textContent=n;$("r-int").textContent=money(r.int);$("r-real").textContent=money(r.real);$("r-pay").textContent=money(r.p,2);s.style.setProperty("--p",(n-36)/48*100+"%")})}
+function groupHead(G,t){const E=EXTRA[st.tab];return `<section class="ghero box" style="--c:${LOOK[st.tab][0]}"><span class="tag dark">${G.name}</span><h2>${G.title}</h2><p>${G.intro}</p></section>
+<div class="picker" role="tablist" aria-label="${G.name} calculators">${G.tools.map(id=>{const x=TOOLS.find(y=>y.id===id);return `<button class="pick${id===t.id?" on":""}" role="tab" aria-selected="${id===t.id}" data-sub="${id}"><b>${x.tab}</b><span>${Q[id]}</span></button>`}).join("")}</div>
+<div class="subintro"><h3>${t.title}</h3><p>${t.intro}</p></div>`}
+function groupTail(G){const E=EXTRA[st.tab];return `<section class="check box"><h3>${E.check}</h3><ul>${E.items.map(i=>`<li>${i}</li>`).join("")}</ul></section><p class="other">${E.otherText} <button class="pill" data-go="${E.other}" style="--c:${LOOK[E.other][0]}">${GROUPS[E.other].name}</button></p>`}
+const TOOLBLOCK=t=>`<div class="tool"><div class="ctls box"><div class="head">Your numbers</div><div class="body"><p class="hint">These are examples. Change them to match yours.</p>${t.ctl.map(c=>ctlHTML(t,c)).join("")}</div></div><div id="out"></div></div><details class="learn box"><summary>Learn the basics</summary><ul>${t.learn.map(l=>`<li>${l}</li>`).join("")}</ul></details>`;
 function show(){
  tabs();
- $("mainband").style.setProperty("--tc",LOOK[st.tab][0]);
+ $("mainband").style.setProperty("--tc",(LOOK[st.tab]||LOOK.interest)[0]);
+ if(st.tab==="home"){$("main").innerHTML=homeHTML();wireHome();track();return}
  if(st.tab==="glossary"){
   $("main").innerHTML=`<div class="intro"><span class="tag">Glossary</span><h2>Money words, in plain English</h2><p>Every term these tools use, explained in a sentence or two.</p></div><input class="search" id="q" type="search" placeholder="Search terms" aria-label="Search terms"><dl class="gloss" id="gl"></dl>`;
   const draw=q=>{$("gl").innerHTML=GLOSS.filter(g=>(g[0]+" "+g[1]).toLowerCase().includes(q)).map((g,i)=>`<div class="box" style="--c:${PAL[i%PAL.length]}"><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join("")||"<p>No matching terms.</p>"};
-  draw("");$("q").addEventListener("input",e=>draw(e.target.value.toLowerCase().trim()));return}
+  draw("");$("q").addEventListener("input",e=>draw(e.target.value.toLowerCase().trim()));track();return}
  const t=cur()||TOOLS[0],G=GROUPS[st.tab];
- const head=G?`<div class="intro"><span class="tag">${G.name}</span><h2>${G.title}</h2><p>${G.intro}</p></div><div class="subnav" role="tablist" aria-label="${G.name} calculators">${G.tools.map(id=>`<button role="tab" data-sub="${id}" aria-selected="${id===t.id}">${TOOLS.find(x=>x.id===id).tab}</button>`).join("")}</div><div class="subintro"><h3>${t.title}</h3><p>${t.intro}</p></div>`:`<div class="intro"><span class="tag">${t.tab}</span><h2>${t.title}</h2><p>${t.intro}</p></div>`;
- $("main").innerHTML=head+`<div class="tool"><div class="ctls box"><div class="head">Your numbers</div><div class="body"><p class="hint">These are examples. Change them to match yours.</p>${t.ctl.map(c=>ctlHTML(t,c)).join("")}</div></div><div id="out"></div></div><details class="learn box"><summary>Learn the basics</summary><ul>${t.learn.map(l=>`<li>${l}</li>`).join("")}</ul></details>`;
- out();
- track();
+ $("main").innerHTML=(G?groupHead(G,t):`<div class="intro"><span class="tag">${t.tab}</span><h2>${t.title}</h2><p>${t.intro}</p></div>`)+TOOLBLOCK(t)+(G?groupTail(G):"");
+ out();track();
 }
+
 function out(){
  const t=cur();if(!t)return;
  const v=Object.fromEntries(Object.entries(st.v[t.id]).map(([k,x])=>[k,typeof x==="string"&&isNaN(+x)?x:(t.ctl.find(c=>c[0]===k&&Array.isArray(c[2]))?String(x):+x)]));
@@ -401,29 +529,28 @@ function out(){
 }
 const hashOf=()=>"#"+st.tab+(GROUPS[st.tab]?"-"+cur().id:"");
 const closeMenus=()=>{document.querySelectorAll("[data-dd]").forEach(b=>{b.setAttribute("aria-expanded","false");$("dd-"+b.dataset.dd).hidden=true});$("mpanel").hidden=true;$("mbtn").setAttribute("aria-expanded","false")};
-function go(key){closeMenus();if(key==="home"){scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return}
- const [g,s]=key.split("-");if(GROUPS[g]){st.tab=g;if(s)st.sub[g]=s}else st.tab=key;save();history.replaceState(null,"",hashOf());show();
- $("mainband").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+function go(key){closeMenus();const [g,sb]=key.split("-");
+ if(key==="home")st.tab="home";else if(GROUPS[g]){st.tab=g;if(sb)st.sub[g]=sb}else st.tab=key;
+ save();setURL(true);show();scrollTo({top:0,behavior:"auto"})}
 document.addEventListener("click",e=>{const dd=e.target.closest("[data-dd]");
  if(dd){const open=dd.getAttribute("aria-expanded")==="true";closeMenus();if(!open){dd.setAttribute("aria-expanded","true");const m=$("dd-"+dd.dataset.dd);m.hidden=false;m.querySelector("button")?.focus()}return}
  if(e.target.closest("#mbtn")){const open=$("mpanel").hidden;closeMenus();$("mpanel").hidden=!open;$("mbtn").setAttribute("aria-expanded",String(open));return}
  const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
  if(!e.target.closest(".ddm,.mpanel"))closeMenus()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const was=document.querySelector('[data-dd][aria-expanded="true"]');closeMenus();was?.focus()}});
-$("main").addEventListener("click",e=>{const b=e.target.closest("[data-sub]");if(!b)return;st.sub[st.tab]=b.dataset.sub;save();history.replaceState(null,"",hashOf());show()});
+$("main").addEventListener("click",e=>{const b=e.target.closest("[data-sub]");if(!b)return;st.sub[st.tab]=b.dataset.sub;save();setURL(true);show();document.querySelector(".subintro")?.scrollIntoView({block:"nearest"})});
 $("main").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const t=cur();let val=e.target.value;
  if(e.target.type==="number"||e.target.type==="range"){const c=t.ctl.find(c=>c[0]===k);val=+val;if(e.target.type==="number"&&(val<c[2]||val>c[3]||e.target.value===""))return;}
  st.v[t.id][k]=val;
  e.target.closest(".ctl").querySelectorAll("input").forEach(i=>{if(i!==e.target)i.value=val;if(i.type==="range")i.style.setProperty("--p",(val-i.min)/(i.max-i.min)*100+"%")});
  save();out()});
 $("main").addEventListener("change",e=>{if(e.target.type!=="number")return;const t=cur(),c=t.ctl.find(c=>c[0]===e.target.dataset.k);let val=Math.min(c[3],Math.max(c[2],+e.target.value||c[2]));st.v[t.id][c[0]]=val;e.target.closest(".ctl").querySelectorAll("input").forEach(i=>{i.value=val;if(i.type==="range")i.style.setProperty("--p",(val-i.min)/(i.max-i.min)*100+"%")});save();out()});
-const fromHash=()=>{const h=location.hash.slice(1),[g,s]=h.split("-");if(GROUPS[g]){if(GROUPS[g].tools.includes(s))st.sub[g]=s;return g}return h==="glossary"||TOOLS.some(t=>t.id===h&&!t.group)?h:""};
-addEventListener("hashchange",()=>{const h=fromHash();if(h&&h!==st.tab){st.tab=h;show()}});
+addEventListener(IS_GH?"popstate":"hashchange",()=>{const t=parseLoc();st.tab=t;show()});
 const GC="realcostcheck";
 let gcReady=false;
 function track(){if(!gcReady||!window.goatcounter?.count)return;const path=st.tab==="glossary"?"glossary":st.tab+(GROUPS[st.tab]?"/"+cur().id:"");try{window.goatcounter.count({path:"/"+path,title:path})}catch(e){}}
 if(GC&&/(^|\.)realcostcheck\.github\.io$/.test(location.hostname)){const s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.dataset.goatcounter="https://"+GC+".goatcounter.com/count";s.dataset.goatcounterSettings='{"no_onload":true}';s.onload=()=>{gcReady=true;track()};document.head.appendChild(s)}
-const start=d=>{if(d&&d.v)st={...st,...d};st.tab=fromHash()||st.tab;show()};
+const start=d=>{if(d&&d.v)st={...st,...d};st.tab=parseLoc();show()};
 window.claude?.hot?.snapshot?.(()=>st);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
 }
