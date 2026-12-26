@@ -189,6 +189,9 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2
 .ctl:last-child{border-bottom:0}
 .ctl .row{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .ctl label{font:700 16.5px/1.25 var(--display);letter-spacing:-.005em}
+.ctl.keyed label::before{content:"";display:inline-block;width:12px;height:12px;background:var(--sc);margin-right:10px;vertical-align:-1px}
+.ctl.unkeyed{--sc:var(--muted)}
+.ctl.unkeyed .num input,.ctl.unkeyed select,.ctl.pale .num input{color:var(--ink)}
 .num{display:inline-flex;align-items:center;gap:5px;background:light-dark(#FFFDF8,var(--paper));border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:3px;padding:0 10px;min-height:44px;transition:border-color .2s ease}
 .num:focus-within{border-color:var(--sc)}
 .num input{width:92px;border:0;background:transparent;text-align:right;font:700 21px var(--mono);color:var(--sc);letter-spacing:-.03em;padding:6px 0;-moz-appearance:textfield;appearance:textfield}
@@ -494,10 +497,14 @@ const unit={"$":["$",""],"%":["","%"],"yr":["","yrs"],"mo":["","mo"],"mi":["","m
 
 const ALL=()=>[["car","First car"],["apt","First apartment"],...TOOLS.filter(t=>!t.group).map(t=>[t.id,t.tab]),["glossary","Glossary"]];
 const cur=()=>GROUPS[st.tab]?TOOLS.find(t=>t.id===(st.sub[st.tab]||GROUPS[st.tab].tools[0])):TOOLS.find(t=>t.id===st.tab);
+const CC={interest:{p:"ink",m:"ink",r:"S",y:"S",c:"S"},loan:{a:"ink",r:"S",t:"S",c:"muted"},mortgage:{h:"ink",d:"ink",r:"ink",t:"ink",x:"S",i:"c4",m:"c5",o:"c3"},card:{b:"ink",r:"S",p:"muted",e:"muted"},insurance:{a:"ink",pa:"ink",b:"S",pb:"S",c:"muted"},save:{g:"muted",s:"ink",y:"muted",r:"S"},
+otd:{p:"ink",a:"plum",d:"c5",t:"S",r:"c3",b:"muted",i:"muted",x:"muted",w:"muted"},zero:{p:"ink",b:"S",r:"S",n:"muted"},cost:{p:"ink",i:"S",m:"c3",g:"c3",f:"c3",s:"plum",o:"c5",v:"c6",d:"c6"},trade:{o:"S",v:"S",n:"ink",r:"c5",t:"c5"},
+rent:{r:"ink",a:"S",s:"S",t:"S",k:"S",p:"S",c:"S",u:"c3",i:"plum"},movein:{r:"ink",l:"ink",d:"plum",a:"S",n:"S",m:"S",p:"S",v:"c3",f:"c3"},afford:{y:"ink",g:"S",f:"S"},split:{r:"muted",c:"muted",a:"S",b:"ink",e:"c3",f:"plum"}};
+const keyAttr=(t,k)=>{const c=CC[t.id]?.[k];if(!c)return' class="ctl"';return ` class="ctl${c==="muted"?" unkeyed":" keyed"}${c==="c5"?" pale":""}"${c!=="S"?` style="--sc:var(--${c})"`:""}`};
 function ctlHTML(t,c){const [k,l]=c,val=st.v[t.id][k],id=t.id+"-"+k;
- if(Array.isArray(c[2]))return `<div class="ctl"><div class="row"><label for="${id}">${l}</label><select id="${id}" data-k="${k}">${c[2].map(o=>`<option value="${o[0]}"${o[0]==val?" selected":""}>${o[1]}</option>`).join("")}</select></div></div>`;
+ if(Array.isArray(c[2]))return `<div${keyAttr(t,k)}><div class="row"><label for="${id}">${l}</label><select id="${id}" data-k="${k}">${c[2].map(o=>`<option value="${o[0]}"${o[0]==val?" selected":""}>${o[1]}</option>`).join("")}</select></div></div>`;
  const [,,mn,mx,sp,,u]=c,[pre,suf]=unit[u];
- return `<div class="ctl"><div class="row"><label for="${id}">${l}</label><span class="num">${pre?`<span>${pre}</span>`:""}<input id="${id}" type="number" inputmode="decimal" min="${mn}" max="${mx}" step="${sp}" value="${val}" data-k="${k}">${suf?`<span>${suf}</span>`:""}</span></div><input type="range" min="${mn}" max="${mx}" step="${sp}" value="${val}" data-k="${k}" aria-label="${l}" style="--p:${(val-mn)/(mx-mn)*100}%"></div>`}
+ return `<div${keyAttr(t,k)}><div class="row"><label for="${id}">${l}</label><span class="num">${pre?`<span>${pre}</span>`:""}<input id="${id}" type="number" inputmode="decimal" min="${mn}" max="${mx}" step="${sp}" value="${val}" data-k="${k}">${suf?`<span>${suf}</span>`:""}</span></div><input type="range" min="${mn}" max="${mx}" step="${sp}" value="${val}" data-k="${k}" aria-label="${l}" style="--p:${(val-mn)/(mx-mn)*100}%"></div>`}
 const Q={otd:"What will I actually pay?",zero:"Which deal is cheaper?",cost:"What does it cost a month, all in?",trade:"Am I underwater?",rent:"What will I really pay each month?",movein:"How much cash do I need?",afford:"How much rent can I afford?",split:"What's a fair split?"};
 const EXTRA={car:{check:"Before you sign at the dealer",items:["Get pre-approved for a loan so you know your real rate before the dealer offers one.","Ask at least three dealers for an itemized out-the-door price, in writing, on the same car.","Compare the total cost, not the monthly payment.","Ask for the price without each add-on. Many are optional.","Know your trade-in's payoff amount and get a written offer for it.","Read every line of the buyer's order. Nothing should be on it that you didn't agree to."],other:"apt",otherText:"Renting too?"},
 apt:{check:"Before you sign a lease",items:["Ask for the total monthly cost with every required fee, in writing.","Find out which fees are required and which are optional.","Ask what utilities usually cost in that unit.","Read the lease's rules on deposits, breaking the lease early and roommates.","Get a renters insurance quote. Some leases require it.","Take dated photos and video of everything on move-in day."],other:"car",otherText:"Buying a car too?"}};
