@@ -31,7 +31,7 @@ button,input,select{font:inherit;color:inherit}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,14px);margin-top:28px}
 @media(min-width:640px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1060px){.tiles{grid-template-columns:repeat(8,minmax(0,1fr))}}
-.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--c);color:var(--dark);border:2.5px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:clamp(10px,1.1vw,14px);min-height:clamp(96px,8.5vw,112px);display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:transform .12s,box-shadow .12s}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--c);color:var(--dark);border:2.5px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:clamp(10px,1.1vw,14px);display:flex;flex-direction:column;justify-content:flex-start;gap:6px;transition:transform .12s,box-shadow .12s}
 .tile b{font:800 clamp(17px,1.45vw,20px)/1.05 "Bricolage Grotesque",sans-serif}
 .tile span{font-size:clamp(13px,1vw,14px);font-weight:600;line-height:1.25}
 .tile:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
