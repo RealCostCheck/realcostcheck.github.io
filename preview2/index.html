@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RealCostCheck: money, explained</title>
+<meta name="claude:search" content="A bright, playful plain-English money guide with interactive sliders: first-car calculators (out-the-door price, 0% vs cash back, real monthly cost, trade-in), first-rental calculators (real rent, move-in cash, affordable rent, roommate split), first-home calculators (true monthly cost, cash to close, house you can afford, rent vs. buy), compound interest, car and personal loans, mortgages, credit card payoff, insurance deductibles, savings goals and inflation, plus a glossary of money terms. Each tool shows results, a chart and a one-line explanation. Works like a set of personal finance calculators.">
+<meta name="description" content="Free calculators for your first car, your first rental, your first home and everyday money decisions. Real math, plain English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   RealCostCheck design tokens
+   Colors: paper and ink, one accent (ledger red, used for real-cost figures
+   and the mark), and four deep, low-chroma section tones with light tints.
+   ========================================================================== */
+:root{color-scheme:light dark;
+ /* palette: forest green, warm cream, muted gold */
+ --forest-deep:light-dark(#183D32,#0F241D);--brand:light-dark(#285B48,#8FC7AA);--brand-hover:light-dark(#1F4A3A,#A9D6BE);--gold:light-dark(#D6AA55,#DDB86B);--positive:light-dark(#26845A,#6FCB98);
+ /* surfaces + text */
+ --paper:light-dark(#F5F2E9,#111915);--paper-2:light-dark(#E9E8DC,#18221D);--surface:light-dark(#FBF9F3,#1A241F);--field:light-dark(#FFFEFA,#0E1512);
+ --ink:light-dark(#252C28,#EEEBE1);--muted:light-dark(#57605A,#AEB6AF);--rule:light-dark(#D9D6C8,#2E3A33);
+ --fin:light-dark(#183D32,#BFE0CC);
+ /* brand roles */
+ --accent:var(--brand);--accent-t:light-dark(#E2EAE3,#1A2D25);
+ --mark:light-dark(rgb(214 170 85 / .5),rgb(214 170 85 / .35));--deep:#183D32;--on-deep:#F5F2E9;--deep-muted:#B9C5BC;--deep-rule:#30584A;
+ /* page bands (subtle, all within the palette) */
+ --cobalt-t:var(--paper-2);--forest-t:light-dark(#E2E8DE,#17231D);--plum-t:light-dark(#EFE8D6,#231F16);--teal-t:light-dark(#E5EAE1,#16221E);
+ /* data colors for slider keys and charts: earthy, chosen to sit with green and gold */
+ --cobalt:light-dark(#4D6B78,#9DB9C4);--forest:var(--positive);--plum:light-dark(#9A5F3F,#D9A383);--teal:light-dark(#5E8F86,#93C5BB);--saffron:var(--gold);
+ --c3:var(--gold);--c4:var(--teal);--c5:light-dark(#B8B3A2,#5F5C52);--c6:light-dark(#8C7A55,#C9B78E);
+ --sc:var(--brand);--st:var(--paper-2);
+ /* type */
+ --serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--display:var(--sans);--mono:"IBM Plex Mono",ui-monospace,monospace;
+ /* shape + space */
+ --r-pill:999px;--r-sm:6px;--r-md:10px;
+ --s1:8px;--s2:12px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:72px;--s8:112px;
+ --gut:clamp(20px,5vw,64px);--max:1240px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.65 var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+h1,h2,h3{margin:0;color:var(--forest-deep);font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.label{font:600 13.5px/1.3 var(--sans);letter-spacing:.01em;color:var(--muted);margin:0}
+.display{font-size:clamp(46px,6vw,84px);line-height:1.02;letter-spacing:-.025em}
+.display-sm{font-size:clamp(38px,4.6vw,62px);line-height:1.05;letter-spacing:-.02em}
+.h2{font-size:clamp(30px,3.2vw,44px)}
+.h3{font-size:clamp(25px,2.3vw,32px);line-height:1.15}
+.lede{font-size:clamp(19px,1.7vw,22px);line-height:1.55;max-width:42ch;margin:var(--s4) 0 0}
+.body-muted{color:var(--muted);margin:var(--s3) 0 0;max-width:38ch}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* bubble buttons: the site's recurring control. Text at rest, a filled pill on hover. */
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 26px;background:var(--brand);color:var(--paper);border:0;border-radius:var(--r-pill);font:600 17px/1 var(--sans);cursor:pointer;transition:background-color .2s ease}
+.btn:hover{background:var(--brand-hover)}
+.btn:active,.choice:active,.textlink:active,.tabs button:active,.navlink:active{transform:translateY(1px)}
+.choice{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 18px;border-radius:var(--r-pill);font:600 17.5px/1.2 var(--sans);color:var(--ink);transition:background-color .2s ease,color .2s ease}
+.choice:hover{background:var(--brand);color:var(--paper)}
+.choice:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.textlink{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--r-pill);border:1px solid var(--rule);font:600 15px/1 var(--sans);white-space:nowrap;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.textlink{border-color:color-mix(in srgb,var(--brand) 35%,transparent);color:var(--brand)}
+.textlink:hover{background:var(--brand);border-color:var(--brand);color:var(--paper)}
+.textlink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn span,.choice span,.textlink span,.arr{display:inline-block;transition:transform .25s ease}
+.btn:hover span,.choice:hover span,.textlink:hover span{transform:translateX(3px)}
+
+/* header */
+#bar{position:sticky;top:0;z-index:40;background:var(--deep);color:var(--on-deep);border-bottom:1px solid var(--deep)}
+.barin{max-width:var(--max);margin:0 auto;padding:0 var(--gut);height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font:750 21px/1 var(--sans);font-stretch:88%;letter-spacing:-.01em;white-space:nowrap}
+.brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+#menus{display:flex;align-items:center;gap:4px}
+.navlink{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:var(--r-pill);font:500 15.5px/1 var(--sans);transition:background-color .2s ease}
+.navlink:hover,.navlink[aria-expanded=true]{background:rgb(245 242 233 / .12)}
+.navlink[aria-current]{background:var(--on-deep);color:var(--deep)}
+.navlink:focus-visible,.brand:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.navlink svg{transition:transform .2s ease}
+.navlink[aria-expanded=true] svg{transform:rotate(180deg)}
+.mega{color:var(--ink);border-bottom:1px solid var(--rule);background:var(--paper);box-shadow:0 18px 30px -26px rgba(20,24,20,.4)}
+.mega[hidden]{display:none}
+.megain{max-width:var(--max);margin:0 auto;padding:28px var(--gut) 36px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.megacol ul,.mpanel ul,.fcol ul{list-style:none;margin:0;padding:0}
+.megacol ul{margin-top:12px;border-top:2px solid var(--mc,var(--ink))}
+.megacol .label{color:var(--mc,var(--muted))}
+.megacol li{border-bottom:1px solid var(--rule)}
+.megacol button,.mpanel button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:11px 0}
+.mn{display:block;font:600 16.5px/1.25 var(--sans)}
+.mq{display:block;font:italic 400 15px/1.4 var(--serif);color:var(--muted)}
+.megacol button:hover .mn,.megacol button[aria-current] .mn{color:var(--mc,var(--accent))}
+.megacol button:focus-visible,.mpanel button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mbtn{display:none}
+.mpanel{position:fixed;inset:65px 0 0;color:var(--ink);background:var(--paper);overflow:auto;padding:8px var(--gut) 56px;z-index:39}
+.mpanel[hidden]{display:none}
+.mpanel .label{margin-top:28px}
+.mpanel ul{margin-top:8px;border-top:1.5px solid var(--ink)}
+.mpanel li{border-bottom:1px solid var(--rule)}
+.mpanel button{font:600 22px/1.2 var(--serif);color:var(--forest-deep);padding:13px 0}
+.mpanel button[aria-current]{color:var(--accent)}
+body.lock{overflow:hidden}
+@media(max-width:900px){#menus{display:none}.mbtn{display:inline-flex}.mbtn[aria-expanded=true]{background:var(--on-deep);color:var(--deep)}.mega{display:none!important}}
+@media(min-width:901px){.mpanel{display:none!important}}
+
+/* layout */
+#main{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.grid12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.bleed{position:relative}
+.bleed::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:var(--band,var(--paper-2));z-index:-1}
+
+/* photos */
+.photo{margin:0}
+.photo .frame{aspect-ratio:4/3;border-radius:var(--r-sm);overflow:hidden;background:var(--paper-2)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);filter:saturate(.9) contrast(1.03)}
+.photo figcaption{margin-top:8px;font:400 12.5px/1.4 var(--sans);color:var(--muted)}
+.photo figcaption a{color:inherit;text-underline-offset:2px}
+
+/* home: hero */
+.hero{align-items:center;padding:clamp(48px,7vw,96px) 0 clamp(64px,8vw,112px);border-bottom:1px solid var(--rule)}
+.hero-copy{grid-column:1/span 7}
+.hero .label{margin-bottom:20px;color:var(--brand)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:36px 0 0 -18px}
+@media(max-width:560px){.actions{flex-direction:column;align-items:flex-start;gap:2px}}
+.hero-receipt{grid-column:9/span 4;justify-self:end;margin:0;filter:drop-shadow(0 14px 18px rgb(24 61 50 / .14)) drop-shadow(0 1px 2px rgb(24 61 50 / .08))}
+@media(max-width:1000px){.hero-copy,.hero-receipt{grid-column:1/-1}.hero-receipt{justify-self:start;margin-top:56px}}
+@media(max-width:620px){.hero-receipt{justify-self:center}}
+.receipt{width:min(100%,340px);background:#FFFEFA;color:#252C28;font:500 14px/1.65 var(--mono);padding:30px 24px 26px;transform:rotate(-1.2deg);
+ -webkit-mask:radial-gradient(5px at 50% 0,#0000 98%,#000) top/12px 51% repeat-x,radial-gradient(5px at 50% 100%,#0000 98%,#000) bottom/12px 51% repeat-x;
+ mask:radial-gradient(5px at 50% 0,#0000 98%,#000) top/12px 51% repeat-x,radial-gradient(5px at 50% 100%,#0000 98%,#000) bottom/12px 51% repeat-x}
+.r-head{text-align:center;padding-bottom:14px;margin-bottom:14px;border-bottom:1px dashed #252C28}
+.r-head b{display:block;font-weight:600;font-size:15px;letter-spacing:.12em}
+.r-head span{font-size:12px;color:#5E655F}
+.r-lines{margin:0}
+.r-lines div{display:flex;justify-content:space-between;gap:16px}
+.r-lines dt,.r-lines dd{margin:0}
+.r-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed #252C28;margin-top:12px;padding-top:12px;font-weight:600}
+.r-total span:last-child{font-size:29px;letter-spacing:-.03em;color:#183D32}
+.r-pay{display:flex;justify-content:space-between;color:#5E655F}
+.r-try{display:block;margin-top:22px;font-size:12px;color:#5E655F}
+.r-scale{display:flex;justify-content:space-between;font-size:11px;color:#5E655F}
+.r-foot{margin:18px 0 0;padding-top:12px;border-top:1px dashed #252C28;font-size:11px;line-height:1.6;color:#5E655F;text-align:center}
+
+/* sliders */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;cursor:pointer;margin:6px 0 0;--fill:var(--sc);--track:color-mix(in srgb,var(--ink) 13%,transparent);--ring:var(--surface)}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(var(--fill),var(--fill)) 0/var(--p,50%) 100% no-repeat,var(--track)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--sc);border:4px solid var(--ring);box-shadow:0 0 0 1.5px var(--sc);transition:transform .15s ease}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--track)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--fill)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--sc);border:4px solid var(--ring);box-shadow:0 0 0 1.5px var(--sc)}
+input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.receipt input[type=range]{--sc:#285B48;--fill:#183D32;--track:#DDD8C8;--ring:#FFFEFA}
+
+/* home: ledger (sourced figures) */
+.ledger{padding:clamp(72px,9vw,128px) 0}
+.ledger-head{grid-column:1/span 4}
+.ledger-head .h2{margin-top:14px}
+.ledger-rows{grid-column:6/span 7;list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.ledger-rows li{display:grid;grid-template-columns:minmax(140px,auto) 1fr auto;gap:8px 28px;align-items:center;padding:22px 0;border-bottom:1px solid var(--rule)}
+.fig{font:650 clamp(30px,3.1vw,42px)/1 var(--sans);font-stretch:90%;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--fin)}
+.what{font-size:18px;line-height:1.45}
+.what a{display:block;width:max-content;font:500 13px var(--sans);color:var(--muted);margin-top:6px;text-underline-offset:3px}
+.what a:hover{color:var(--accent)}
+.note{font:400 13.5px var(--sans);color:var(--muted);margin-top:16px;grid-column:6/span 7}
+@media(max-width:1000px){.ledger-head,.ledger-rows,.note{grid-column:1/-1}.ledger-rows{margin-top:40px}}
+@media(max-width:620px){.ledger-rows li{grid-template-columns:1fr}.ledger-rows .textlink{justify-self:start}}
+
+/* home: situations (car, rental, home) */
+.situations{padding:clamp(72px,9vw,120px) 0 clamp(56px,7vw,96px)}
+.sit-head{max-width:640px}
+.sit-head .h2{margin-top:14px}
+.sit{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start;padding:clamp(44px,5vw,64px) 0;border-bottom:1px solid var(--rule)}
+.sit:first-of-type{margin-top:clamp(36px,4vw,48px);border-top:1.5px solid var(--ink)}
+.sit:last-child{border-bottom:0;padding-bottom:0}
+.sit .photo{grid-column:1/span 5}
+.sit .sit-copy{grid-column:7/span 6}
+.sit.flip .photo{grid-column:8/span 5;grid-row:1}
+.sit.flip .sit-copy{grid-column:1/span 6;grid-row:1}
+.sit:not(:has(.photo)) .sit-copy{grid-column:1/span 8}
+.sit .label{color:var(--brand)}
+.sit .h3{margin-top:10px;font-size:clamp(28px,2.7vw,38px)}
+.sit-copy>p:not(.label){margin-top:14px;max-width:44ch;color:var(--muted)}
+@media(max-width:900px){.sit .photo,.sit .sit-copy,.sit.flip .photo,.sit.flip .sit-copy{grid-column:1/-1;grid-row:auto}.sit .sit-copy{margin-top:28px}.sit .photo .frame{aspect-ratio:16/10}}
+.rows{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--rule)}
+.rows li{border-bottom:1px solid var(--rule)}
+.rows button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:1fr auto;column-gap:16px;padding:14px 0;align-items:center}
+.rows .mn{font-size:18px}
+.rows .mq{grid-column:1}
+.rows .arr{grid-column:2;grid-row:1/span 2;font:500 18px var(--sans);color:var(--muted)}
+.rows button:hover .arr{transform:translateX(5px);color:var(--c,var(--accent))}
+.rows button:hover .mn{color:var(--c,var(--accent))}
+.rows button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sit .rows .mn{font-size:17px}
+
+/* home: index + why */
+.index{padding:clamp(80px,9vw,124px) 0 clamp(56px,7vw,88px)}
+.index .h2{margin-top:14px}
+.rows.two{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;border-top:1.5px solid var(--ink);margin-top:36px}
+@media(max-width:760px){.rows.two{grid-template-columns:1fr}}
+.index .mq{color:var(--muted)}
+.why{padding:clamp(64px,8vw,112px) 0 clamp(96px,11vw,156px);border-top:1px solid var(--rule)}
+.why .label{grid-column:1/span 3;padding-top:12px}
+.why blockquote{grid-column:4/span 8;margin:0;font:400 clamp(28px,3.4vw,46px)/1.18 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+.why .body-muted{grid-column:4/span 6;max-width:54ch;margin-top:28px}
+@media(max-width:900px){.why>*{grid-column:1/-1!important}.why blockquote{margin-top:20px}}
+
+/* inner pages: a tinted band in the section's tone */
+.phead{--band:var(--st);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;padding:clamp(36px,5vw,64px) 0 clamp(40px,5vw,64px)}
+.ph-copy{grid-column:1/span 7}
+.phead .photo{grid-column:8/span 5}
+.phead:not(:has(.photo)) .ph-copy{grid-column:1/span 9}
+@media(max-width:900px){.ph-copy,.phead .photo{grid-column:1/-1}.phead .photo{margin-top:32px}.phead .photo .frame{aspect-ratio:16/9}}
+.phead h1{color:var(--ink)}
+.crumb{display:flex;gap:10px;align-items:center;margin-bottom:22px;color:var(--brand)}
+.crumb-link{all:unset;cursor:pointer;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.crumb-link:hover{color:var(--ink)}
+.crumb-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.crumb>span[aria-hidden]{color:var(--muted)}
+.phead .lede{max-width:52ch;margin-top:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:28px}
+.tabs button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:var(--r-pill);border:1px solid transparent;background:var(--paper-2);transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.tabs .mn{font-size:16px}
+.tabs .mq{display:none}
+.tabs button:hover{border-color:var(--brand)}
+.tabs button[aria-selected=true]{background:var(--sc);border-color:var(--sc);color:var(--paper)}
+.tabs button[aria-selected=true] .mn{color:var(--paper)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:620px){.tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * var(--gut));padding:2px var(--gut) 6px;scrollbar-width:none}.tabs button{flex:none}}
+.subintro{padding:clamp(40px,5vw,60px) 0 0;max-width:760px}
+.subintro p{color:var(--muted);margin-top:12px;font-size:19px}
+.calc{padding:clamp(28px,4vw,44px) 0 0}
+.inputs{grid-column:1/span 5;align-self:start;position:sticky;top:84px;background:var(--surface);padding:24px clamp(20px,2.4vw,28px) 14px;border:1px solid var(--rule);border-top:3px solid var(--brand);border-radius:var(--r-sm)}
+.results{grid-column:7/span 6}
+@media(max-width:1000px){.inputs,.results{grid-column:1/-1;position:static}.results{margin-top:48px}}
+.hint{font-size:15px;color:var(--muted);margin:4px 0 8px;font-style:italic}
+.inputs>.label{color:var(--sc)}
+.ctl{padding:18px 0 10px;border-top:1px solid var(--rule)}
+.ctl .row{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ctl label{font:600 16px/1.25 var(--sans)}
+.ctl.keyed label::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sc);margin-right:10px;vertical-align:0}
+.ctl.unkeyed{--sc:var(--muted)}
+.ctl.unkeyed .num input,.ctl.unkeyed select,.ctl.pale .num input{color:var(--ink)}
+.num{display:inline-flex;align-items:center;gap:5px;background:var(--field);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:var(--r-sm);padding:0 12px;min-height:44px;transition:border-color .2s ease}
+.num:focus-within{border-color:var(--sc);box-shadow:0 0 0 1px var(--sc)}
+.num input{width:96px;border:0;background:transparent;text-align:right;font:650 20px var(--sans);font-variant-numeric:tabular-nums;color:var(--sc);padding:6px 0;-moz-appearance:textfield;appearance:textfield}
+.num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.num input:focus{outline:none}
+.num span{font:500 14px var(--sans);color:var(--muted)}
+select{min-width:76px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:var(--r-sm);background:var(--field);font:600 15.5px var(--sans);color:var(--sc);padding:8px 10px;min-height:44px;cursor:pointer}
+.headline .label{margin-bottom:8px;color:var(--sc)}
+.big-num{font:700 clamp(50px,6.2vw,88px)/.95 var(--sans);font-stretch:86%;letter-spacing:-.025em;color:var(--fin);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.headline.pos .big-num,.figures .pos dd{color:var(--positive)}
+.figures .pos dd::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:.18em}
+.headline .sub{margin-top:10px;color:var(--muted);font-style:italic}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));column-gap:28px;margin:34px 0 0;border-top:2px solid var(--forest-deep)}
+.figures div{padding:14px 0 16px;border-bottom:1px solid var(--rule)}
+.figures dt{font:500 13.5px/1.35 var(--sans);color:var(--muted)}
+.figures dd{margin:6px 0 0;color:var(--fin);font:650 23px/1.2 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em;overflow-wrap:anywhere}
+.figures small{display:block;font:italic 400 15px/1.4 var(--serif);letter-spacing:0;color:var(--muted);margin-top:4px}
+.plain{font-size:clamp(19px,1.7vw,21px);line-height:1.6;margin-top:34px;max-width:46ch}
+.plain strong{font-weight:600;background:linear-gradient(transparent 60%,var(--mark) 0)}
+.viz{margin-top:44px}
+.viz .label{margin-bottom:14px}
+.bar{display:flex;gap:3px;height:18px}
+.bar i{display:block;height:100%;border-radius:3px}
+.legend{list-style:none;margin:16px 0 0;padding:0}
+.legend li{display:grid;grid-template-columns:10px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.legend i{width:10px;height:10px;display:block;border-radius:50%}
+.legend b{font:600 15px var(--sans);font-variant-numeric:tabular-nums}
+.chartfig{margin:0}
+svg.chart{width:100%;height:auto;display:block}
+svg.chart text{fill:var(--muted);font:500 11px var(--sans)}
+svg.chart .grid{stroke:var(--rule);stroke-width:1}
+svg.chart .base{stroke:var(--ink);stroke-width:1.5}
+.chartfig figcaption{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font:500 13px var(--sans);color:var(--muted)}
+.chartfig figcaption i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:8px}
+.cmp{margin-top:32px;padding:2px 0 2px 20px;border-left:3px solid var(--gold);font-style:italic;font-size:18px;max-width:52ch;color:var(--ink)}
+.cmp b{font-style:normal;font-weight:600}
+.learn{margin-top:clamp(60px,7vw,88px);border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule)}
+.learn summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:68px;font:600 26px/1.1 var(--serif)}
+.learn summary::-webkit-details-marker{display:none}
+.learn summary:hover{color:var(--sc)}
+.pm{width:14px;height:14px;position:relative;flex:none}
+.pm::before,.pm::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:currentColor;transition:transform .25s ease}
+.pm::after{transform:rotate(90deg)}
+.learn[open] .pm::after{transform:rotate(0)}
+.learn ul{margin:0 0 30px;padding-left:20px;columns:2 320px;column-gap:56px}
+.learn li{margin:0 0 12px;break-inside:avoid}
+.checklist{padding:clamp(72px,8vw,112px) 0 0}
+.checklist h2{grid-column:1/span 4}
+.checklist ul{grid-column:6/span 7;margin:0;padding:0;list-style:none;border-top:2px solid var(--forest-deep)}
+.checklist li{display:grid;grid-template-columns:38px 1fr;padding:16px 0;border-bottom:1px solid var(--rule);font-size:18px}
+.checklist li::before{content:"";width:17px;height:17px;border:1.5px solid var(--brand);border-radius:3px;margin-top:6px}
+@media(max-width:1000px){.checklist h2,.checklist ul{grid-column:1/-1}.checklist ul{margin-top:32px}}
+.crosslink{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin:clamp(72px,8vw,112px) 0;padding:28px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.crosslink .label{color:var(--muted)}
+.crosslink .big{display:flex;justify-content:space-between;align-items:center;gap:16px;font:600 clamp(30px,3.8vw,50px)/1.05 var(--serif);letter-spacing:-.015em;margin-top:10px;transition:color .2s ease}
+.crosslink .arr{font-family:var(--sans);font-weight:400}
+.crosslink:hover .big{color:var(--sc)}
+.crosslink:hover .arr{transform:translateX(8px)}
+.crosslink:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.page-end{height:clamp(72px,9vw,120px)}
+.search{display:block;width:100%;max-width:480px;margin-top:40px;border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);border-radius:var(--r-pill);background:var(--surface);font:400 19px var(--serif);padding:12px 22px}
+.search:focus{outline:none;border-color:var(--sc);box-shadow:0 0 0 1px var(--sc)}
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;margin:36px 0 0;border-top:1.5px solid var(--ink)}
+@media(max-width:760px){.gloss{grid-template-columns:1fr}}
+.gloss div{padding:20px 0;border-bottom:1px solid var(--rule)}
+.gloss dt{font:600 21px/1.2 var(--serif)}
+.gloss dd{margin:6px 0 0;color:var(--muted)}
+
+/* footer */
+footer{background:var(--deep);color:var(--on-deep);--paper:var(--deep);--muted:var(--deep-muted);--rule:var(--deep-rule)}
+.fin{max-width:var(--max);margin:0 auto;padding:clamp(56px,7vw,92px) var(--gut) 40px}
+.fmark{display:flex;align-items:center;gap:12px;font:750 clamp(30px,3.6vw,44px)/1 var(--sans);font-stretch:88%;letter-spacing:-.015em}
+.fcols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px 24px;margin-top:clamp(40px,5vw,60px)}
+@media(max-width:760px){.fcols{grid-template-columns:1fr 1fr}}
+.fcol .label{color:var(--muted);margin-bottom:10px}
+.fcol button{all:unset;cursor:pointer;font:500 15.5px/2 var(--sans)}
+.fcol button:hover{text-decoration:underline;text-underline-offset:4px}
+.fcol button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.fsmall{margin-top:52px;padding-top:24px;border-top:1px solid var(--rule);font:400 14px/1.6 var(--sans);display:grid;gap:6px;color:var(--muted)}
+.fsmall p{max-width:84ch}
+.fsmall a{color:inherit;text-underline-offset:2px}
+
+/* social */
+.byline{margin:28px 0 0;font:500 14px/1.4 var(--sans);color:var(--muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.handle{font:600 14px/1 var(--sans);color:var(--brand);background:var(--accent-t);padding:7px 12px;border-radius:var(--r-pill);text-decoration:none;transition:background-color .2s ease,color .2s ease}
+a.handle:hover{background:var(--brand);color:var(--paper)}
+.fsocial{display:flex;justify-content:space-between;align-items:center;gap:24px 40px;flex-wrap:wrap;margin-top:clamp(32px,4vw,44px);padding:clamp(22px,3vw,28px) 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.fsocial .label{color:var(--muted);margin:0 0 6px}
+.fs-line{margin:0;font-size:clamp(18px,1.6vw,20px);line-height:1.6}
+.fs-line .handle{display:inline-block;margin-left:4px;font-size:13px;padding:6px 11px}
+.fsocial .handle{color:var(--deep);background:var(--gold)}
+.fsocial a.handle:hover{background:var(--on-deep)}
+.fs-links{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.soc{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 16px;border-radius:var(--r-pill);border:1px solid var(--deep-rule);color:var(--on-deep);font:600 15px/1 var(--sans);text-decoration:none;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+a.soc:hover{background:var(--on-deep);border-color:var(--on-deep);color:var(--deep)}
+a.soc:focus-visible,a.handle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+span.soc[aria-disabled]{cursor:default}
+@media(max-width:520px){.soc{width:52px;height:52px;min-height:0;padding:0;justify-content:center}.soc>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.soc svg{width:22px;height:22px}}
+
+/* key terms */
+dfn.term{font-style:normal;font-weight:600;white-space:nowrap;color:var(--sc);background:color-mix(in srgb,var(--sc) 11%,transparent);padding:.02em .32em .08em;border-radius:.3em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .2s ease}
+dfn.term[title]{cursor:help}
+dfn.term:hover{background:color-mix(in srgb,var(--sc) 20%,transparent)}
+.ledger dfn.term,.why dfn.term{--sc:var(--accent)}
+.sit dfn.term{--sc:var(--c)}
+
+/* motion: hover and state changes only */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header id="bar">
+ <div class="barin">
+  <button class="brand" data-go="home"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11.5l3.5 3.5 7.5-8" fill="none" stroke="var(--gold)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>RealCostCheck</button>
+  <nav id="menus" aria-label="Main"></nav>
+  <button id="mbtn" class="navlink mbtn" aria-expanded="false" aria-controls="mpanel">Menu</button>
+ </div>
+ <div id="dd-mega" class="mega" hidden></div>
+ <div id="mpanel" class="mpanel" hidden></div>
+</header>
+<main id="mainband"><div id="main"></div></main>
+<footer>
+ <div class="fin">
+  <p class="fmark">RealCostCheck</p>
+  <div class="fsocial" id="fsocial"></div>
+  <div class="fcols" id="fcols"></div>
+  <div class="fsmall">
+   <p>These calculators give estimates for learning. Real loans, policies and accounts have their own fees, rules and rounding, so your actual numbers will differ.</p>
+   <p>Default numbers are examples, not current market rates. This site is education, not financial, insurance, tax or legal advice.</p>
+   <p>On realcostcheck.github.io, visits are counted anonymously with GoatCounter, which uses no cookies and collects no personal data.</p>
+   <p>Photographs by Sam Jotham Sutharson, Christian Lue and Clay Banks, used under the <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>.</p>
+  </div>
+ </div>
+</footer>
+<script>
+
+{
+const money=(n,c)=>{if(!isFinite(n))return"—";const d=c??(Math.abs(n)<1000&&Math.abs(n-Math.round(n))>0.004?2:0);return n.toLocaleString("en-US",{style:"currency",currency:"USD",minimumFractionDigits:d,maximumFractionDigits:d})};
+const short=n=>n>=1e6?"$"+(n/1e6).toFixed(n>=1e7?0:1)+"M":n>=1e3?"$"+Math.round(n/1e3)+"k":"$"+Math.round(n);
+const pct=n=>(+n).toFixed(n%1?2:0).replace(/\.?0+$/,"")+"%";
+const pmt=(P,r,n)=>{const i=r/1200;return n<=0?0:i===0?P/n:P*i/(1-Math.pow(1+i,-n))};
+const balAfter=(P,r,M,k)=>{const i=r/1200;return i===0?Math.max(0,P-M*k):Math.max(0,P*Math.pow(1+i,k)-M*(Math.pow(1+i,k)-1)/i)};
+
+const yrs=n=>n===1?"1 year":(+n.toFixed(1))+" years";
+const mos=m=>{const y=Math.floor(m/12),r=m%12;return (y?y+(y===1?" year":" years"):"")+(y&&r?", ":"")+(r?r+(r===1?" month":" months"):"")||"0 months"};
+
+// Social accounts: set handle once you have it (no @). Leave a platform "" to use the same handle there, or put "-" to hide it.
+const SOCIAL={handle:"user",tiktok:"",instagram:"",youtube:""};
+const SOC_LIVE=SOCIAL.handle&&SOCIAL.handle!=="user";
+const SOC_ICON={
+ tiktok:'<path d="M14 3c.4 2.6 2 4.3 4.6 4.6v3a7.6 7.6 0 0 1-4.5-1.4v6.3a5.4 5.4 0 1 1-5.4-5.4c.3 0 .6 0 .9.1v3.1a2.4 2.4 0 1 0 1.5 2.2V3H14Z" fill="currentColor"/>',
+ instagram:'<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/>',
+ youtube:'<rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.2 9.2v5.6l4.8-2.8-4.8-2.8Z" fill="currentColor"/>'};
+const SOC_NAME={tiktok:"TikTok",instagram:"Instagram",youtube:"YouTube"};
+const SOC_URL={tiktok:h=>"https://www.tiktok.com/@"+h,instagram:h=>"https://www.instagram.com/"+h+"/",youtube:h=>"https://www.youtube.com/@"+h};
+const socList=()=>Object.keys(SOC_NAME).filter(k=>SOCIAL[k]!=="-").map(k=>{const hd=SOCIAL[k]||SOCIAL.handle;return{k,name:SOC_NAME[k],url:SOC_LIVE?SOC_URL[k](hd.replace(/^@/,"")):""}});
+const icon=k=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${SOC_ICON[k]}</svg>`;
+function handleHTML(){const s=socList()[0];return SOC_LIVE&&s?`<a class="handle" href="${s.url}" target="_blank" rel="noopener">@${SOCIAL.handle}</a>`:`<span class="handle">@${SOCIAL.handle}</span>`}
+function socialHTML(){return `<div class="fs-copy"><p class="label">Follow along</p><p class="fs-line">Short videos on what things really cost, by ${handleHTML()}.</p></div>
+ <ul class="fs-links">${socList().map(s=>`<li>${s.url?`<a class="soc" href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name}, @${SOCIAL.handle}">`:`<span class="soc" aria-disabled="true" title="${s.name}: coming soon">`}${icon(s.k)}<span>${s.name}</span>${s.url?"</a>":"</span>"}</li>`).join("")}</ul>`}
+
+// Photography: Unsplash License (free to use). Credited in captions and the footer.
+const PHOTOS={
+ car:{id:"photo-1790873627958-e080dc7374b8",by:"Sam Jotham Sutharson",page:"https://unsplash.com/photos/grey-hatchback-parked-on-lawn-eQs0lugCsM4",alt:"A gray used hatchback parked on the grass outside a brick apartment building",pos:"50% 58%",crop:"&crop=focalpoint&fp-x=0.47&fp-y=0.5&fp-z=1.3"},
+ apt:{id:"photo-1757742690834-aa581b9f53b2",by:"Christian Lue",page:"https://unsplash.com/photos/empty-room-with-wooden-floor-and-large-window-4YhNRgL59Fc",alt:"An empty apartment room with wood floors, tall windows and a radiator",pos:"50% 55%"},
+ house:{id:"photo-1714836982299-7a3b6930e2f5",by:"Clay Banks",page:"https://unsplash.com/photos/a-house-with-a-porch-and-steps-leading-to-the-front-door-dsu9V4MsRVw",alt:"A two-story house with gray siding and a covered front porch",pos:"50% 45%"}};
+const imgURL=(P,w)=>`https://images.unsplash.com/${P.id}?auto=format&fit=crop&w=${w}&h=${Math.round(w*.75)}&q=72${P.crop||""}`;
+document.addEventListener("error",e=>{const f=e.target.tagName==="IMG"&&e.target.closest(".photo");if(f)f.remove()},true);
+function photoHTML(k,lazy){const P=PHOTOS[k];if(!P)return "";return `<figure class="photo" style="--pos:${P.pos}"><div class="frame"><img src="${imgURL(P,960)}" srcset="${[640,960,1400].map(w=>imgURL(P,w)+" "+w+"w").join(", ")}" sizes="(max-width:900px) 100vw, 42vw" width="960" height="720" alt="${P.alt}" ${lazy?'loading="lazy" ':''}decoding="async"></div><figcaption>Photo: <a href="${P.page}" target="_blank" rel="noopener">${P.by}</a> / Unsplash</figcaption></figure>`}
+
+const TOOLS=[
+{id:"interest",tab:"Interest",title:"How interest grows",
+intro:"Interest is what money earns (or costs) over time. With simple interest, you earn only on the money you put in. With compound interest, you also earn interest on your interest, so time does most of the work.",
+ctl:[["p","Starting amount",0,100000,100,5000,"$"],["m","Added each month",0,5000,25,200,"$"],["r","Interest rate per year",0,15,0.1,5,"%"],["y","Years",1,50,1,20,"yr"],["c","Compounding",[["12","Monthly"],["365","Daily"],["1","Yearly"]],"12"]],
+calc(v){const r=v.r/100,n=+v.c,rm=Math.pow(1+r/n,n/12)-1,M=v.y*12;let b=v.p,ct=v.p;const P=[b],Q=[ct],X=["Now"];
+ for(let m=1;m<=M;m++){b=b*(1+rm)+v.m;ct+=v.m;if(m%12===0){P.push(b);Q.push(ct);X.push("Year "+m/12)}}
+ const simple=v.p*(1+r*v.y)+v.m*M+v.m*r*(M*(M-1)/2)/12;
+ return{cards:[["Ending balance",money(b),"",1],["You put in",money(ct)],["Interest earned",money(b-ct),"money your money made"],["Doubles about every",v.r>0?yrs(72/v.r):"never","using the Rule of 72"]],
+ plain:`Start with <strong>${money(v.p)}</strong>, add <strong>${money(v.m)}</strong> a month at <strong>${pct(v.r)}</strong>, and in ${yrs(v.y)} you'd have about <strong>${money(b)}</strong>. ${money(b-ct)} of that is interest you never had to earn yourself.`,
+ bar:[["You put in",ct,C.blue],["Interest earned",Math.max(0,b-ct),C.acc]],
+ chart:[[{name:"Balance",pts:P,c:C.acc,fill:1},{name:"What you put in",pts:Q,c:C.blue,dash:1}],X,"Balance over time"],
+ cmp:`With simple interest (interest only on the money you put in, never on past interest), you'd end with about ${money(simple)}. Compounding adds <b>${money(b-simple)}</b>.`}},
+learn:["Interest is the price of using money. When you save, the bank pays you. When you borrow, you pay the lender.","Simple interest is paid only on your original amount. Compound interest is paid on your original amount plus the interest it has already earned.","Because compound interest means interest earns interest, starting early matters more than starting big.","APY includes compounding; APR usually doesn't. Compare APY for savings and APR for loans.","Rule of 72: divide 72 by the interest rate to estimate how many years it takes money to double."]},
+
+{id:"loan",tab:"Car & personal loans",title:"What a loan really costs",
+intro:"A loan's monthly payment is only half the story. The total interest is what borrowing actually costs you, and the loan's length changes it a lot.",
+ctl:[["a","Amount borrowed",1000,100000,500,30000,"$"],["r","APR",0,30,0.1,7,"%"],["t","Loan length",12,96,12,60,"mo"],["c","Compare with",12,96,12,84,"mo"]],
+calc(v){const a=pmt(v.a,v.r,v.t),b=pmt(v.a,v.r,v.c),ia=a*v.t-v.a,ib=b*v.c-v.a,L=Math.max(v.t,v.c),A=[],B=[],X=[];
+ for(let k=0;k<=L;k+=3){A.push(k<=v.t?balAfter(v.a,v.r,a,k):0);B.push(k<=v.c?balAfter(v.a,v.r,b,k):0);X.push(k?"Month "+k:"Start")}
+ const diff=ib-ia;
+ return{cards:[["Monthly payment",money(a,2),"",1],["Total interest",money(ia)],["Total you'll pay",money(a*v.t)]],
+ plain:`Borrow <strong>${money(v.a)}</strong> at <strong>${pct(v.r)}</strong> for ${v.t} months and you'll pay about <strong>${money(a,2)}</strong> a month. Over the whole loan, <strong>${money(ia)}</strong> goes to interest. That's the price of borrowing.`,
+ bar:[["Amount borrowed",v.a,C.blue],["Interest",ia,C.acc]],
+ chart:[[{name:`${v.t}-month loan balance`,pts:A,c:C.acc,fill:1},{name:`${v.c}-month loan balance`,pts:B,c:C.blue,dash:1}],X,"Loan balance over time"],
+ cmp:v.c===v.t?"Pick a different length in “Compare with” to see the trade-off.":`At <b>${v.c} months</b> instead: ${money(b,2)} a month (${money(Math.abs(a-b),2)} ${b<a?"less":"more"}) and ${money(ib)} in interest, which is <b>${money(Math.abs(diff))} ${diff>0?"more":"less"}</b> in total.`}},
+learn:["Each payment covers that month's interest first, then pays down the balance (the principal). Early payments are mostly interest.","A longer loan lowers the payment but usually raises the total interest.","APR includes the interest rate plus certain fees, so it's the better number for comparing loans.","Paying extra toward principal shortens the loan and cuts interest. Check that your loan has no prepayment penalty.","On a long car loan you can owe more than the car is worth for years. That's called negative equity."]},
+
+{id:"mortgage",tab:"Mortgages",title:"What a home really costs each month",
+intro:"A mortgage payment usually bundles four things: principal, interest, property taxes and insurance (PITI). Put down less than 20% on a conventional loan and you'll usually pay mortgage insurance too.",
+ctl:[["h","Home price",50000,1500000,5000,350000,"$"],["d","Down payment",0,50,1,10,"%"],["r","Interest rate",0,12,0.05,6.5,"%"],["t","Loan length",[["30","30 years"],["15","15 years"]],"30"],["x","Property tax per year",0,4,0.05,1,"%"],["i","Home insurance per year",0,8000,50,1800,"$"],["m","Mortgage insurance (PMI) per year",0,2,0.05,0.5,"%"],["o","HOA dues per month",0,1500,10,0,"$"]],
+calc(v){const loan=v.h*(1-v.d/100),N=+v.t*12,pi=pmt(loan,v.r,N),tax=v.h*v.x/100/12,ins=v.i/12,pmiOn=v.d<20,pmi=pmiOn?loan*v.m/100/12:0,tot=pi+tax+ins+pmi+v.o,int=pi*N-loan,P=[],X=[];
+ for(let y=0;y<=+v.t;y++){P.push(balAfter(loan,v.r,pi,y*12));X.push(y?"Year "+y:"Start")}
+ return{cards:[["Monthly payment",money(tot,0),"everything included",1],["Principal + interest",money(pi,0)],["Interest over the loan",money(int)],["Down payment",money(v.h-loan)]],
+ plain:`On a <strong>${money(v.h)}</strong> home with <strong>${v.d}% down</strong>, you'd borrow ${money(loan)} and pay about <strong>${money(tot,0)} a month</strong> all in. Over ${v.t} years you'd pay <strong>${money(int)}</strong> in interest${pmiOn?`, and about ${money(pmi,0)} a month goes to mortgage insurance until you reach enough equity`:""}.`,
+ bar:[["Principal + interest",pi,C.blue],["Property tax",tax,C.acc],["Home insurance",ins,"var(--c4)"],["Mortgage insurance",pmi,C.gray],["HOA",v.o,"var(--c3)"]].filter(p=>p[1]>0),
+ chart:[[{name:"Loan balance",pts:P,c:C.acc,fill:1}],X,"Mortgage balance by year"],
+ cmp:`This doesn't include closing costs, repairs, utilities or maintenance. ${v.t==="30"?"Switch to 15 years to see how much interest a shorter loan saves.":"Switch to 30 years to see how the payment drops and the interest climbs."}`}},
+learn:["PITI: principal, interest, taxes, insurance. Taxes and insurance are often paid through an escrow account built into your monthly payment.","Private mortgage insurance (PMI) is usually required on a conventional loan with less than 20% down. It protects the lender, not you, and can usually be removed once you have enough equity.","A 15-year loan has a higher payment but much less total interest than a 30-year loan.","Property tax rates and insurance costs vary a lot by location. Use your county's rate and a real insurance quote.","Budget separately for closing costs, moving, repairs and maintenance."]},
+
+{id:"card",tab:"Credit cards",title:"How long a credit card balance takes to pay off",
+intro:"Credit cards charge high interest on balances you carry from month to month. A small payment can keep you in debt for years. A little extra changes everything.",
+ctl:[["b","Card balance",100,30000,100,5000,"$"],["r","APR",0,36,0.25,22,"%"],["p","Monthly payment",10,2000,5,150,"$"],["e","Extra to compare",0,500,5,50,"$"]],
+calc(v){const run=pay=>{let b=v.b,int=0,m=0;const i=v.r/1200,pts=[b];if(pay<=b*i)return{never:1,pts:[b]};while(b>0.005&&m<600){const x=b*i;int+=x;b=b+x-pay;m++;if(b<0)b=0;pts.push(b)}return{m,int,pts}};
+ const A=run(v.p),B=run(v.p+v.e),mi=v.b*v.r/1200;
+ if(A.never)return{cards:[["Paid off in","Never","",1],["Interest this month",money(mi,2)],["Payment needed to make progress","over "+money(mi,2)]],
+  plain:`At <strong>${pct(v.r)}</strong>, a ${money(v.b)} balance builds about <strong>${money(mi,2)}</strong> of interest a month. A ${money(v.p)} payment doesn't cover that, so <strong>the balance never goes down</strong>.`,bar:[["Interest each month",mi,C.acc],["Your payment",v.p,C.blue]]};
+ const L=Math.max(A.pts.length,B.never?0:B.pts.length),step=Math.max(1,Math.ceil(L/60)),pa=[],pb=[],X=[];
+ for(let k=0;k<L;k+=step){pa.push(A.pts[k]??0);pb.push(B.never?NaN:(B.pts[k]??0));X.push(k?"Month "+k:"Now")}
+ const ser=[{name:`Paying ${money(v.p,0)}/month`,pts:pa,c:C.acc,fill:1}];if(v.e>0&&!B.never)ser.push({name:`Paying ${money(v.p+v.e,0)}/month`,pts:pb,c:C.blue,dash:1});
+ return{cards:[["Paid off in",mos(A.m),"",1],["Total interest",money(A.int)],["Total you'll pay",money(v.b+A.int)]],
+ plain:`Paying <strong>${money(v.p)}</strong> a month on a <strong>${money(v.b)}</strong> balance at ${pct(v.r)} takes <strong>${mos(A.m)}</strong> and costs <strong>${money(A.int)}</strong> in interest, assuming you stop adding new charges.`,
+ bar:[["Balance",v.b,C.blue],["Interest",A.int,C.acc]],
+ chart:[ser,X,"Card balance over time"],
+ cmp:v.e>0&&!B.never?`Add just <b>${money(v.e,0)} a month</b> and you'd be done in ${mos(B.m)}, saving <b>${money(A.int-B.int)}</b> in interest and ${mos(A.m-B.m)}.`:""}},
+learn:["If you pay your full statement balance by the due date, you usually pay no interest on purchases.","Interest is charged on the balance you carry, every month, so carrying a balance gets expensive fast.","If your payment is smaller than the monthly interest, the balance grows even though you're paying.","Minimum payments are designed to be small, which is exactly why they keep people in debt for years.","This tool assumes no new charges and a steady APR; real cards may change rates and charge fees."]},
+
+{id:"insurance",tab:"Insurance",title:"Low deductible or high deductible?",
+intro:"A premium is what you pay for coverage. A deductible is what you pay out of pocket when you file a claim. Raise the deductible and the premium usually drops. Here's how to tell if that trade is worth it.",
+ctl:[["a","Plan A deductible",0,5000,50,500,"$"],["pa","Plan A premium per year",0,6000,25,1500,"$"],["b","Plan B deductible",0,10000,50,1000,"$"],["pb","Plan B premium per year",0,6000,25,1350,"$"],["c","Chance you file a claim in a year",0,100,1,10,"%"]],
+calc(v){const save=v.pa-v.pb,extra=v.b-v.a,p=v.c/100,ea=v.pa+p*v.a,eb=v.pb+p*v.b,be=save>0&&extra>0?extra/save:null,better=eb<ea?"B":"A";
+ return{cards:[["Plan B saves per year",money(save),"in premium"],["Extra risk with Plan B",money(extra),"if you file a claim"],["Break-even",be?yrs(be):"—","claim-free years for B to pay off",1],["Expected cost per year","A "+money(ea,0)+" · B "+money(eb,0),"premium + chance of a claim × deductible"]],
+ plain:be?`Plan B saves you <strong>${money(save)}</strong> a year but costs <strong>${money(extra)}</strong> more if you file a claim. It pays for itself after about <strong>${yrs(be)}</strong> without a claim. At a ${v.c}% yearly chance of a claim, <strong>Plan ${better}</strong> costs less on average. Either way, only pick a deductible you could pay tomorrow.`:`Set Plan B to a higher deductible and a lower premium than Plan A to see the trade-off.`,
+ bar:[["Plan A expected cost per year",ea,C.blue],["Plan B expected cost per year",eb,C.acc]]}},
+learn:["Premium: what you pay to have coverage. Deductible: what you pay on a claim before insurance pays the rest.","A higher deductible usually means a lower premium. Only choose one you could cover from savings.","Liability coverage pays for damage you cause others. Your limits (like 50/100/50) are the most it will pay; anything above can come back to you.","Replacement cost pays to replace items with new ones. Actual cash value subtracts depreciation, so it pays less.","This tool assumes at most one claim a year, bigger than the deductible. Real prices depend on your quote."]},
+
+{id:"save",tab:"Savings goal",title:"How much to save each month",
+intro:"Pick a goal and a deadline, and see what it takes each month. Interest helps a little on short goals and a lot on long ones.",
+ctl:[["g","Goal",500,200000,500,10000,"$"],["s","Already saved",0,100000,100,1000,"$"],["y","Years to reach it",0.5,30,0.5,3,"yr"],["r","Interest rate (APY)",0,10,0.1,4,"%"]],
+calc(v){const i=Math.pow(1+v.r/100,1/12)-1,N=Math.round(v.y*12),grown=v.s*Math.pow(1+i,N),need=v.g-grown,m=need<=0?0:i===0?need/N:need*i/(Math.pow(1+i,N)-1),P=[],Q=[],X=[];let b=v.s,ct=v.s;
+ for(let k=0;k<=N;k++){if(k){b=b*(1+i)+m;ct+=m}if(k%Math.max(1,Math.round(N/36))===0||k===N){P.push(b);Q.push(ct);X.push(k?"Month "+k:"Now")}}
+ return{cards:[["Save each month",money(m,2),"",1],["You'll put in",money(v.s+m*N)],["Interest helps with",money(Math.max(0,v.g-(v.s+m*N)))]],
+ plain:need<=0?`You're already on track: <strong>${money(v.s)}</strong> growing at ${pct(v.r)} reaches <strong>${money(v.g)}</strong> in ${yrs(v.y)} with nothing more added.`:`To reach <strong>${money(v.g)}</strong> in ${yrs(v.y)}, save about <strong>${money(m,2)} a month</strong>. That's roughly ${money(m*12/52,2)} a week.`,
+ bar:[["You put in",v.s+m*N,C.blue],["Interest",Math.max(0,v.g-(v.s+m*N)),C.acc]],
+ chart:[[{name:"Savings balance",pts:P,c:C.acc,fill:1},{name:"What you put in",pts:Q,c:C.blue,dash:1}],X,"Savings over time"]}},
+learn:["Pay yourself first: set up an automatic transfer on payday so saving happens before spending.","For short-term goals, keep money somewhere safe and easy to reach, like a savings account.","APY shows what you actually earn in a year with compounding. Rates change, so check your bank's current rate.","Breaking a big goal into a weekly number makes it feel doable."]},
+
+{id:"inflation",tab:"Inflation",title:"What inflation does to your money",
+intro:"Inflation means prices rise over time, so the same dollar buys less. Here's what today's prices and today's dollars look like years from now.",
+ctl:[["a","Amount today",10,100000,10,1000,"$"],["r","Inflation per year",0,10,0.1,3,"%"],["y","Years",1,50,1,10,"yr"]],
+calc(v){const f=Math.pow(1+v.r/100,v.y),P=[],Q=[],X=[];for(let k=0;k<=v.y;k++){P.push(v.a*Math.pow(1+v.r/100,k));Q.push(v.a/Math.pow(1+v.r/100,k));X.push(k?"Year "+k:"Now")}
+ return{cards:[["Same stuff will cost",money(v.a*f),"in "+yrs(v.y),1],[`${money(v.a,0)} will buy what`,money(v.a/f),"costs today"],["Buying power lost",pct(+((1-1/f)*100).toFixed(1))]],
+ plain:`At <strong>${pct(v.r)}</strong> inflation, something that costs <strong>${money(v.a)}</strong> today would cost about <strong>${money(v.a*f)}</strong> in ${yrs(v.y)}. Cash sitting still loses buying power, which is why savings that earn interest matter.`,
+ chart:[[{name:"Price of the same stuff",pts:P,c:C.acc,fill:1},{name:"What today's dollars buy",pts:Q,c:C.blue,dash:1}],X,"Inflation over time"]}},
+learn:["Inflation is measured as the average change in prices; your own costs may rise faster or slower.","If your savings earn less than inflation, your money loses buying power even as the balance grows.","This uses one steady rate. Real inflation changes from year to year."]},
+{id:"otd",group:"car",tab:"Out-the-door price",title:"What the car really costs out the door",
+intro:"The sticker price isn't what you pay. Add the dealer's doc fee, add-ons, sales tax and registration, take off rebates and your trade-in, and you have the real number to negotiate.",
+ctl:[["p","Car price",1000,100000,250,28000,"$"],["a","Add-ons (warranty, coatings, etc.)",0,10000,50,1200,"$"],["d","Dealer doc fee",0,1500,10,500,"$"],["t","Sales tax rate",0,12,0.05,6,"%"],["r","Title & registration",0,2000,10,350,"$"],["b","Rebates",0,10000,100,0,"$"],["i","Trade-in value",0,60000,250,0,"$"],["x","Trade-in lowers the taxed amount?",[["1","Yes"],["0","No"]],"1"],["w","Cash down payment",0,50000,250,3000,"$"]],
+calc(v){const taxable=Math.max(0,v.p+v.a+v.d-(v.x==="1"?v.i:0)),tax=taxable*v.t/100,otd=v.p+v.a+v.d+tax+v.r-v.b,fin=Math.max(0,otd-v.i-v.w);
+ return{cards:[["Out-the-door price",money(otd),"",1],["Sales tax",money(tax)],["Over the sticker price",money(otd-v.p)],["Amount to finance",money(fin),"after trade-in and down payment"]],
+ plain:`A <strong>${money(v.p)}</strong> car comes to <strong>${money(otd)}</strong> out the door, ${money(Math.abs(otd-v.p))} ${otd>=v.p?"more":"less"} than the sticker. After your trade-in and down payment, you'd finance about <strong>${money(fin)}</strong>.`,
+ bar:[["Car price",v.p,C.blue],["Add-ons",v.a,C.good],["Doc fee",v.d,C.gray],["Sales tax",tax,C.acc],["Title & registration",v.r,"var(--c3)"]].filter(p=>p[1]>0),
+ cmp:v.b>0?`Your rebate takes <b>${money(v.b)}</b> off the total.`:"Ask each dealer for this number in writing, itemized, before you visit."}},
+learn:["Ask several dealers for an itemized out-the-door price in writing, on the same car.","Doc fees, and whether they're capped, depend on your state.","Add-ons like paint protection, window etching or extended warranties are usually negotiable. Ask for the price without each one.","Many states tax only the price minus your trade-in, but not all. Check your state's rule.","Negotiate the total, not the monthly payment. A longer loan can hide a higher price."]},
+
+{id:"zero",group:"car",tab:"0% vs cash back",title:"0% financing or cash back?",
+intro:"Dealers often make you pick one: 0% financing or a cash rebate. The right choice depends on the rate you could get somewhere else.",
+ctl:[["p","Car price",5000,100000,500,35000,"$"],["b","Cash-back rebate",0,10000,250,3000,"$"],["r","Your loan rate elsewhere",0,20,0.1,6,"%"],["n","Loan length",24,84,12,60,"mo"]],
+calc(v){const A=pmt(v.p,0,v.n),B=pmt(v.p-v.b,v.r,v.n),tB=B*v.n,d=tB-v.p,win=d>0?"0% APR":"Cash back";
+ let lo=0,hi=40;for(let k=0;k<50;k++){const m=(lo+hi)/2;pmt(v.p-v.b,m,v.n)*v.n<v.p?lo=m:hi=m}const be=v.b>0?lo:0;
+ return{cards:[["0% APR",money(A,2)+"/mo","total "+money(v.p)],["Cash back + your loan",money(B,2)+"/mo","total "+money(tB)],["Winner",win,"saves "+money(Math.abs(d)),1]],
+ plain:`Taking 0% means paying the full <strong>${money(v.p)}</strong>. Taking ${money(v.b)} off and borrowing at ${pct(v.r)} costs about ${money(tB)} in total. <strong>${win} wins by ${money(Math.abs(d))}</strong>.`,
+ bar:[["0% APR total",v.p,C.blue],["Cash back total",tB,C.acc]],
+ cmp:v.b>0?`Cash back wins whenever your loan rate is below about <b>${be.toFixed(1)}%</b>. Above that, take the 0%.`:"Add a rebate amount to compare."}},
+learn:["Automakers often make you choose special financing or a cash rebate, not both.","0% deals usually need excellent credit. Get pre-approved first so you know your real rate.","Paying cash? Take the rebate. 0% financing saves you nothing if you don't borrow.","Compare the total cost, not the monthly payment."]},
+
+{id:"cost",group:"car",tab:"Real monthly cost",title:"What your car really costs each month",
+intro:"Your payment is only part of it. Insurance, gas, upkeep, fees and the value your car loses every year all count.",
+ctl:[["p","Car payment",0,2000,10,450,"$"],["i","Insurance per month",0,800,5,160,"$"],["m","Miles driven per month",0,4000,50,1000,"mi"],["g","Gas mileage",5,80,1,28,"mpg"],["f","Gas price per gallon",1,10,0.05,3.5,"$"],["s","Maintenance & repairs per month",0,500,5,80,"$"],["o","Registration & parking per month",0,600,5,30,"$"],["v","Car's current value",0,100000,500,22000,"$"],["d","Value lost per year",0,40,1,15,"%"]],
+calc(v){const gas=v.g>0?v.m/v.g*v.f:0,dep=v.v*v.d/100/12,tot=v.p+v.i+gas+v.s+v.o+dep;
+ return{cards:[["Real monthly cost",money(tot,0),"",1],["Per year",money(tot*12)],["Per mile",v.m>0?money(tot/v.m,2):"—"],["Payment's share",tot>0?Math.round(v.p/tot*100)+"%":"—","of the real cost"]],
+ plain:`Your payment is ${money(v.p)}, but the car really costs about <strong>${money(tot,0)} a month</strong>, or ${money(tot*12)} a year. That's <strong>${v.m>0?money(tot/v.m,2):"—"}</strong> for every mile you drive.`,
+ bar:[["Payment",v.p,C.blue],["Insurance",v.i,C.acc],["Gas",gas,"var(--c3)"],["Maintenance",v.s,C.good],["Registration & parking",v.o,C.gray],["Value lost",dep,"var(--c6)"]].filter(p=>p[1]>0)}},
+learn:["Depreciation is the value your car loses each year. You don't pay it monthly, but you lose it when you sell or trade in.","New cars usually lose value fastest in their first few years. Older cars lose less but may need more repairs.","Use your real insurance bill and last year's repair costs for the most honest number.","Cost per mile is a handy way to compare two cars, or a long commute against a closer job."]},
+
+{id:"trade",group:"car",tab:"Trade-in check",title:"Do you owe more than your car is worth?",
+intro:"If your loan is bigger than your car's value, that gap (negative equity) usually gets added to your next loan. Here's what that really costs.",
+ctl:[["o","What you still owe",0,80000,250,20000,"$"],["v","Trade-in offer",0,80000,250,14000,"$"],["n","Next car's out-the-door price",5000,120000,500,32000,"$"],["r","Loan rate",0,20,0.1,7,"%"],["t","Loan length",24,96,12,72,"mo"]],
+calc(v){const eq=v.v-v.o,neg=Math.max(0,-eq);
+ if(eq>=0){const L=Math.max(0,v.n-eq),P=pmt(L,v.r,v.t);return{cards:[["Your equity",money(eq),"put it toward the next car",1],["New loan",money(L)],["Monthly payment",money(P,2)]],
+  plain:`Good news: your car is worth <strong>${money(eq)}</strong> more than you owe. Put that toward the next car and you'd borrow ${money(L)}, about <strong>${money(P,2)} a month</strong>.`,
+  bar:[["Next car",v.n,C.blue],["Your equity",eq,C.good]]}}
+ const pc=pmt(v.n,v.r,v.t),pw=pmt(v.n+neg,v.r,v.t),xi=(pw*v.t-(v.n+neg))-(pc*v.t-v.n);
+ return{cards:[["Underwater by",money(neg),"you owe more than it's worth",1],["Payment if rolled in",money(pw,2),"vs "+money(pc,2)+" without"],["Extra interest",money(xi),"from rolling it in"],["Total extra cost",money(neg+xi)]],
+ plain:`You owe ${money(v.o)} but the car's worth ${money(v.v)}, so you're <strong>${money(neg)} underwater</strong>. Roll that into a ${v.t}-month loan at ${pct(v.r)} and you'd pay about <strong>${money(pw,2)} a month</strong> instead of ${money(pc,2)}, plus ${money(xi)} more in interest on top of the ${money(neg)}.`,
+ bar:[["Next car",v.n,C.blue],["Old loan rolled in",neg,C.acc],["Extra interest",xi,C.gray]]}},
+learn:["Ask your lender for a payoff quote. It's usually a bit different from your statement balance because it includes interest to a set date.","A written offer from a dealer or online buyer is a real number. Pricing sites give estimates.","If you're underwater, options include keeping the car longer, paying the difference in cash, or selling it yourself.","\"We'll pay off your trade no matter what\" usually means the difference goes into your new loan."]},
+
+{id:"rent",group:"apt",tab:"Real monthly rent",title:"What your rental really costs each month",
+intro:"The listed rent is where it starts. Required fees, utilities and renters insurance are part of what you'll actually pay.",
+ctl:[["r","Listed rent",300,6000,25,1400,"$"],["a","Amenity fee",0,300,5,35,"$"],["s","Trash, pest & other required services",0,200,5,30,"$"],["t","Tech or package fee",0,100,5,15,"$"],["k","Parking",0,400,5,0,"$"],["p","Pet rent",0,200,5,0,"$"],["c","Rent payment fee",0,100,1,0,"$"],["u","Utilities (power, water, internet)",0,600,5,150,"$"],["i","Renters insurance",0,60,1,14,"$"]],
+calc(v){const fees=v.a+v.s+v.t+v.k+v.p+v.c,tot=v.r+fees+v.u+v.i,over=tot-v.r;
+ return{cards:[["Real monthly cost",money(tot,0),"",1],["Fees on top of rent",money(fees)],["Per year",money(tot*12)],["More than listed",v.r>0?Math.round(over/v.r*100)+"%":"—"]],
+ plain:`The listing says ${money(v.r)}, but with fees, utilities and insurance you'd really pay about <strong>${money(tot,0)} a month</strong>. That's <strong>${money(over)}</strong> more than the listed rent.`,
+ bar:[["Rent",v.r,C.blue],["Required fees",fees,C.acc],["Utilities",v.u,"var(--c3)"],["Renters insurance",v.i,C.good]].filter(p=>p[1]>0)}},
+learn:["Ask for the total monthly cost with every required fee, in writing, before you apply.","Some fees are optional (parking, pets) and some are required (amenity, trash). Ask which is which.","Paying rent by card or online can carry a fee. Ask whether there's a free way to pay.","Utilities vary by season and building. Ask the landlord or a current tenant what they usually run."]},
+
+{id:"movein",group:"apt",tab:"Move-in cash",title:"How much cash you need to move in",
+intro:"Before you get the keys, you'll usually pay first month's rent, a deposit and a few fees, plus the cost of actually moving.",
+ctl:[["r","Monthly rent",300,6000,25,1400,"$"],["l","Last month's rent up front?",[["0","No"],["1","Yes"]],"0"],["d","Security deposit",0,10000,50,1400,"$"],["a","Application fee (per person)",0,200,5,50,"$"],["n","Number of applicants",1,6,1,1,"n"],["m","Admin or move-in fee",0,1000,25,250,"$"],["p","Pet deposit or fee",0,1500,25,0,"$"],["v","Moving costs (truck, movers)",0,5000,50,300,"$"],["f","Basics to buy (bed, kitchen)",0,10000,50,500,"$"]],
+calc(v){const last=v.l==="1"?v.r:0,tot=v.r+last+v.d+v.a*v.n+v.m+v.p+v.v+v.f,gone=tot-v.r-last-v.d;
+ return{cards:[["Cash to move in",money(tot),"",1],["Usually refundable",money(v.d),"the security deposit, if no damage"],["Rent paid up front",money(v.r+last)],["Gone for good",money(gone),"fees, moving and setup"]],
+ plain:`To get the keys you'd need about <strong>${money(tot)}</strong> in hand. The ${money(v.d)} deposit usually comes back when you move out if there's no damage; <strong>${money(gone)}</strong> of it won't come back.`,
+ bar:[["Rent up front",v.r+last,C.blue],["Deposit",v.d,C.good],["Fees",v.a*v.n+v.m+v.p,C.acc],["Moving & setup",v.v+v.f,"var(--c3)"]].filter(p=>p[1]>0)}},
+learn:["Security deposit rules, like limits and how fast it must be returned, are set by your state and sometimes your city.","Application fees usually aren't refundable. Ask about requirements before applying to lots of places.","Take dated photos and video of the place on move-in day to protect your deposit.","Keep a cushion for surprises like utility deposits or setup fees."]},
+
+{id:"afford",group:"apt",tab:"Rent you can afford",title:"How much rent fits your income",
+intro:"A common rule of thumb is to keep housing around 30% of your income before taxes. Here's what that looks like for you.",
+ctl:[["y","Income per year (before taxes)",0,250000,1000,45000,"$"],["g","Share of income for housing",10,50,1,30,"%"],["f","Expected fees + utilities per month",0,800,10,200,"$"]],
+calc(v){const mo=v.y/12,h=mo*v.g/100,mr=Math.max(0,h-v.f),l3=mo/3;
+ return{cards:[["Target rent",money(mr,0),"after fees and utilities",1],["Total housing budget",money(h,0),"rent + fees + utilities"],["3× income check",money(l3,0),"max rent many landlords allow"],["Monthly income",money(mo,0),"before taxes"]],
+ plain:`On ${money(v.y)} a year (about ${money(mo,0)} a month before taxes), keeping housing at ${v.g}% gives you about <strong>${money(h,0)}</strong> a month for rent, fees and utilities together. Look for listed rent around <strong>${money(mr,0)}</strong>.`,
+ bar:[["Housing",h,C.acc],["Everything else",Math.max(0,mo-h),C.blue]]}},
+learn:["The 30% guideline is a rule of thumb. HUD considers households that spend more than 30% of income on housing to be cost-burdened.","Many landlords ask that your income be about 3 times the monthly rent.","The guideline uses income before taxes. If money is tight, try it with your take-home pay instead.","Count fees and utilities as housing, not just the listed rent."]},
+
+{id:"split",group:"apt",tab:"Roommate splitter",title:"Split rent fairly with roommates",
+intro:"An even split isn't always fair when rooms are different sizes. This splits the shared space evenly and the bedrooms by size.",
+ctl:[["r","Total monthly rent",500,10000,25,2400,"$"],["c","Share of rent for shared space",0,80,5,40,"%"],["a","Room 1 size",0,600,5,150,"sqft"],["b","Room 2 size",0,600,5,120,"sqft"],["e","Room 3 size (0 = none)",0,600,5,0,"sqft"],["f","Room 4 size (0 = none)",0,600,5,0,"sqft"]],
+calc(v){const rooms=[v.a,v.b,v.e,v.f].map((s,i)=>[i+1,s]).filter(x=>x[1]>0),k=rooms.length;
+ if(!k)return{cards:[["Rooms","0","add a room size"]],plain:"Enter at least one room size to split the rent."};
+ const sum=rooms.reduce((s,x)=>s+x[1],0),common=v.r*v.c/100/k,priv=v.r*(1-v.c/100),sh=rooms.map(([n,s])=>[n,s,common+priv*s/sum]),mx=Math.max(...sh.map(x=>x[2])),mn=Math.min(...sh.map(x=>x[2])),cols=[C.acc,C.blue,"var(--c3)",C.good];
+ return{cards:[...sh.map(([n,s,x],i)=>["Room "+n,money(x,0),s+" sq ft",i===0]),["Even split",money(v.r/k,0),"for comparison"]],
+ plain:k>1?`Splitting by room size, the biggest room pays <strong>${money(mx,0)}</strong> and the smallest <strong>${money(mn,0)}</strong>. An even split would be ${money(v.r/k,0)} each.`:`With one room, you pay the full ${money(v.r)}.`,
+ bar:sh.map(([n,,x],i)=>["Room "+n,x,cols[i]])}},
+learn:["Agree on the split before you sign, and write it down.","Other fair adjustments: a private bathroom, a parking spot, or who uses the shared space most.","Utilities are usually split evenly. Decide whose name each account is in.","On many leases, every roommate can be responsible for the full rent if someone leaves. Read yours."]},
+
+{id:"own",group:"house",tab:"True monthly cost",title:"What owning really costs each month",
+intro:"The mortgage payment is only part of it. Property taxes, insurance, mortgage insurance, HOA dues, upkeep and utilities are all part of what owning a home costs.",
+ctl:[["h","Home price",50000,1500000,5000,350000,"$"],["d","Down payment",0,50,1,10,"%"],["r","Interest rate",0,12,0.05,6.5,"%"],["t","Loan length",[["30","30 years"],["15","15 years"]],"30"],["x","Property tax per year",0,4,0.05,1,"%"],["i","Home insurance per year",0,8000,50,1800,"$"],["m","Mortgage insurance (PMI) per year",0,2,0.05,0.5,"%"],["o","HOA dues per month",0,1500,10,0,"$"],["k","Upkeep and repairs per year",0,4,0.25,1,"%"],["u","Utilities per month",0,1000,10,300,"$"]],
+calc(v){const loan=v.h*(1-v.d/100),pi=pmt(loan,v.r,+v.t*12),tax=v.h*v.x/100/12,ins=v.i/12,pmi=v.d<20?loan*v.m/100/12:0,keep=v.h*v.k/100/12,pay=pi+tax+ins+pmi+v.o,tot=pay+keep+v.u;
+ return{cards:[["True monthly cost",money(tot,0),"to own and run the home",1],["Mortgage payment",money(pay,0),"with taxes, insurance, PMI and HOA"],["Upkeep and utilities",money(keep+v.u,0),"not in the payment"],["Per year",money(tot*12)]],
+ plain:`The lender's number would be about ${money(pay,0)} a month. Add upkeep and utilities and owning this <strong>${money(v.h)}</strong> home really costs about <strong>${money(tot,0)} a month</strong>, or ${money(tot*12)} a year.`,
+ bar:[["Principal + interest",pi,C.blue],["Property tax",tax,C.acc],["Home insurance",ins,"var(--c4)"],["Mortgage insurance",pmi,C.gray],["HOA",v.o,"var(--c3)"],["Upkeep",keep,"var(--c6)"],["Utilities",v.u,"var(--cobalt)"]].filter(p=>p[1]>0),
+ cmp:"A common rule of thumb is to set aside about 1% of the home's price each year for upkeep, more for an older home. The Mortgages calculator shows how the loan itself is paid down."}},
+learn:["Your lender's payment usually covers principal, interest, property taxes and insurance (PITI), plus mortgage insurance and sometimes HOA dues. Upkeep and utilities come on top.","Private mortgage insurance (PMI) is usually required on a conventional loan with less than 20% down. It can usually be removed once you have enough equity.","Property taxes and insurance can go up over time, which raises your payment even with a fixed rate.","Ask the seller or neighbors what utilities usually run. A bigger or older home often costs more to heat and cool."]},
+
+{id:"close",group:"house",tab:"Cash to close",title:"How much cash you need to buy",
+intro:"Before you get the keys you'll need the down payment, closing costs and a few other bills, and you'll want cash left over for the first surprise repair.",
+ctl:[["h","Home price",50000,1500000,5000,350000,"$"],["d","Down payment",0,50,1,10,"%"],["c","Closing costs",0,6,0.25,3,"%"],["i","Inspection and appraisal",0,3000,50,1000,"$"],["v","Moving costs",0,10000,50,1500,"$"],["e","Cushion to keep after closing",0,50000,500,5000,"$"],["s","Seller credit toward closing",0,30000,250,0,"$"]],
+calc(v){const down=v.h*v.d/100,cc=v.h*v.c/100,net=Math.max(0,cc-v.s),tot=down+net+v.i+v.v+v.e,spend=tot-v.e;
+ return{cards:[["Cash you need",money(tot),"including your cushion",1],["Down payment",money(down)],["Closing costs",money(net),v.s?"after the seller credit":""],["Cushion you keep",money(v.e),"for repairs after you move in"]],
+ plain:`To buy this <strong>${money(v.h)}</strong> home you'd want about <strong>${money(tot)}</strong> saved. About ${money(spend)} gets spent at or around closing; the ${money(v.e)} cushion stays in your account for the first repair.`,
+ bar:[["Down payment",down,C.blue],["Closing costs",net,C.acc],["Inspection & appraisal",v.i,"var(--c4)"],["Moving",v.v,"var(--c3)"],["Cushion",v.e,"var(--cobalt)"]].filter(p=>p[1]>0),
+ cmp:v.d<20?"With less than 20% down on a conventional loan you'll usually pay mortgage insurance each month. Check the True monthly cost tab to see what it adds.":"With 20% or more down, a conventional loan usually doesn't need mortgage insurance."}},
+learn:["Closing costs usually run about 2% to 5% of the price. They cover things like lender fees, title insurance, taxes and prepaid items.","Within 3 business days of applying, a lender must give you a Loan Estimate. Compare them from several lenders before you choose.","Earnest money is a deposit you make with your offer. It usually goes toward your down payment or closing costs.","You can ask the seller to pay part of your closing costs as part of your offer. Whether they agree depends on the market."]},
+
+{id:"maxhome",group:"house",tab:"House you can afford",title:"How much house fits your income",
+intro:"Lenders look at your debt-to-income ratio: your monthly debts, including the new house payment, compared with your income before taxes. Here's what that means for your price range.",
+ctl:[["y","Income per year (before taxes)",0,400000,1000,85000,"$"],["b","Other monthly debt payments",0,5000,25,300,"$"],["g","Budget style",[["36","Comfortable: 28% housing, 36% total"],["43","Stretch: 43% total"]],"36"],["c","Cash for the down payment",0,300000,1000,30000,"$"],["r","Interest rate",0,12,0.05,6.5,"%"],["x","Property tax per year",0,4,0.05,1,"%"],["i","Home insurance per year",0,8000,50,1800,"$"],["o","HOA dues per month",0,1500,10,0,"$"]],
+calc(v){const mo=v.y/12,H=Math.max(0,v.g==="36"?Math.min(mo*.28,mo*.36-v.b):mo*.43-v.b);
+ const cost=P=>{const loan=Math.max(0,P-v.c);return pmt(loan,v.r,360)+P*v.x/1200+v.i/12+v.o+(P>0&&v.c/P<.2?loan*.005/12:0)};
+ let lo=0,hi=5e6;if(cost(0)>=H)hi=0;for(let k=0;k<60&&hi>0;k++){const m=(lo+hi)/2;cost(m)<=H?lo=m:hi=m}
+ const P=Math.floor(lo/1000)*1000,pay=P?cost(P):0,dti=mo?(pay+v.b)/mo*100:0,frontBinds=v.g==="36"&&mo*.28<=mo*.36-v.b;
+ return{cards:[["Home price to aim for",P?money(P):"$0","",1],["Monthly housing budget",money(H,0),"payment, taxes, insurance, HOA"],["Your down payment",P?Math.round(v.c/P*100)+"%":"—",money(v.c)],["Debt-to-income with the house",mo?Math.round(dti)+"%":"—"]],
+ plain:P?`On ${money(v.y)} a year with ${money(v.b)} a month in other debts, a <strong>${money(P)}</strong> home keeps your housing at about <strong>${money(pay,0)} a month</strong> and all your debts at about ${Math.round(dti)}% of your income. ${v.g==="36"?(frontBinds?"The 28% housing limit is what sets your price here.":"Your other debts are what set your price here: the 36% total limit kicks in first."):""}`:`With these numbers, the monthly budget doesn't cover taxes, insurance and HOA on its own. Try lowering other debts or raising income.`,
+ bar:[["Housing",pay,C.acc],["Other debts",v.b,"var(--c3)"],["Rest of income",Math.max(0,mo-pay-v.b),C.blue]].filter(p=>p[1]>0),
+ cmp:"A lender may approve you for more than this. What a lender will approve and what fits your life aren't the same number. The estimate assumes a 30-year loan and mortgage insurance of 0.5% a year when you put down less than 20%."}},
+learn:["Your debt-to-income ratio (DTI) is your monthly debt payments, including the new mortgage, divided by your monthly income before taxes.","The CFPB suggests keeping DTI at 36% or less. Many lenders will go to 43% or higher, but that leaves less room if your income drops.","A common guideline is to keep housing alone around 28% of your income before taxes.","Paying down a car loan or credit card before you apply can raise how much house fits your budget."]},
+
+{id:"rentbuy",group:"house",tab:"Rent vs. buy",title:"Is buying cheaper than renting?",
+intro:"Buying isn't automatically cheaper. It depends on how long you stay, because closing and selling costs take years to make back. This compares your total cost both ways.",
+ctl:[["r","Rent you'd pay now",300,8000,25,1800,"$"],["g","Rent increase per year",0,10,0.5,3,"%"],["h","Home price",50000,1500000,5000,350000,"$"],["d","Down payment",0,50,1,10,"%"],["a","Interest rate",0,12,0.05,6.5,"%"],["n","Years you'd stay",1,30,1,7,"yr"],["p","Home value growth per year",-3,8,0.5,3,"%"],["x","Property tax per year",0,4,0.05,1,"%"],["i","Home insurance per year",0,8000,50,1800,"$"],["k","Upkeep per year",0,4,0.25,1,"%"],["c","Closing costs to buy",0,6,0.25,3,"%"],["s","Costs to sell later",0,10,0.5,7,"%"],["j","What your cash could earn invested",0,10,0.5,5,"%"]],
+calc(v){const down=v.h*v.d/100,loan=v.h-down,pi=pmt(loan,v.a,360),up=down+v.h*v.c/100,R=[0],O=[0];let paid=up,rentPaid=0,rent=v.r;
+ for(let y=1;y<=30;y++){for(let m=(y-1)*12+1;m<=y*12;m++){const val=v.h*Math.pow(1+v.p/100,(m-1)/12),bal=balAfter(loan,v.a,pi,m-1);paid+=pi+val*v.x/1200+v.i/12+val*v.k/1200+(v.d<20&&bal>v.h*.8?loan*.005/12:0);rentPaid+=rent}
+  rent*=1+v.g/100;const val=v.h*Math.pow(1+v.p/100,y),bal=balAfter(loan,v.a,pi,y*12),back=val*(1-v.s/100)-bal,opp=up*(Math.pow(1+v.j/100,y)-1);R.push(rentPaid);O.push(paid-back+opp)}
+ const N=v.n,rc=R[N],oc=O[N],be=O.findIndex((o,y)=>y>0&&o<R[y]),buyWins=oc<rc,diff=Math.abs(rc-oc),X=R.slice(0,N+1).map((_,y)=>y?"Year "+y:"Now");
+ return{cards:[[`Cheaper over ${yrs(N)}`,buyWins?"Buying":"Renting",`by about ${money(diff)}`,1],["Renting costs",money(rc),"total rent paid"],["Buying costs",money(oc),"after selling, see below"],["Buying pulls ahead",be>0?"After "+yrs(be):"Not within 30 years"]],
+ plain:`Over ${yrs(N)}, renting would cost about <strong>${money(rc)}</strong>. Buying would cost about <strong>${money(oc)}</strong>: everything you pay to own, minus what you'd get back when you sell, plus what your down payment and closing costs could have earned invested. ${be>0?`With these numbers buying comes out ahead after about <strong>${yrs(be)}</strong>.`:"With these numbers buying doesn't come out ahead within 30 years."}`,
+ chart:[[{name:"Renting",pts:R.slice(0,N+1),c:C.blue},{name:"Buying",pts:O.slice(0,N+1),c:C.acc,fill:1}],X,"Total cost of renting and buying by year"],
+ cmp:"This leaves out tax breaks, renters insurance and the risk that prices fall. If you might move within a few years, closing and selling costs usually make renting cheaper."}},
+learn:["Closing costs when you buy and selling costs when you sell (often 6% to 10% for sellers, including agent commissions) are why buying usually needs several years to pay off.","Each monthly payment builds equity, but early on most of it goes to interest.","Home values can rise or fall. Try a lower growth rate to see how sensitive the answer is.","The cash you put down could have been invested instead. That missed growth is a real cost of buying."]}
+
+
+];
+
+const GROUPS={car:{name:"First Car",title:"Buying your first car",intro:"Four calculators for one of the biggest money decisions you'll make early on: the real price, the financing, the monthly cost and your trade-in.",tools:["otd","zero","cost","trade"],list:"Out-the-door price · 0% vs cash back · Real monthly cost · Trade-in check"},apt:{name:"First Rental",title:"Renting your first place",intro:"What renting really costs: the true monthly number, the cash to move in, how much rent fits your income, and a fair way to split it.",tools:["rent","movein","afford","split"],list:"Real monthly rent · Move-in cash · Rent you can afford · Roommate splitter"},house:{name:"First Home",title:"Buying your first home",intro:"What buying a home really takes: the true monthly cost, the cash to close, how much house fits your income, and whether buying beats renting for you.",tools:["own","close","maxhome","rentbuy"],list:"True monthly cost · Cash to close · House you can afford · Rent vs. buy"}};
+const LOOK={home:["#C4F042",""],car:["#38D6F5","Buying your first car?"],apt:["#FFB4A2","Renting your first place?"],house:["#C98BE0","Buying your first home?"],interest:["#C4F042","How fast does money grow?"],loan:["#6C8CFF","What does a car loan really cost?","Loans"],mortgage:["#FF7A59","What will a house cost a month?"],card:["#FF7EC8","How long to pay off a card?"],insurance:["#FFD43B","Low or high deductible?"],save:["#4FE3A2","How much should I save?"],inflation:["#A78BFA","Why do prices keep rising?"],glossary:["#FFB13D","What does that word mean?"]};
+const PAL=Object.values(LOOK).map(x=>x[0]);
+const GLOSS=[["APR","Annual percentage rate: the yearly cost of a loan, including the interest rate and certain fees. Use it to compare loans."],["APY","Annual percentage yield: what savings actually earn in a year, including compounding. Use it to compare savings accounts."],["Principal","The amount you borrowed or saved, not counting interest."],["Interest","The price of using money: paid to you when you save, paid by you when you borrow."],["Simple interest","Interest paid only on the original amount, never on interest already earned."],["Compound interest","Interest that's added to your balance and then earns interest itself."],["Amortization","Paying off a loan with regular payments that cover interest first and principal second."],["Loan term","How long you have to pay a loan back, like 60 months or 30 years."],["Down payment","The cash you pay up front when you buy a car or home; the rest is borrowed."],["Negative equity","Owing more on something, usually a car, than it's worth."],["Out-the-door price","The full price of a car including fees, taxes, registration and add-ons."],["PMI","Private mortgage insurance: usually required with less than 20% down on a conventional home loan. Protects the lender."],["Escrow","An account your lender uses to pay your property taxes and home insurance from your monthly payment."],["Property tax","A yearly tax on real estate set by your local government."],["Premium","What you pay to keep an insurance policy, monthly or yearly."],["Deductible","What you pay out of pocket on a claim before insurance pays the rest."],["Liability coverage","Insurance that pays for injuries or damage you cause to others, up to your limits."],["Replacement cost","Insurance that pays to replace a damaged item with a new one."],["Actual cash value","Insurance that pays what an item was worth after depreciation, which is usually less than replacement cost."],["Minimum payment","The smallest amount a credit card lets you pay without a late fee. Paying only this keeps most of your money going to interest."],["Statement balance","What you owed when your credit card bill was made. Paying it in full by the due date usually avoids interest on purchases."],["Doc fee","A dealer's charge for handling a car sale's paperwork. Some states cap it; many don't."],["Depreciation","The value something, like a car, loses over time."],["Equity","What something is worth minus what you still owe on it."],["Security deposit","Money a landlord holds while you rent, usually returned when you move out if there's no damage beyond normal wear."],["Inflation","The general rise in prices over time, which lowers what a dollar can buy."],["Debt-to-income ratio","Your monthly debt payments, including a new mortgage, divided by your monthly income before taxes. Lenders use it to decide how much you can borrow."],["Closing costs","Fees you pay to finish buying a home, like lender fees, title insurance and taxes. Often about 2% to 5% of the price."],["Loan Estimate","A standard form a lender must give you within 3 business days of applying for a mortgage, showing the rate, payment and costs."],["Closing Disclosure","The final form listing your loan's terms and costs. You should get it at least 3 business days before closing."],["Earnest money","A deposit you make with an offer on a home to show you're serious. It usually goes toward your down payment or closing costs."],["Home inspection","A professional check of a home's condition before you buy, covering things like the roof, plumbing, electrical and foundation."],["Appreciation","An increase in what something is worth over time, like a home's value going up."],["Pre-approval","A lender's written estimate of how much it may lend you, based on a check of your credit, income and debts."],["Rule of 72","A shortcut: 72 divided by an interest rate is about how many years money takes to double."]];
+
+const K="moneyexplained1";
+let st={tab:"home",v:{},sub:{}};
+try{const s=JSON.parse(localStorage.getItem(K)||"null");if(s)st={...st,...s}}catch(e){}
+st.sub=st.sub||{};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const $=i=>document.getElementById(i);
+TOOLS.forEach(t=>{st.v[t.id]={...Object.fromEntries(t.ctl.map(c=>[c[0],Array.isArray(c[2])?c[3]:c[5]])),...(st.v[t.id]||{})}});
+const unit={"$":["$",""],"%":["","%"],"yr":["","yrs"],"mo":["","mo"],"mi":["","mi"],"mpg":["","mpg"],"n":["",""],"sqft":["","sq ft"]};
+
+const ALL=()=>[["car","First Car"],["apt","First Rental"],["house","First Home"],...TOOLS.filter(t=>!t.group).map(t=>[t.id,t.tab]),["glossary","Glossary"]];
+const cur=()=>GROUPS[st.tab]?TOOLS.find(t=>t.id===(st.sub[st.tab]||GROUPS[st.tab].tools[0])):TOOLS.find(t=>t.id===st.tab);
+const CC={interest:{p:"ink",m:"ink",r:"S",y:"S",c:"S"},loan:{a:"ink",r:"S",t:"S",c:"muted"},mortgage:{h:"ink",d:"ink",r:"ink",t:"ink",x:"S",i:"c4",m:"c5",o:"c3"},card:{b:"ink",r:"S",p:"muted",e:"muted"},insurance:{a:"ink",pa:"ink",b:"S",pb:"S",c:"muted"},save:{g:"muted",s:"ink",y:"muted",r:"S"},
+otd:{p:"ink",a:"plum",d:"c5",t:"S",r:"c3",b:"muted",i:"muted",x:"muted",w:"muted"},zero:{p:"ink",b:"S",r:"S",n:"muted"},cost:{p:"ink",i:"S",m:"c3",g:"c3",f:"c3",s:"plum",o:"c5",v:"c6",d:"c6"},trade:{o:"S",v:"S",n:"ink",r:"c5",t:"c5"},
+rent:{r:"ink",a:"S",s:"S",t:"S",k:"S",p:"S",c:"S",u:"c3",i:"plum"},movein:{r:"ink",l:"ink",d:"plum",a:"S",n:"S",m:"S",p:"S",v:"c3",f:"c3"},afford:{y:"ink",g:"S",f:"S"},split:{r:"muted",c:"muted",a:"S",b:"ink",e:"c3",f:"plum"},
+own:{h:"ink",d:"ink",r:"ink",t:"ink",x:"S",i:"c4",m:"c5",o:"c3",k:"c6",u:"cobalt"},close:{h:"muted",d:"ink",c:"S",i:"c4",v:"c3",e:"cobalt",s:"muted"},maxhome:{y:"ink",b:"c3",g:"S",c:"muted",r:"muted",x:"muted",i:"muted",o:"muted"}};
+const keyAttr=(t,k)=>{const c=CC[t.id]?.[k];if(!c)return' class="ctl"';return ` class="ctl${c==="muted"?" unkeyed":" keyed"}${c==="c5"||c==="c3"?" pale":""}"${c!=="S"?` style="--sc:var(--${c})"`:""}`};
+function ctlHTML(t,c){const [k,l]=c,val=st.v[t.id][k],id=t.id+"-"+k;
+ if(Array.isArray(c[2]))return `<div${keyAttr(t,k)}><div class="row"><label for="${id}">${l}</label><select id="${id}" data-k="${k}">${c[2].map(o=>`<option value="${o[0]}"${o[0]==val?" selected":""}>${o[1]}</option>`).join("")}</select></div></div>`;
+ const [,,mn,mx,sp,,u]=c,[pre,suf]=unit[u];
+ return `<div${keyAttr(t,k)}><div class="row"><label for="${id}">${l}</label><span class="num">${pre?`<span>${pre}</span>`:""}<input id="${id}" type="number" inputmode="decimal" min="${mn}" max="${mx}" step="${sp}" value="${val}" data-k="${k}">${suf?`<span>${suf}</span>`:""}</span></div><input type="range" min="${mn}" max="${mx}" step="${sp}" value="${val}" data-k="${k}" aria-label="${l}" style="--p:${(val-mn)/(mx-mn)*100}%"></div>`}
+const Q={otd:"What will I actually pay?",zero:"Which deal is cheaper?",cost:"What does it cost a month, all in?",trade:"Am I underwater?",rent:"What will I really pay each month?",movein:"How much cash do I need?",afford:"How much rent can I afford?",split:"What's a fair split?",own:"What will it cost a month, all in?",close:"How much cash do I need?",maxhome:"How much house can I afford?",rentbuy:"Is buying cheaper than renting?"};
+const EXTRA={car:{check:"Before you sign at the dealer",items:["Get pre-approved for a loan so you know your real rate before the dealer offers one.","Ask at least three dealers for an itemized out-the-door price, in writing, on the same car.","Compare the total cost, not the monthly payment.","Ask for the price without each add-on. Many are optional.","Know your trade-in's payoff amount and get a written offer for it.","Read every line of the buyer's order. Nothing should be on it that you didn't agree to."],other:"apt",otherText:"Renting too?"},
+apt:{check:"Before you sign a lease",items:["Ask for the total monthly cost with every required fee, in writing.","Find out which fees are required and which are optional.","Ask what utilities usually cost in that unit.","Read the lease's rules on deposits, breaking the lease early and roommates.","Get a renters insurance quote. Some leases require it.","Take dated photos and video of everything on move-in day."],other:"house",otherText:"Thinking about buying instead?"},
+house:{check:"Before you make an offer",items:["Get pre-approved so you know your real budget and rate before you start making offers.","Get a Loan Estimate from at least three lenders and compare them side by side.","Budget for the true monthly cost: taxes, insurance, HOA, upkeep and utilities, not just the mortgage payment.","Make your offer depend on a home inspection, and read the whole report.","Ask for the seller's disclosures and any HOA rules, fees and budget.","Keep a cash cushion after closing for the first repair.","Compare your Closing Disclosure with your Loan Estimate. You should get it at least 3 business days before closing."],other:"apt",otherText:"Renting for now?"}};
+const FACTS=[["$787","Average new-car payment in the third quarter of 2026","Edmunds","https://www.edmunds.com/press/new-car-financing-records-pile-up-in-q3-as-buyers-borrow-more-and-stretch-loans-longer-according-to-edmunds.html","car-otd","car"],
+["1 in 4","New-car loans that now run 7 years or longer","Edmunds","https://www.edmunds.com/press/new-car-financing-records-pile-up-in-q3-as-buyers-borrow-more-and-stretch-loans-longer-according-to-edmunds.html","loan","loan"],
+["35%","Renters charged a fee just for the way they pay rent","NLIHC","https://nlihc.org/resource/nlihc-releases-findings-2025-national-renter-survey","apt-rent","apt"],
+["$12,863","Yearly cost to own and drive a new car, all in","AAA","https://mwg.aaa.com/news/press-release/september-15-2026","car-cost","insurance"]];
+const IS_GH=false;
+const PATHS={car:"first-car/",apt:"first-rental/",house:"first-home/",glossary:"glossary/"},OLDPATHS={"first-apartment/":"apt"};
+function urlFor(){if(IS_GH){const hash=GROUPS[st.tab]?"#"+cur().id:(st.tab==="home"||PATHS[st.tab])?"":"#"+st.tab;return "/"+(PATHS[st.tab]||"")+hash}
+ return st.tab==="home"?location.pathname+location.search:"#"+(GROUPS[st.tab]?st.tab+"-"+cur().id:st.tab)}
+function setURL(push){const u=urlFor();try{IS_GH&&push?history.pushState(null,"",u):history.replaceState(null,"",u)}catch(e){}}
+function parseLoc(){const h=decodeURIComponent(location.hash.slice(1)),[g,s]=h.split("-");
+ if(GROUPS[g]){if(GROUPS[g].tools.includes(s))st.sub[g]=s;return g}
+ if(h==="glossary"||TOOLS.some(t=>t.id===h&&!t.group))return h;
+ if(IS_GH){const seg=(location.pathname.split("/").filter(Boolean)[0]||"")+"/",tab=Object.keys(PATHS).find(k=>PATHS[k]===seg)||OLDPATHS[seg];
+  if(tab){if(GROUPS[tab]&&GROUPS[tab].tools.includes(h))st.sub[tab]=h;return tab}}
+ return "home"}
+const RC={price:28000,doc:500,tax:6,reg:350,down:3000,apr:7};
+function rcpt(n){const tax=(RC.price+RC.doc)*RC.tax/100,otd=RC.price+RC.doc+tax+RC.reg,fin=otd-RC.down,p=pmt(fin,RC.apr,n),int=p*n-fin;return{tax,otd,p,int,real:otd+int}}
+const hashOf=()=>"#"+st.tab+(GROUPS[st.tab]?"-"+cur().id:"");
+//CHART
+const C={acc:"var(--sc)",blue:"var(--ink)",gray:"var(--c5)",good:"var(--plum)"};
+const SC={home:"accent",car:"cobalt",apt:"forest",house:"plum",glossary:"plum",interest:"teal",loan:"cobalt",mortgage:"plum",card:"accent",insurance:"forest",save:"teal",inflation:"plum"};
+function chart(series,xs,label){
+ const W=640,H=230,pl=4,pr=4,pt=22,pb=26,n=series[0].pts.length;
+ const max=Math.max(1,...series.flatMap(s=>s.pts.filter(v=>isFinite(v))));
+ const x=i=>pl+(n<=1?0:i*(W-pl-pr)/(n-1)),y=v=>pt+(H-pt-pb)*(1-v/max);
+ let g="";
+ for(const f of [.5,1]){const yy=y(max*f);g+=`<line class="grid" x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}"/><text x="${pl}" y="${yy-6}">${short(max*f)}</text>`}
+ const ix=[0,Math.floor((n-1)/2),n-1];
+ for(const i of [...new Set(ix)])g+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i===0?"start":i===n-1?"end":"middle"}">${xs[i]}</text>`;
+ const paths=series.map(s=>{const pts=s.pts.map((v,i)=>[i,v]).filter(p=>isFinite(p[1]));if(!pts.length)return"";const d=pts.map(([i,v],k)=>(k?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join("");
+  return (s.fill?`<path d="${d}L${x(pts[pts.length-1][0]).toFixed(1)} ${y(0)}L${x(pts[0][0]).toFixed(1)} ${y(0)}Z" fill="${s.c}" opacity=".1"/>`:"")+`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"${s.dash?' stroke-dasharray="5 6"':""}/>`}).join("");
+ return `<figure class="chartfig"><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${g}${paths}<line class="base" x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}"/></svg><figcaption>${series.map(s=>`<span><i style="background:${s.c}"></i>${s.name}</span>`).join("")}</figcaption></figure>`;
+}
+const bar=parts=>{const t=parts.reduce((s,p)=>s+Math.max(0,p[1]),0)||1;return `<div class="bar" role="img" aria-label="${parts.map(p=>p[0]+" "+money(p[1])).join(", ")}">${parts.filter(p=>p[1]>0).map(p=>`<i style="width:${p[1]/t*100}%;background:${p[2]}"></i>`).join("")}</div><ul class="legend">${parts.map(p=>`<li><i style="background:${p[2]}"></i><span>${p[0]}</span><b>${money(p[1])}</b></li>`).join("")}</ul>`};
+//MENU
+const CHEV='<svg width="11" height="7" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const MENU=()=>[{id:"tools",name:"Money tools",items:TOOLS.filter(t=>!t.group).map(t=>[t.id,t.tab,LOOK[t.id][1]])},{id:"car",name:"First Car",items:GROUPS.car.tools.map(id=>["car-"+id,TOOLS.find(t=>t.id===id).tab,Q[id]])},{id:"apt",name:"First Rental",items:GROUPS.apt.tools.map(id=>["apt-"+id,TOOLS.find(t=>t.id===id).tab,Q[id]])},{id:"house",name:"First Home",items:GROUPS.house.tools.map(id=>["house-"+id,TOOLS.find(t=>t.id===id).tab,Q[id]])}];
+const curKey=()=>st.tab+(GROUPS[st.tab]?"-"+cur().id:"");
+function tabs(){const k=curKey(),M=MENU(),sec=st.tab==="home"?"":GROUPS[st.tab]?st.tab:st.tab==="glossary"?"glossary":"tools",ac=s=>sec===s?' aria-current="page"':"";
+ $("menus").innerHTML=`<button class="navlink" data-dd="mega" aria-expanded="false" aria-controls="dd-mega"${sec==="tools"?' aria-current="true"':""}>Calculators${CHEV}</button><button class="navlink" data-go="car"${ac("car")}>First Car</button><button class="navlink" data-go="apt"${ac("apt")}>First Rental</button><button class="navlink" data-go="house"${ac("house")}>First Home</button><button class="navlink" data-go="glossary"${ac("glossary")}>Glossary</button>`;
+ $("dd-mega").innerHTML=`<div class="megain">${M.map(m=>`<div class="megacol" style="--mc:var(--${{tools:"brand",car:"brand",apt:"brand",house:"brand"}[m.id]})"><p class="label">${m.name}</p><ul>${m.items.map(([key,n,q])=>`<li><button data-go="${key}"${key===k?' aria-current="page"':""}><span class="mn">${n}</span><span class="mq">${q}</span></button></li>`).join("")}</ul></div>`).join("")}</div>`;
+ $("mpanel").innerHTML=M.map(m=>`<p class="label">${m.name}</p><ul>${m.items.map(([key,n])=>`<li><button data-go="${key}"${key===k?' aria-current="page"':""}>${n}</button></li>`).join("")}</ul>`).join("")+`<p class="label">Reference</p><ul><li><button data-go="glossary"${k==="glossary"?' aria-current="page"':""}>Glossary</button></li></ul>`;
+ $("fcols").innerHTML=M.map(m=>`<div class="fcol"><p class="label">${m.name}</p><ul>${m.items.map(([key,n])=>`<li><button data-go="${key}">${n}</button></li>`).join("")}</ul></div>`).join("")+`<div class="fcol"><p class="label">Reference</p><ul><li><button data-go="glossary">Glossary</button></li><li><button data-go="home">Home</button></li></ul></div>`}
+//OUT
+function out(){
+ const t=cur();if(!t)return;
+ const v=Object.fromEntries(Object.entries(st.v[t.id]).map(([k,x])=>[k,typeof x==="string"&&isNaN(+x)?x:(t.ctl.find(c=>c[0]===k&&Array.isArray(c[2]))?String(x):+x)]));
+ const r=t.calc(v),hi=r.cards.find(c=>c[3])||r.cards[0],rest=r.cards.filter(c=>c!==hi);
+ const POS=/earned|saves|cheaper|helps with|your equity|refundable|you keep/i,ok=c=>POS.test(c[0])&&!/^[-−]/.test(String(c[1]));
+ $("out").innerHTML=`<div class="headline${ok(hi)?" pos":""}"><p class="label">${hi[0]}</p><p class="big-num">${hi[1]}</p>${hi[2]?`<p class="sub">${hi[2]}</p>`:""}</div>
+ ${rest.length?`<dl class="figures">${rest.map(c=>`<div${ok(c)?' class="pos"':''}><dt>${c[0]}</dt><dd>${c[1]}${c[2]?`<small>${c[2]}</small>`:""}</dd></div>`).join("")}</dl>`:""}
+ <p class="plain" aria-live="polite">${r.plain}</p>
+ ${r.bar?`<section class="viz"><p class="label">Where the money goes</p>${bar(r.bar)}</section>`:""}
+ ${r.chart?`<section class="viz"><p class="label">Over time</p>${chart(...r.chart)}</section>`:""}
+ ${r.cmp?`<p class="cmp">${hl(r.cmp)}</p>`:""}`;
+}
+//HANDLERS
+const closeMenus=()=>{const b=document.querySelector("[data-dd]");if(b)b.setAttribute("aria-expanded","false");$("dd-mega").hidden=true;$("mpanel").hidden=true;$("mbtn").setAttribute("aria-expanded","false");$("mbtn").textContent="Menu";document.body.classList.remove("lock")};
+function go(key){closeMenus();const [g,sb]=key.split("-");
+ if(key==="home")st.tab="home";else if(GROUPS[g]){st.tab=g;if(sb)st.sub[g]=sb}else st.tab=key;
+ save();setURL(true);show();scrollTo({top:0,behavior:"auto"})}
+document.addEventListener("click",e=>{
+ const gl=e.target.closest("[data-go]");if(gl){const ctx=gl.closest(".hero")?"home-hero":gl.closest(".ledger")?"home-stat":gl.closest(".situations")?"home-panel":gl.closest(".index")?"home-list":gl.closest("#dd-mega")?"menu":gl.closest("#mpanel")?"mobile-menu":gl.closest(".crosslink")?"crosslink":gl.closest("footer")?"footer":gl.closest("#menus")?"nav":"";if(ctx)ev("click/"+ctx+"/"+gl.dataset.go)}
+ const out=e.target.closest('a[href^="http"]');if(out){try{ev("outbound/"+new URL(out.href).hostname)}catch(_){}}
+ const dd=e.target.closest("[data-dd]");
+ if(dd){const open=dd.getAttribute("aria-expanded")==="true";closeMenus();if(!open){dd.setAttribute("aria-expanded","true");$("dd-mega").hidden=false;ev("open/calculators-menu")}return}
+ if(e.target.closest("#mbtn")){const opening=$("mpanel").hidden;closeMenus();if(opening){$("mpanel").hidden=false;$("mbtn").setAttribute("aria-expanded","true");$("mbtn").textContent="Close";document.body.classList.add("lock")}return}
+ const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
+ if(!e.target.closest(".mega,.mpanel"))closeMenus()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const open=document.querySelector('[data-dd][aria-expanded="true"]')||(!$("mpanel").hidden&&$("mbtn"));closeMenus();if(open)open.focus()}});
+
+function homeHTML(){const r=rcpt(72);
+ return `<section class="hero grid12">
+ <div class="hero-copy">
+  <p class="label">Free calculators. No sign-up.</p>
+  <h1 class="display">What it<br>really costs.</h1>
+  <p class="lede">The first big money decisions (a car, a place to rent, a home) worked out in plain English. Change a number and watch the real cost move.</p>
+  <div class="actions"><button class="choice" data-go="car">I'm buying a car<span aria-hidden="true">→</span></button><button class="choice" data-go="apt">I'm renting<span aria-hidden="true">→</span></button><button class="choice" data-go="house">I'm buying a home<span aria-hidden="true">→</span></button></div>
+  <p class="byline">From the videos by ${handleHTML()}</p>
+ </div>
+ <figure class="hero-receipt">
+  <div class="receipt">
+   <div class="r-head"><b>REALCOSTCHECK</b><span>Example: a $28,000 sedan</span></div>
+   <dl class="r-lines">
+    <div><dt>Sticker price</dt><dd>${money(RC.price)}</dd></div>
+    <div><dt>Dealer doc fee</dt><dd>${money(RC.doc)}</dd></div>
+    <div><dt>Sales tax, ${RC.tax}%</dt><dd>${money(r.tax)}</dd></div>
+    <div><dt>Title &amp; registration</dt><dd>${money(RC.reg)}</dd></div>
+    <div><dt>Interest, <span id="r-n">72</span> mo</dt><dd id="r-int">${money(r.int)}</dd></div>
+   </dl>
+   <div class="r-total"><span>REAL COST</span><span id="r-real">${money(r.real)}</span></div>
+   <div class="r-pay"><span>Monthly payment</span><span id="r-pay">${money(r.p,2)}</span></div>
+   <label class="r-try" for="r-slider">Try it: change the loan length</label>
+   <input type="range" id="r-slider" min="36" max="84" step="12" value="72" style="--p:66.7%">
+   <div class="r-scale"><span>36 mo</span><span>84 mo</span></div>
+   <p class="r-foot">$3,000 down, ${RC.apr}% APR. Example only.<br>Thanks for checking.</p>
+  </div>
+ </figure>
+</section>
+<section class="ledger grid12">
+ <div class="ledger-head"><p class="label">On the record</p><h2 class="h2">The numbers behind the videos</h2><p class="body-muted">Every figure links to where it came from. Pick one and run your own version.</p></div>
+ <ol class="ledger-rows">${FACTS.map(f=>`<li><span class="fig">${f[0]}</span><span class="what">${f[1]}<a href="${f[3]}" target="_blank" rel="noopener">Source: ${f[2]}</a></span><button class="textlink" data-go="${f[4]}">Run it<span aria-hidden="true">→</span></button></li>`).join("")}</ol>
+ <p class="note">Figures as of late 2026. They change, so check the source for the latest.</p>
+</section>
+<section class="situations bleed" aria-labelledby="sit-h">
+ <div class="sit-head"><p class="label">By situation</p><h2 class="h2" id="sit-h">Your first car, your first rental, your first home</h2></div>
+ ${["car","apt","house"].map((id,i)=>{const g=GROUPS[id];return `<article class="sit${i%2?" flip":""}" style="--c:var(--brand)">${photoHTML(id,true)}<div class="sit-copy"><p class="label">${g.name}</p><h3 class="h3">${g.title}</h3><p>${hl({car:"The price on the sticker is where the conversation starts. These four show you where it ends.",apt:"The listed rent is the first number, not the last. These four fill in the rest.",house:"The mortgage payment is only part of owning. These four add up the rest."}[id])}</p><ul class="rows">${g.tools.map(tid=>`<li><button data-go="${id}-${tid}"><span class="mn">${TOOLS.find(x=>x.id===tid).tab}</span><span class="mq">${Q[tid]}</span><span class="arr" aria-hidden="true">→</span></button></li>`).join("")}</ul></div></article>`}).join("")}
+</section>
+<section class="index"><p class="label">Money tools</p><h2 class="h2">Loans, cards, savings and the rest</h2>
+ <ul class="rows two">${TOOLS.filter(t=>!t.group).map(t=>`<li style="--dc:var(--${SC[t.id]})"><button data-go="${t.id}"><span class="mn">${t.tab}</span><span class="mq">${LOOK[t.id][1]}</span><span class="arr" aria-hidden="true">→</span></button></li>`).join("")}<li style="--dc:var(--plum)"><button data-go="glossary"><span class="mn">Glossary</span><span class="mq">${LOOK.glossary[1]}</span><span class="arr" aria-hidden="true">→</span></button></li></ul>
+</section>
+<section class="why grid12"><p class="label">Why this exists</p><blockquote>Most money advice tells you what to do. This site shows you the math, so you can decide for yourself.</blockquote><p class="body-muted">No sign-up, no ads, no selling your information. Every default number is an example you can change, and every statistic links to its source.</p></section>`}
+function wireHome(){const s=$("r-slider");if(!s)return;let once=false;s.addEventListener("input",()=>{if(!once){once=true;ev("use/home-receipt")}const n=+s.value,r=rcpt(n);$("r-n").textContent=n;$("r-int").textContent=money(r.int);$("r-real").textContent=money(r.real);$("r-pay").textContent=money(r.p,2);s.style.setProperty("--p",(n-36)/48*100+"%")})}
+const TERMS=[["simple interest","simple interest","Simple interest"],["compound interest","compound interest","Compound interest"],["compounding","compound interest","Compound interest"],
+["private mortgage insurance","pmi","PMI"],["mortgage insurance","pmi","PMI"],["PMI","pmi","PMI"],["PITI","piti",null],["property tax(?:es)?","proptax","Property tax"],["escrow(?: account)?","escrow","Escrow"],["conventional loan","conv",null],["closing costs","closing","Closing costs"],["prepayment penalty","prepay",null],
+["APR","apr","APR"],["APY","apy","APY"],["Rule of 72","r72","Rule of 72"],["principal","principal","Principal"],["total interest","totint",null],["monthly interest","moint",null],
+["premium","premium","Premium"],["deductible","deductible","Deductible"],["liability coverage","liab","Liability coverage"],["replacement cost","repl","Replacement cost"],["actual cash value","acv","Actual cash value"],
+["depreciation","dep","Depreciation"],["negative equity","negeq","Negative equity"],["underwater","negeq","Negative equity"],["equity","eq","Equity"],["out-the-door price","otd","Out-the-door price"],["sticker price","sticker",null],["doc fees?","doc","Doc fee"],["add-ons?","addon",null],
+["0% financing","zero",null],["special financing","zero",null],["cash rebate","rebate",null],["rebates?","rebate",null],["pre-approved","preapp","Pre-approval"],["trade-in","trade",null],["payoff (?:quote|amount)","payoff",null],["buyer's order","bo",null],
+["statement balance","stmt","Statement balance"],["minimum payments?","minpay","Minimum payment"],["inflation","infl","Inflation"],["buying power","bp",null],
+["security deposit","secdep","Security deposit"],["application fees?","appfee",null],["required fees?","reqfee",null],["renters insurance","renters",null],["cost-burdened","burden",null],["30% guideline","g30",null],["3 times the monthly rent","x3",null],["take-home pay","takehome",null],["cost per mile","cpm",null],["shared space","shared",null],["debt-to-income ratio","dti","Debt-to-income ratio"],["DTI","dti","Debt-to-income ratio"],["Loan Estimates?","le","Loan Estimate"],["Closing Disclosure","cd","Closing Disclosure"],["earnest money","earnest","Earnest money"],["home inspection","inspect","Home inspection"],["selling costs","sellc",null]];
+const TRX=TERMS.map(t=>[new RegExp("(?<![\\w-])(?:"+t[0]+")(?![\\w-])","gi"),t[1],t[2]]);
+function hl(s){if(!s)return s;const hits=[],used=new Set(),tagRanges=[];let m;const tr=/<[^>]+>/g;while((m=tr.exec(s)))tagRanges.push([m.index,m.index+m[0].length]);
+ const free=(a,b)=>!hits.some(x=>a<x[1]&&b>x[0])&&!tagRanges.some(x=>a<x[1]&&b>x[0]);
+ for(const [re,grp,gk] of TRX){if(used.has(grp))continue;re.lastIndex=0;while((m=re.exec(s))){const a=m.index,b=a+m[0].length;if(free(a,b)){hits.push([a,b,gk]);used.add(grp);break}}}
+ hits.sort((x,y)=>x[0]-y[0]);let o="",i=0;for(const [a,b,gk] of hits){const d=gk&&(GLOSS.find(g=>g[0]===gk)||[])[1];o+=s.slice(i,a)+`<dfn class="term"${d?` title="${d.replace(/"/g,"&quot;")}"`:""}>${s.slice(a,b)}</dfn>`;i=b}return o+s.slice(i)}
+const pageHead=(crumb,title,intro,ph)=>`<header class="phead bleed"><div class="ph-copy"><nav class="crumb label" aria-label="Breadcrumb"><button class="crumb-link" data-go="home">Home</button><span aria-hidden="true">/</span><span>${crumb}</span></nav><h1 class="display-sm">${title}</h1><p class="lede">${hl(intro)}</p></div>${ph?photoHTML(ph,false):""}</header>`;
+function groupHead(G,t){return pageHead(G.name,G.title,G.intro,st.tab)+`<div class="tabs" role="tablist" aria-label="${G.name} calculators">${G.tools.map(id=>{const x=TOOLS.find(y=>y.id===id);return `<button role="tab" aria-selected="${id===t.id}" data-sub="${id}"><span class="mn">${x.tab}</span><span class="mq">${Q[id]}</span></button>`}).join("")}</div><div class="subintro"><h2 class="h3">${t.title}</h2><p>${hl(t.intro)}</p></div>`}
+function groupTail(G){const E=EXTRA[st.tab],o=E.other;return `<section class="checklist grid12"><h2 class="h2">${E.check}</h2><ul>${E.items.map(i=>`<li><span>${hl(i)}</span></li>`).join("")}</ul></section><button class="crosslink" data-go="${o}"><span class="label">${E.otherText}</span><span class="big">${GROUPS[o].title}<span class="arr" aria-hidden="true">→</span></span></button>`}
+const TOOLBLOCK=t=>`<div class="calc grid12"><div class="inputs" role="group" aria-label="Your numbers"><p class="label">Your numbers</p><p class="hint">Example values. Change them to match yours.</p>${t.ctl.map(c=>ctlHTML(t,c)).join("")}</div><div class="results" id="out"></div></div><details class="learn"><summary>The basics<span class="pm" aria-hidden="true"></span></summary><ul>${t.learn.map(l=>`<li>${hl(l)}</li>`).join("")}</ul></details>`;
+function show(){
+ tabs();
+ const mb=$("mainband");mb.dataset.sec=st.tab;mb.style.setProperty("--sc","var(--brand)");mb.style.setProperty("--st","var(--"+(SC[st.tab]||"accent")+"-t)");
+ if(st.tab==="home"){$("main").innerHTML=homeHTML();wireHome();track();return}
+ if(st.tab==="glossary"){
+  $("main").innerHTML=pageHead("Glossary","Money words, in plain English","Every term these calculators use, explained in a sentence or two.")+`<input class="search" id="q" type="search" placeholder="Search a term" aria-label="Search terms"><dl class="gloss" id="gl"></dl><div class="page-end"></div>`;
+  const draw=q=>{$("gl").innerHTML=GLOSS.filter(g=>(g[0]+" "+g[1]).toLowerCase().includes(q)).map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join("")||"<p>No matching terms.</p>"};
+  draw("");$("q").addEventListener("input",e=>draw(e.target.value.toLowerCase().trim()));track();return}
+ const t=cur()||TOOLS[0],G=GROUPS[st.tab];
+ $("main").innerHTML=(G?groupHead(G,t):pageHead(t.tab,t.title,t.intro))+TOOLBLOCK(t)+(G?groupTail(G):`<div class="page-end"></div>`);
+ out();track();
+}
+
+$("main").addEventListener("click",e=>{const b=e.target.closest("[data-sub]");if(!b)return;st.sub[st.tab]=b.dataset.sub;save();setURL(true);show();document.querySelector(".subintro")?.scrollIntoView({block:"nearest"})});
+$("main").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const t=cur();if(!usedTool){usedTool=true;ev("use/"+t.id)}let val=e.target.value;
+ if(e.target.type==="number"||e.target.type==="range"){const c=t.ctl.find(c=>c[0]===k);val=+val;if(e.target.type==="number"&&(val<c[2]||val>c[3]||e.target.value===""))return;}
+ st.v[t.id][k]=val;
+ e.target.closest(".ctl").querySelectorAll("input").forEach(i=>{if(i!==e.target)i.value=val;if(i.type==="range")i.style.setProperty("--p",(val-i.min)/(i.max-i.min)*100+"%")});
+ save();out()});
+$("main").addEventListener("change",e=>{if(e.target.type!=="number")return;const t=cur(),c=t.ctl.find(c=>c[0]===e.target.dataset.k);let val=Math.min(c[3],Math.max(c[2],+e.target.value||c[2]));st.v[t.id][c[0]]=val;e.target.closest(".ctl").querySelectorAll("input").forEach(i=>{i.value=val;if(i.type==="range")i.style.setProperty("--p",(val-i.min)/(i.max-i.min)*100+"%")});save();out()});
+addEventListener(IS_GH?"popstate":"hashchange",()=>{const t=parseLoc();st.tab=t;show()});
+const GC="realcostcheck";
+let gcReady=false;
+function ev(name){if(!gcReady||!window.goatcounter?.count)return;try{window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
+let usedTool=false;
+function track(){usedTool=false;if(!gcReady||!window.goatcounter?.count)return;const path=st.tab==="glossary"?"glossary":st.tab+(GROUPS[st.tab]?"/"+cur().id:"");try{window.goatcounter.count({path:"/"+path,title:path})}catch(e){}}
+if(GC&&/(^|\.)realcostcheck\.github\.io$/.test(location.hostname)){const s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.dataset.goatcounter="https://"+GC+".goatcounter.com/count";s.dataset.goatcounterSettings='{"no_onload":true}';s.onload=()=>{gcReady=true;track()};document.head.appendChild(s)}
+{const fs=document.getElementById("fsocial");if(fs)fs.innerHTML=socialHTML()}
+const start=d=>{if(d&&d.v)st={...st,...d};st.tab=parseLoc();show();if(IS_GH&&/^\/first-apartment\//.test(location.pathname))setURL(false)};
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
